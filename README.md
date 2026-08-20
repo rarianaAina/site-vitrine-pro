@@ -26,17 +26,24 @@ la page comme en production :
 python3 -m http.server 8000
 ```
 
-## À remplir avant mise en ligne
+## Coordonnées
 
-Le numéro de téléphone et l'adresse de la page Facebook sont des repères à
-remplacer. Ils apparaissent à quatre endroits :
+Téléphone et WhatsApp : **+261 34 06 261 29** (`261340626129` dans les liens).
 
-- `261XXXXXXXXX` — deux liens WhatsApp (bouton du héros, bloc contact)
-- `+261 XX XX XXX XX` — le numéro affiché
-- `facebook.com/VOTRE-PAGE` — le lien vers la page
+Le lien vers la page Facebook a été **retiré du bloc contact** en attendant son
+adresse exacte. Un lien de recherche Facebook aurait envoyé un prospect vers une
+page de résultats où figurent aussi des concurrents : mieux vaut deux canaux
+sûrs que trois dont un incertain.
 
-```bash
-sed -i 's/261XXXXXXXXX/261340000000/g; s/+261 XX XX XXX XX/+261 34 00 000 00/' index.html
+Pour le rétablir, récupérer l'adresse dans la barre du navigateur en ouvrant la
+page sur ordinateur — de la forme `facebook.com/<identifiant>` ou
+`facebook.com/profile.php?id=…` — puis rajouter dans `.coordonnees` :
+
+```html
+<div class="coordonnee">
+  <span class="etiquette">Facebook</span>
+  <a href="https://facebook.com/IDENTIFIANT">Notre page</a>
+</div>
 ```
 
 ## Ce que la page ne dit pas, volontairement
