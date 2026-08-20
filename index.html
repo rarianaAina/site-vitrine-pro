@@ -20,20 +20,28 @@
     --filet:     #DEE1DC;
     --filet-fort:#C4C9C3;
 
-    --accent:    #17594A;
-    --accent-vif:#1E7360;
-    --accent-t:  #17594a0f;
+    /* Palette reprise du logo : bleu marine pour la structure, vert vif
+       pour les signaux. Le site suit la marque, jamais l'inverse. */
+    --accent:    #14295A;
+    --accent-vif:#1E3C7B;
+    --accent-t:  #14295a0f;
+
+    /* Le vert de marque est trop clair pour porter du texte sur fond blanc :
+       il sert aux marques et aux pastilles, et cède la place à sa version
+       foncée dès qu'il faut se lire. */
+    --vert:      #6FBE44;
+    --vert-lisible: #427822;
 
     --ambre:     #8A6218;
     --ardoise:   #4A5C6B;
 
-    /* Bandeau d'en-tête : sombre dans les deux thèmes, c'est une pièce
-       identitaire. Ses jetons ne sont jamais redéfinis. */
-    --nuit:      #101A20;
-    --nuit-2:    #17242C;
-    --nuit-clair:#E7EBE9;
-    --nuit-2clair:#93A2AB;
-    --nuit-accent:#5FB79C;
+    /* Bandeau d'en-tête : le marine de la marque, tenu dans les deux thèmes.
+       Ses jetons ne sont jamais redéfinis. */
+    --nuit:      #12264F;
+    --nuit-2:    #1B3467;
+    --nuit-clair:#EAEEF6;
+    --nuit-2clair:#9BAAC7;
+    --nuit-accent:#6FBE44;
 
     --pas: clamp(3.5rem, 6.5vw, 6rem);
     --bord: clamp(1.15rem, 4vw, 2.5rem);
@@ -50,9 +58,13 @@
       --encre-3:   #78868E;
       --filet:     #24333A;
       --filet-fort:#33454E;
-      --accent:    #5FB79C;
-      --accent-vif:#7BCCB3;
-      --accent-t:  #5fb79c14;
+      /* Le marine ne fait pas un accent lisible sur fond sombre : il cède la
+         place à un bleu clair, et le vert de marque s'éclaircit d'autant. */
+      --accent:    #7FA5E8;
+      --accent-vif:#9BBAF0;
+      --accent-t:  #7fa5e814;
+      --vert:      #8FD16A;
+      --vert-lisible: #8FD16A;
       --ambre:     #CFA65A;
       --ardoise:   #8FA3B0;
     }
@@ -67,9 +79,11 @@
     --encre-3:   #78868E;
     --filet:     #24333A;
     --filet-fort:#33454E;
-    --accent:    #5FB79C;
-    --accent-vif:#7BCCB3;
-    --accent-t:  #5fb79c14;
+    --accent:    #7FA5E8;
+    --accent-vif:#9BBAF0;
+    --accent-t:  #7fa5e814;
+    --vert:      #8FD16A;
+    --vert-lisible: #8FD16A;
     --ambre:     #CFA65A;
     --ardoise:   #8FA3B0;
   }
@@ -199,7 +213,7 @@
   .reseau { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
   .pastille { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; flex: none; }
   .reseau[data-etat="coupe"]  { color: var(--ambre); }
-  .reseau[data-etat="revenu"] { color: var(--accent); }
+  .reseau[data-etat="revenu"] { color: var(--vert-lisible); }
   .reseau[data-etat="coupe"] .pastille { animation: pulse 1.7s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
 
@@ -224,7 +238,7 @@
     font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem;
     color: var(--encre-3); min-height: 2.4rem; line-height: 1.5;
   }
-  .fenetre-etat strong { color: var(--accent); font-weight: 500; }
+  .fenetre-etat strong { color: var(--vert-lisible); font-weight: 500; }
 
   /* ── Sections ──────────────────────────────────────────────────────────*/
   .section { padding-block: var(--pas); border-top: 1px solid var(--filet); }
@@ -239,7 +253,7 @@
   .offre p { color: var(--encre-2); font-size: 0.9375rem; }
   .offre ul { margin: 0.15rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--encre-2); }
   .offre li { display: flex; gap: 0.55rem; }
-  .offre li::before { content: '—'; color: var(--accent); flex: none; }
+  .offre li::before { content: '—'; color: var(--vert); flex: none; }
 
   /* L'état dit ce que le client peut voir aujourd'hui. C'est une
      information contractuelle, pas un ornement. */
@@ -249,7 +263,7 @@
     padding: 0.3rem 0.55rem; white-space: nowrap; flex: none;
     border: 1px solid currentColor;
   }
-  .etat.dispo    { color: var(--accent); background: var(--accent-t); }
+  .etat.dispo    { color: var(--vert-lisible); background: #6fbe4414; }
   .etat.chantier { color: var(--ambre); }
   .etat.devis    { color: var(--ardoise); }
 
@@ -265,12 +279,12 @@
   }
   tbody th { font-weight: 600; }
   tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  td.oui { color: var(--accent); font-weight: 600; }
+  td.oui { color: var(--vert-lisible); font-weight: 600; }
   td.non { color: var(--encre-3); }
 
   /* ── Fondations ────────────────────────────────────────────────────────*/
   .fondations { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .fondation { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 1.1rem; border-top: 2px solid var(--accent); }
+  .fondation { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 1.1rem; border-top: 2px solid var(--vert); }
   .fondation p { color: var(--encre-2); font-size: 0.9375rem; }
 
   /* ── Déroulé ───────────────────────────────────────────────────────────*/
