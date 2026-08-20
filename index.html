@@ -1,593 +1,712 @@
 <title>Logiciels Pro &amp; Sur Mesure</title>
-<meta name="description" content="Logiciels de gestion qui continuent quand le réseau s'arrête. Caisse, prise de rendez-vous, gestion d'école et développement sur mesure, à Madagascar.">
+<meta name="description" content="Logiciels de gestion pour entreprises malgaches : caisse, prise de rendez-vous, gestion d'école et développement sur mesure. Conçus pour fonctionner sans connexion permanente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 
 <style>
   /* ═══════════════════════════════════════════════════════════════════════
-     Grande Île Rouge : latérite sur nuit indigo.
-     Les neutres sont biaisés vers le bleu de l'encre, jamais gris purs.
+     Fournisseur de logiciels de gestion. Le ton est celui d'un dossier
+     commercial : sobre, structuré, vérifiable. Un accent unique — vert
+     pétrole — et des neutres biaisés vers le bleu de l'encre.
      ═══════════════════════════════════════════════════════════════════════ */
   :root {
-    /* Thème clair — le corps de page */
-    --fond:      #F4F2EE;
+    --fond:      #FBFBF9;
     --surface:   #FFFFFF;
-    --surface-2: #EBE8E2;
-    --encre:     #131A24;
-    --encre-2:   #4A5563;
-    --encre-3:   #7C8794;
-    --filet:     #D9D5CD;
+    --surface-2: #F1F2EF;
+    --encre:     #111A20;
+    --encre-2:   #43525C;
+    --encre-3:   #74828C;
+    --filet:     #DEE1DC;
+    --filet-fort:#C4C9C3;
 
-    /* La nuit du héros : NE CHANGE PAS avec le thème. C'est une bande
-       engagée, elle doit tenir sur les deux fonds du visiteur. */
-    --nuit:      #0D131C;
-    --nuit-2:    #16202E;
-    --nuit-3:    #24314400;
-    --papier:    #F2EDE3;
-    --clair:     #E9E7E2;
-    --clair-2:   #98A3B2;
+    --accent:    #17594A;
+    --accent-vif:#1E7360;
+    --accent-t:  #17594a0f;
 
-    /* Accents */
-    --laterite:  #D2603C;
-    --laterite-vif: #E0704B;
-    --vanille:   #DFA94B;
-    --vetiver:   #4E8F6B;
+    --ambre:     #8A6218;
+    --ardoise:   #4A5C6B;
 
-    --pas: clamp(4rem, 8vw, 7rem);
-    --bord: clamp(1.25rem, 5vw, 3rem);
+    /* Bandeau d'en-tête : sombre dans les deux thèmes, c'est une pièce
+       identitaire. Ses jetons ne sont jamais redéfinis. */
+    --nuit:      #101A20;
+    --nuit-2:    #17242C;
+    --nuit-clair:#E7EBE9;
+    --nuit-2clair:#93A2AB;
+    --nuit-accent:#5FB79C;
+
+    --pas: clamp(3.5rem, 6.5vw, 6rem);
+    --bord: clamp(1.15rem, 4vw, 2.5rem);
+    --large: 74rem;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --fond:      #0D131C;
-      --surface:   #141D29;
-      --surface-2: #1D2836;
-      --encre:     #E9E7E2;
-      --encre-2:   #A9B3C0;
-      --encre-3:   #77828F;
-      --filet:     #26303D;
-      --laterite:  #E0704B;
-      --laterite-vif: #EC8663;
-      --vanille:   #E9BA68;
-      --vetiver:   #6FBF95;
+      --fond:      #0E1519;
+      --surface:   #141F25;
+      --surface-2: #1B282F;
+      --encre:     #E7EBE9;
+      --encre-2:   #A9B6BD;
+      --encre-3:   #78868E;
+      --filet:     #24333A;
+      --filet-fort:#33454E;
+      --accent:    #5FB79C;
+      --accent-vif:#7BCCB3;
+      --accent-t:  #5fb79c14;
+      --ambre:     #CFA65A;
+      --ardoise:   #8FA3B0;
     }
   }
 
   :root[data-theme="dark"] {
-    --fond:      #0D131C;
-    --surface:   #141D29;
-    --surface-2: #1D2836;
-    --encre:     #E9E7E2;
-    --encre-2:   #A9B3C0;
-    --encre-3:   #77828F;
-    --filet:     #26303D;
-    --laterite:  #E0704B;
-    --laterite-vif: #EC8663;
-    --vanille:   #E9BA68;
-    --vetiver:   #6FBF95;
+    --fond:      #0E1519;
+    --surface:   #141F25;
+    --surface-2: #1B282F;
+    --encre:     #E7EBE9;
+    --encre-2:   #A9B6BD;
+    --encre-3:   #78868E;
+    --filet:     #24333A;
+    --filet-fort:#33454E;
+    --accent:    #5FB79C;
+    --accent-vif:#7BCCB3;
+    --accent-t:  #5fb79c14;
+    --ambre:     #CFA65A;
+    --ardoise:   #8FA3B0;
   }
 
   /* ── Base ──────────────────────────────────────────────────────────────*/
   * { box-sizing: border-box; }
 
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
   body {
     margin: 0;
     background: var(--fond);
     color: var(--encre);
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
 
-  h1, h2, h3, .display {
-    font-family: 'Anton', 'Instrument Sans', system-ui, sans-serif;
-    font-weight: 400;
-    line-height: 0.92;
-    letter-spacing: 0.005em;
+  h1, h2, h3, h4 {
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.018em;
     text-wrap: balance;
     margin: 0;
-    text-transform: uppercase;
   }
+  h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.08; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+  h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+  h4 { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; }
+  p  { margin: 0; }
+  a  { color: inherit; }
 
-  h1 { font-size: clamp(3rem, 10.5vw, 8.5rem); }
-  h2 { font-size: clamp(2.1rem, 6vw, 4rem); }
-  h3 {
-    font-family: 'Instrument Sans', sans-serif;
-    font-weight: 600; font-size: 1.1875rem; line-height: 1.25;
-    text-transform: none; letter-spacing: -0.01em;
-  }
-  p { margin: 0; }
-  a { color: inherit; }
-
-  :focus-visible { outline: 2px solid var(--laterite); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .num { font-variant-numeric: tabular-nums; }
 
-  .mono {
+  .etiquette {
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 0.75rem; letter-spacing: 0.11em; text-transform: uppercase;
+    font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--encre-3);
   }
 
-  .large { max-width: 76rem; margin: 0 auto; padding: 0 var(--bord); }
+  .large { max-width: var(--large); margin: 0 auto; padding: 0 var(--bord); }
+  .plomb { color: var(--encre-2); font-size: 1.0625rem; }
 
-  /* ═══ HÉROS ════════════════════════════════════════════════════════════*/
-  .nuit {
-    position: relative;
+  /* ── Navigation ────────────────────────────────────────────────────────*/
+  .nav {
+    position: sticky; top: 0; z-index: 50;
     background: var(--nuit);
-    color: var(--clair);
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  /* Grain : donne de la matière au fond, évite l'aplat numérique. */
-  .nuit::before {
-    content: '';
-    position: absolute; inset: 0; z-index: -1;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-    opacity: 0.09;
-    pointer-events: none;
-  }
-
-  /* Lueur latérite, discrète : la seule couleur chaude de la bande. */
-  .nuit::after {
-    content: '';
-    position: absolute; z-index: -1;
-    top: -30%; right: -10%; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
-    background: radial-gradient(circle, #d2603c26 0%, #d2603c00 62%);
-    pointer-events: none;
-  }
-
-  .entete {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.75rem 2rem;
-    padding: 1.5rem 0;
+    color: var(--nuit-clair);
     border-bottom: 1px solid #ffffff14;
   }
-  .marque { font-family: 'Anton', sans-serif; font-size: 1.125rem; letter-spacing: 0.02em; text-transform: uppercase; }
-  .entete .mono { color: var(--clair-2); }
+  .nav-int {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; height: 4rem;
+  }
+  .marque {
+    font-family: 'Archivo', sans-serif; font-weight: 700;
+    font-size: 0.9375rem; letter-spacing: -0.005em;
+    display: flex; align-items: center; gap: 0.55rem;
+    text-decoration: none;
+  }
+  .marque .puce { width: 0.6rem; height: 0.6rem; background: var(--nuit-accent); flex: none; }
 
-  .heros { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3.5rem, 8vw, 6rem); }
+  .nav-liens { display: flex; align-items: center; gap: 1.75rem; }
+  .nav-liens a {
+    text-decoration: none; font-size: 0.875rem; color: var(--nuit-2clair);
+    transition: color 0.15s ease;
+  }
+  .nav-liens a:hover { color: var(--nuit-clair); }
+  .nav-cta {
+    background: var(--nuit-accent); color: var(--nuit) !important;
+    padding: 0.55rem 1rem; font-weight: 600;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+  @media (max-width: 52rem) { .nav-liens .masquable { display: none; } }
 
+  /* ── Héros ─────────────────────────────────────────────────────────────*/
+  .heros { background: var(--nuit); color: var(--nuit-clair); padding-block: clamp(3rem, 6vw, 4.75rem) clamp(3.5rem, 7vw, 5.5rem); }
   .heros-grille {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center;
   }
-  @media (max-width: 58rem) { .heros-grille { grid-template-columns: 1fr; } }
+  @media (max-width: 60rem) { .heros-grille { grid-template-columns: 1fr; } }
 
-  .accroche { color: var(--laterite-vif); margin-bottom: 1.5rem; }
+  .heros .etiquette { color: var(--nuit-accent); }
+  .heros h1 { margin-top: 1.1rem; max-width: 17ch; }
+  .heros .plomb { color: var(--nuit-2clair); margin-top: 1.35rem; max-width: 34rem; font-size: 1.0625rem; }
 
-  h1 .rouge { color: var(--laterite-vif); }
-
-  .heros-plomb {
-    margin-top: 1.85rem;
-    max-width: 34rem;
-    color: var(--clair-2);
-    font-size: 1.125rem;
-  }
-
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
-
+  .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
   .bouton {
-    display: inline-flex; align-items: center; gap: 0.6rem;
-    padding: 0.95rem 1.6rem;
-    font-weight: 600; font-size: 0.9375rem; text-decoration: none;
-    background: var(--laterite); color: #FFF7F3;
-    border: 1px solid var(--laterite);
-    transition: transform 0.18s ease, background-color 0.18s ease;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1.4rem; font-size: 0.9375rem; font-weight: 600;
+    text-decoration: none; border: 1px solid transparent;
+    background: var(--accent-vif); color: #FFFFFF;
+    transition: opacity 0.15s ease;
   }
-  .bouton:hover { background: var(--laterite-vif); transform: translateY(-2px); }
-  .bouton.creux { background: transparent; color: var(--clair); border-color: #ffffff2e; }
-  .bouton.creux:hover { border-color: var(--clair); background: #ffffff0f; }
+  .bouton:hover { opacity: 0.88; }
+  .bouton.creux { background: transparent; color: var(--nuit-clair); border-color: #ffffff2e; }
+  .bouton.creux:hover { border-color: var(--nuit-clair); opacity: 1; }
 
-  /* ── Le ticket ─────────────────────────────────────────────────────────*/
-  .ticket {
-    background: var(--papier);
-    color: #1B1712;
-    box-shadow: 0 30px 60px -25px #00000080, 0 2px 6px #00000040;
-    max-width: 25rem;
-    margin-inline: auto;
-    transform: rotate(-1.1deg);
-    position: relative;
+  /* Repères de confiance : des faits, pas des chiffres inventés. */
+  .reperes {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
+    margin-top: 2.25rem; padding-top: 1.5rem;
+    border-top: 1px solid #ffffff1a;
   }
-  /* Bord déchiré, en bas : c'est un ticket, pas une carte à coins arrondis. */
-  .ticket::after {
-    content: '';
-    position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
-    background: var(--papier);
-    -webkit-mask-image: repeating-linear-gradient(135deg, #000 0 6px, #0000 6px 12px);
-    mask-image: repeating-linear-gradient(135deg, #000 0 6px, #0000 12px);
-    -webkit-mask-size: 12px 12px; mask-size: 12px 12px;
+  .repere {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
+    color: var(--nuit-2clair); display: flex; align-items: center; gap: 0.45rem;
   }
+  .repere::before { content: ''; width: 0.3rem; height: 0.3rem; background: var(--nuit-accent); flex: none; }
 
-  .ticket-tete {
+  /* ── Démonstration ─────────────────────────────────────────────────────*/
+  .fenetre {
+    background: var(--surface); color: var(--encre);
+    border: 1px solid var(--filet-fort);
+    box-shadow: 0 24px 48px -24px #00000059;
+  }
+  .fenetre-tete {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: 0.85rem 1.15rem;
-    border-bottom: 1px dashed #1b171233;
+    padding: 0.7rem 1rem; background: var(--surface-2);
+    border-bottom: 1px solid var(--filet);
   }
-  .ticket-tete .mono { color: #6B6255; }
-
-  .reseau { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  .pastille { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; transition: none; }
-  .reseau[data-etat="coupe"]  { color: #A8542A; }
-  .reseau[data-etat="revenu"] { color: #2F7A52; }
-  .reseau[data-etat="coupe"] .pastille { animation: pulse 1.6s ease-in-out infinite; }
+  .reseau { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pastille { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; flex: none; }
+  .reseau[data-etat="coupe"]  { color: var(--ambre); }
+  .reseau[data-etat="revenu"] { color: var(--accent); }
+  .reseau[data-etat="coupe"] .pastille { animation: pulse 1.7s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
 
-  .lignes { padding: 0.5rem 1.15rem; min-height: 9rem; }
+  .lignes { padding: 0.35rem 1rem; min-height: 9rem; }
   .ligne {
-    display: grid; grid-template-columns: 1fr auto auto; gap: 0 0.9rem;
-    align-items: baseline; padding: 0.45rem 0;
-    border-bottom: 1px dashed #1b171226;
-    font-size: 0.9375rem;
+    display: grid; grid-template-columns: 1fr auto auto; gap: 0 1rem;
+    align-items: baseline; padding: 0.5rem 0;
+    border-bottom: 1px solid var(--filet); font-size: 0.9375rem;
   }
   .ligne:last-child { border-bottom: 0; }
-  .ligne .q, .ligne .p { font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; color: #5E5648; }
-  .ligne.entrante { animation: monte 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
-  @keyframes monte { from { opacity: 0; transform: translateY(0.5rem); } }
+  .ligne .q, .ligne .p { font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; color: var(--encre-2); }
+  .ligne.entrante { animation: monte 0.3s ease both; }
+  @keyframes monte { from { opacity: 0; transform: translateY(0.35rem); } }
 
-  .ticket-pied {
+  .fenetre-pied {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-    padding: 0.9rem 1.15rem;
-    border-top: 1px dashed #1b171233;
+    padding: 0.85rem 1rem; border-top: 1px solid var(--filet); background: var(--surface-2);
   }
-  .ticket-pied .mono { color: #6B6255; }
-  .ticket-total { font-family: 'Anton', sans-serif; font-size: 1.5rem; letter-spacing: 0.01em; }
-
-  .ticket-etat {
-    padding: 0.65rem 1.15rem 1rem;
+  .fenetre-total { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 1.3rem; }
+  .fenetre-etat {
+    padding: 0.6rem 1rem; border-top: 1px solid var(--filet);
     font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem;
-    color: #6B6255; min-height: 2.6rem; line-height: 1.5;
+    color: var(--encre-3); min-height: 2.4rem; line-height: 1.5;
   }
-  .ticket-etat strong { color: #2F7A52; font-weight: 500; }
+  .fenetre-etat strong { color: var(--accent); font-weight: 500; }
 
-  /* ── Bandeau défilant ──────────────────────────────────────────────────*/
-  .bandeau {
-    border-top: 1px solid #ffffff14;
-    border-bottom: 1px solid #ffffff14;
-    overflow: hidden;
-    padding: 0.85rem 0;
-    display: flex;
-  }
-  .defile {
-    display: flex; flex-shrink: 0; gap: 3rem; padding-right: 3rem;
-    animation: glisse 32s linear infinite;
-    font-family: 'Anton', sans-serif; font-size: 1rem;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--clair-2); white-space: nowrap;
-  }
-  .defile span::before { content: '◆'; color: var(--laterite); margin-right: 3rem; font-size: 0.6em; vertical-align: middle; }
-  @keyframes glisse { to { transform: translateX(-100%); } }
-
-  /* ═══ CORPS DE PAGE ════════════════════════════════════════════════════*/
+  /* ── Sections ──────────────────────────────────────────────────────────*/
   .section { padding-block: var(--pas); border-top: 1px solid var(--filet); }
-  .section:first-of-type { border-top: 0; }
 
-  .chapeau { display: flex; flex-direction: column; gap: 1.1rem; max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
-  .chapeau .mono { color: var(--laterite); }
-  .chapeau p { color: var(--encre-2); font-size: 1.125rem; max-width: 40rem; }
+  .chapeau { max-width: 44rem; display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .chapeau .etiquette { color: var(--accent); }
 
-  /* ── Registre des logiciels ────────────────────────────────────────────*/
-  .produit {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.6rem 2rem;
-    padding: clamp(1.5rem, 3vw, 2.25rem) 0;
-    border-top: 1px solid var(--filet);
-    transition: padding-left 0.25s ease;
-  }
-  .produit:last-child { border-bottom: 1px solid var(--filet); }
-  .produit:hover { padding-left: 0.9rem; }
-  .produit h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); }
-  .produit p { grid-column: 1 / -1; color: var(--encre-2); max-width: 48ch; }
-  .produit ul {
-    grid-column: 1 / -1; margin: 0.3rem 0 0; padding: 0; list-style: none;
-    display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; color: var(--encre-3);
-  }
-  .produit li::before { content: '· '; color: var(--laterite); }
+  /* ── Offre ─────────────────────────────────────────────────────────────*/
+  .offres { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); background: var(--filet); border: 1px solid var(--filet); }
+  .offre { background: var(--surface); padding: clamp(1.4rem, 2.4vw, 1.85rem); display: flex; flex-direction: column; gap: 0.7rem; }
+  .offre-tete { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .offre p { color: var(--encre-2); font-size: 0.9375rem; }
+  .offre ul { margin: 0.15rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--encre-2); }
+  .offre li { display: flex; gap: 0.55rem; }
+  .offre li::before { content: '—'; color: var(--accent); flex: none; }
 
   /* L'état dit ce que le client peut voir aujourd'hui. C'est une
-     information, pas un ornement. */
+     information contractuelle, pas un ornement. */
   .etat {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.625rem;
     letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 0.35rem 0.7rem; white-space: nowrap; align-self: center;
+    padding: 0.3rem 0.55rem; white-space: nowrap; flex: none;
     border: 1px solid currentColor;
   }
-  .etat.dispo    { color: var(--vetiver); }
-  .etat.chantier { color: var(--vanille); }
-  .etat.devis    { color: var(--encre-3); }
+  .etat.dispo    { color: var(--accent); background: var(--accent-t); }
+  .etat.chantier { color: var(--ambre); }
+  .etat.devis    { color: var(--ardoise); }
 
-  /* ── Détail de la caisse ───────────────────────────────────────────────*/
-  .grille-detail {
-    display: grid; gap: 1px;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    background: var(--filet); border: 1px solid var(--filet);
+  /* ── Tableau de couverture ─────────────────────────────────────────────*/
+  .cadre-tableau { overflow-x: auto; border: 1px solid var(--filet); background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: 0.9375rem; }
+  caption { text-align: left; padding: 1rem 1.15rem; color: var(--encre-3); font-size: 0.875rem; border-bottom: 1px solid var(--filet); }
+  th, td { text-align: left; padding: 0.8rem 1.15rem; border-bottom: 1px solid var(--filet); vertical-align: top; }
+  thead th {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--encre-3);
+    font-weight: 400; background: var(--surface-2);
   }
-  .detail {
-    background: var(--surface); padding: clamp(1.4rem, 2.5vw, 1.9rem);
-    display: flex; flex-direction: column; gap: 0.6rem;
-    position: relative;
-  }
-  .detail .mono { color: var(--laterite); }
-  .detail p { color: var(--encre-2); font-size: 0.9375rem; }
+  tbody th { font-weight: 600; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td.oui { color: var(--accent); font-weight: 600; }
+  td.non { color: var(--encre-3); }
+
+  /* ── Fondations ────────────────────────────────────────────────────────*/
+  .fondations { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .fondation { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 1.1rem; border-top: 2px solid var(--accent); }
+  .fondation p { color: var(--encre-2); font-size: 0.9375rem; }
 
   /* ── Déroulé ───────────────────────────────────────────────────────────*/
-  /* Numéroté parce que c'est vraiment une séquence : on ne saute pas d'étape. */
-  .etapes { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); background: var(--filet); border: 1px solid var(--filet); }
-  .etape { background: var(--surface); padding: clamp(1.4rem, 2.5vw, 1.9rem); display: flex; flex-direction: column; gap: 0.55rem; }
-  .etape .rang { font-family: 'Anton', sans-serif; font-size: 2.25rem; line-height: 1; color: var(--laterite); }
+  /* Numéroté parce que c'est une séquence : on ne saute pas d'étape. */
+  .etapes { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); background: var(--filet); border: 1px solid var(--filet); }
+  .etape { background: var(--surface); padding: clamp(1.3rem, 2.4vw, 1.7rem); display: flex; flex-direction: column; gap: 0.5rem; }
+  .etape .rang { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; }
   .etape p { color: var(--encre-2); font-size: 0.9375rem; }
 
-  /* ── Contact ───────────────────────────────────────────────────────────*/
-  .contact { background: var(--laterite); color: #FFF7F3; padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
-  .contact h2 { max-width: 18ch; }
-  .contact .plomb { margin-top: 1.25rem; max-width: 38rem; font-size: 1.125rem; color: #FFF7F3D9; }
-  .coordonnees { display: flex; flex-wrap: wrap; gap: 2rem 4rem; margin-top: 2.75rem; }
-  .coordonnee { display: flex; flex-direction: column; gap: 0.3rem; }
-  .coordonnee .mono { color: #FFF7F3A6; }
-  .coordonnee .valeur {
-    font-family: 'Anton', sans-serif; font-size: clamp(1.35rem, 3vw, 1.85rem);
-    letter-spacing: 0.01em; text-transform: uppercase; text-decoration: none;
-    border-bottom: 2px solid #FFF7F340; padding-bottom: 0.15rem;
-    transition: border-color 0.18s ease;
+  /* ── Questions ─────────────────────────────────────────────────────────*/
+  .questions { border-top: 1px solid var(--filet); }
+  details { border-bottom: 1px solid var(--filet); }
+  summary {
+    cursor: pointer; list-style: none;
+    padding: 1.15rem 2.5rem 1.15rem 0; position: relative;
+    font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 1.0625rem;
+    letter-spacing: -0.01em;
   }
-  .coordonnee .valeur:hover { border-color: #FFF7F3; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+'; position: absolute; right: 0.35rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'IBM Plex Mono', monospace; font-size: 1.15rem;
+    color: var(--accent); font-weight: 400;
+  }
+  details[open] summary::after { content: '–'; }
+  details p { padding: 0 2.5rem 1.35rem 0; color: var(--encre-2); max-width: 58ch; }
+
+  /* ── Contact ───────────────────────────────────────────────────────────*/
+  .contact { background: var(--surface); border: 1px solid var(--filet); padding: clamp(1.75rem, 4vw, 3rem); }
+  .contact-grille { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; }
+  @media (max-width: 52rem) { .contact-grille { grid-template-columns: 1fr; } }
+  .coordonnees { display: flex; flex-direction: column; gap: 1.15rem; }
+  .coordonnee { display: flex; flex-direction: column; gap: 0.15rem; }
+  .coordonnee a {
+    font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 1.1875rem;
+    text-decoration: none; letter-spacing: -0.01em;
+  }
+  .coordonnee a:hover { color: var(--accent); }
 
   /* ── Pied ──────────────────────────────────────────────────────────────*/
   .pied {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem;
-    padding: 2.25rem 0 3rem; color: var(--encre-3);
+    border-top: 1px solid var(--filet); padding: 2rem 0 2.75rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
   }
 
-  /* ── Apparitions au défilement ─────────────────────────────────────────*/
-  .monte-au-vue { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1); }
-  .monte-au-vue.vu { opacity: 1; transform: none; }
+  .apparait { opacity: 0; transform: translateY(0.9rem); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .apparait.vu { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-    .monte-au-vue { opacity: 1; transform: none; }
-    .ticket { transform: none; }
+    .apparait { opacity: 1; transform: none; }
   }
 </style>
 
-<header class="nuit">
-  <div class="large">
-    <div class="entete">
-      <span class="marque">Logiciels Pro &amp; Sur&nbsp;Mesure</span>
-      <span class="mono">Madagascar · Démonstration gratuite</span>
+<nav class="nav">
+  <div class="large nav-int">
+    <a class="marque" href="#haut"><span class="puce"></span>Logiciels Pro &amp; Sur&nbsp;Mesure</a>
+    <div class="nav-liens">
+      <a class="masquable" href="#offre">Nos logiciels</a>
+      <a class="masquable" href="#couverture">Couverture</a>
+      <a class="masquable" href="#questions">Questions</a>
+      <a class="nav-cta" href="#contact">Nous contacter</a>
     </div>
   </div>
+</nav>
 
-  <div class="large heros">
-    <div class="heros-grille">
-      <div>
-        <p class="accroche mono">Tapitra ny aterineto — mbola mandeha ny fivarotanao</p>
-        <h1>Vos logiciels continuent quand le réseau <span class="rouge">s’arrête</span>.</h1>
-        <p class="heros-plomb">
-          Les logiciels de gestion vendus ici sont pensés pour des pays où internet ne tombe
-          jamais. À Madagascar, le réseau coupe et le courant aussi — pendant que le
-          commerçant, lui, doit continuer à vendre.
-        </p>
-        <div class="actions">
-          <a class="bouton" href="https://wa.me/261XXXXXXXXX">Demander une démonstration</a>
-          <a class="bouton creux" href="#logiciels">Voir les logiciels</a>
-        </div>
+<header class="heros" id="haut">
+  <div class="large heros-grille">
+    <div>
+      <p class="etiquette">Éditeur de logiciels de gestion · Madagascar</p>
+      <h1>Des logiciels qui continuent quand le réseau s’arrête.</h1>
+      <p class="plomb">
+        Les solutions de gestion vendues ici supposent une connexion permanente.
+        À Madagascar, le réseau coupe et le courant aussi — pendant que votre
+        activité, elle, doit continuer. Nous concevons des logiciels qui
+        travaillent d’abord sur votre poste, et se synchronisent ensuite.
+      </p>
+
+      <div class="actions">
+        <a class="bouton" href="#contact">Demander une démonstration</a>
+        <a class="bouton creux" href="#offre">Consulter l’offre</a>
       </div>
 
-      <!-- La thèse de la page, jouée plutôt que décrite : une vente se termine
-           pendant que l'indicateur réseau est éteint. -->
-      <div class="ticket" id="demo" aria-label="Démonstration : une vente enregistrée sans connexion">
-        <div class="ticket-tete">
-          <span class="mono">Caisse 1 · Épicerie</span>
-          <span class="reseau" id="reseau" data-etat="coupe">
-            <span class="pastille"></span><span id="reseau-texte">Réseau coupé</span>
-          </span>
-        </div>
-        <div class="lignes" id="lignes"></div>
-        <div class="ticket-pied">
-          <span class="mono">Total</span>
-          <span class="ticket-total num" id="total">0 Ar</span>
-        </div>
-        <p class="ticket-etat" id="etat-vente"></p>
+      <div class="reperes">
+        <span class="repere">Conçu et développé à Madagascar</span>
+        <span class="repere">Vos données restent chez vous</span>
+        <span class="repere">Installation et formation incluses</span>
       </div>
     </div>
-  </div>
 
-  <div class="bandeau" aria-hidden="true">
-    <div class="defile" id="defile-a"></div>
-    <div class="defile" id="defile-b"></div>
+    <!-- L'argument central, montré plutôt qu'affirmé : une vente s'enregistre
+         pendant que l'indicateur réseau est éteint, puis se synchronise. -->
+    <div class="fenetre" id="demo" aria-label="Démonstration : une vente enregistrée sans connexion">
+      <div class="fenetre-tete">
+        <span class="etiquette">Caisse 1 · Boutique principale</span>
+        <span class="reseau" id="reseau" data-etat="coupe">
+          <span class="pastille"></span><span id="reseau-texte">Réseau coupé</span>
+        </span>
+      </div>
+      <div class="lignes" id="lignes"></div>
+      <div class="fenetre-pied">
+        <span class="etiquette">Total</span>
+        <span class="fenetre-total num" id="total">0 Ar</span>
+      </div>
+      <p class="fenetre-etat" id="etat-vente"></p>
+    </div>
   </div>
 </header>
 
 <main class="large">
-  <section class="section" id="logiciels">
-    <div class="chapeau monte-au-vue">
-      <p class="mono">Nos logiciels</p>
-      <h2>Quatre réponses au même problème : le cahier.</h2>
-      <p>
-        Le cahier de crédit de l’épicier, le carnet de rendez-vous du cabinet, le registre
-        d’écolages de l’école. Même douleur, même objection — et si le réseau coupe ?
+  <!-- ═══ Offre ═══════════════════════════════════════════════════════════-->
+  <section class="section" id="offre" style="border-top: 0;">
+    <div class="chapeau apparait">
+      <p class="etiquette">Notre offre</p>
+      <h2>Quatre logiciels, un même socle technique.</h2>
+      <p class="plomb">
+        Le cahier de crédit du commerce, le carnet de rendez-vous du cabinet, le
+        registre d’écolages de l’école : trois métiers, une même contrainte. Nos
+        logiciels partagent la même architecture hors ligne, les mêmes règles de
+        droits et la même synchronisation.
       </p>
     </div>
 
-    <article class="produit monte-au-vue">
-      <h2>Caisse</h2>
-      <span class="etat dispo">Disponible</span>
-      <p>
-        Encaisse, décompte le stock et tient l’ardoise de vos clients, connexion ou pas.
-        Restaurant, quincaillerie ou grande surface : le même logiciel, réglé pour votre métier.
-      </p>
-      <ul>
-        <li>Vente et ardoise hors ligne</li>
-        <li>Stock et achats</li>
-        <li>Plusieurs caisses, plusieurs boutiques</li>
-        <li>Rapports et export comptable</li>
-      </ul>
-    </article>
+    <div class="offres apparait">
+      <article class="offre">
+        <div class="offre-tete">
+          <h3>Logiciel de caisse</h3>
+          <span class="etat dispo">Disponible</span>
+        </div>
+        <p>
+          Point de vente complet pour le commerce de détail, le restaurant et la
+          quincaillerie. Encaissement, stock, crédit client et rapports.
+        </p>
+        <ul>
+          <li>Vente et encaissement hors ligne</li>
+          <li>Stock, achats et réceptions fournisseurs</li>
+          <li>Ardoise client avec solde et historique</li>
+          <li>Multi-caisses et multi-boutiques</li>
+          <li>Rapports de journée et export comptable</li>
+        </ul>
+      </article>
 
-    <article class="produit monte-au-vue">
-      <h2>Rendez-vous</h2>
-      <span class="etat chantier">En développement</span>
-      <p>
-        Pour les cabinets, salons et ateliers : l’agenda, les rappels et l’historique du client,
-        sur le même socle hors ligne que la caisse.
-      </p>
-    </article>
+      <article class="offre">
+        <div class="offre-tete">
+          <h3>Prise de rendez-vous</h3>
+          <span class="etat chantier">En développement</span>
+        </div>
+        <p>
+          Pour les cabinets, salons et ateliers : agenda partagé, rappels et
+          historique client, sur le même socle hors ligne.
+        </p>
+        <ul>
+          <li>Agenda par praticien ou par poste</li>
+          <li>Fiche et historique du client</li>
+          <li>Rappels de rendez-vous</li>
+        </ul>
+      </article>
 
-    <article class="produit monte-au-vue">
-      <h2>École</h2>
-      <span class="etat chantier">En développement</span>
-      <p>
-        Inscriptions, écolages, notes et bulletins. Le registre de l’établissement, tenu sans
-        dépendre d’une connexion permanente.
-      </p>
-    </article>
+      <article class="offre">
+        <div class="offre-tete">
+          <h3>Gestion d’école</h3>
+          <span class="etat chantier">En développement</span>
+        </div>
+        <p>
+          Le registre de l’établissement, tenu sans dépendre d’une connexion
+          permanente.
+        </p>
+        <ul>
+          <li>Inscriptions et dossiers élèves</li>
+          <li>Écolages et suivi des paiements</li>
+          <li>Notes et bulletins</li>
+        </ul>
+      </article>
 
-    <article class="produit monte-au-vue">
-      <h2>Sur mesure</h2>
-      <span class="etat devis">Sur devis</span>
-      <p>
-        Un besoin que nos logiciels ne couvrent pas ? Nous concevons l’outil qui correspond à
-        votre façon de travailler, avec la même exigence : il doit fonctionner même quand rien
-        d’autre ne fonctionne.
-      </p>
-    </article>
-  </section>
-
-  <section class="section">
-    <div class="chapeau monte-au-vue">
-      <p class="mono">La caisse en détail</p>
-      <h2>Ce qu’elle fait, et pourquoi c’est fait ainsi.</h2>
-    </div>
-
-    <div class="grille-detail monte-au-vue">
-      <div class="detail">
-        <p class="mono">Hors ligne</p>
-        <h3>Elle vend sans internet</h3>
+      <article class="offre">
+        <div class="offre-tete">
+          <h3>Développement sur mesure</h3>
+          <span class="etat devis">Sur devis</span>
+        </div>
         <p>
-          Tout est enregistré sur le poste. Quand la connexion revient, les ventes remontent
-          seules vers vos autres caisses et vos autres boutiques.
+          Lorsque votre organisation ne rentre pas dans un logiciel standard,
+          nous concevons l’outil qui correspond à votre façon de travailler.
         </p>
-      </div>
-      <div class="detail">
-        <p class="mono">Ariary</p>
-        <h3>Les totaux tombent juste</h3>
-        <p>
-          Pas de centimes inventés : l’ariary est traité comme un ariary. C’est la première
-          chose qu’un commerçant vérifie, et la première qui trahit un logiciel importé.
-        </p>
-      </div>
-      <div class="detail">
-        <p class="mono">Ardoise</p>
-        <h3>Le crédit client tenu proprement</h3>
-        <p>
-          Chaque prise et chaque règlement s’ajoutent, rien ne se rature. Le solde se relit
-          devant le client, avec son historique.
-        </p>
-      </div>
-      <div class="detail">
-        <p class="mono">Tiroir</p>
-        <h3>Le comptage billet par billet</h3>
-        <p>
-          À l’ouverture et à la clôture. L’écart de caisse repose alors sur un comptage qu’on
-          peut recommencer, pas sur une addition de tête.
-        </p>
-      </div>
-      <div class="detail">
-        <p class="mono">Rôles</p>
-        <h3>Chacun voit son travail</h3>
-        <p>
-          Le caissier encaisse et clôture son tiroir. Le gérant ouvre le catalogue, le stock,
-          les rapports et le personnel.
-        </p>
-      </div>
-      <div class="detail">
-        <p class="mono">Métiers</p>
-        <h3>Réglée pour le vôtre</h3>
-        <p>
-          Salle et cuisine pour le restaurant, tarifs de gros pour la quincaillerie, pesée et
-          promotions pour la grande surface.
-        </p>
-      </div>
+        <ul>
+          <li>Cadrage et chiffrage avant engagement</li>
+          <li>Livraisons par étapes, validées avec vous</li>
+          <li>Reprise de vos données existantes</li>
+        </ul>
+      </article>
     </div>
   </section>
 
-  <section class="section">
-    <div class="chapeau monte-au-vue">
-      <p class="mono">Comment ça se passe</p>
-      <h2>Vous voyez le logiciel avant de décider.</h2>
+  <!-- ═══ Couverture fonctionnelle ════════════════════════════════════════-->
+  <section class="section" id="couverture">
+    <div class="chapeau apparait">
+      <p class="etiquette">Couverture fonctionnelle</p>
+      <h2>Ce que couvre le logiciel de caisse, par métier.</h2>
+      <p class="plomb">
+        Un seul logiciel, réglé selon votre activité. Les fonctions ci-dessous
+        s’activent à l’installation ; vous ne payez pas pour un module que vous
+        n’ouvrirez jamais.
+      </p>
     </div>
 
-    <div class="etapes monte-au-vue">
+    <div class="cadre-tableau apparait">
+      <table>
+        <caption>Fonctions activées selon le type d’établissement.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fonction</th>
+            <th scope="col">Commerce de détail</th>
+            <th scope="col">Restaurant</th>
+            <th scope="col">Grande surface</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Encaissement hors ligne</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+          <tr><th scope="row">Stock et inventaire</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+          <tr><th scope="row">Ardoise et crédit client</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+          <tr><th scope="row">Achats et fournisseurs</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+          <tr><th scope="row">Service en salle et envoi cuisine</th><td class="non">—</td><td class="oui">Oui</td><td class="non">—</td></tr>
+          <tr><th scope="row">Tarifs de gros et de détail</th><td class="oui">Oui</td><td class="non">—</td><td class="oui">Oui</td></tr>
+          <tr><th scope="row">Vente au poids et balance</th><td class="non">—</td><td class="non">—</td><td class="oui">Oui</td></tr>
+          <tr><th scope="row">Promotions et remises automatiques</th><td class="non">—</td><td class="non">—</td><td class="oui">Oui</td></tr>
+          <tr><th scope="row">Devis et paniers en attente</th><td class="oui">Oui</td><td class="non">—</td><td class="oui">Oui</td></tr>
+          <tr><th scope="row">Multi-boutiques</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══ Fondations ══════════════════════════════════════════════════════-->
+  <section class="section">
+    <div class="chapeau apparait">
+      <p class="etiquette">Nos partis pris techniques</p>
+      <h2>Ce sur quoi nous ne transigeons pas.</h2>
+    </div>
+
+    <div class="fondations apparait">
+      <div class="fondation">
+        <h3>Le réseau n’est jamais sur le chemin critique</h3>
+        <p>
+          Chaque poste dispose de sa propre base. Une vente, une réservation ou
+          une inscription s’enregistre sans attendre le serveur, et remonte
+          ensuite d’elle-même. Une coupure ralentit la consolidation, jamais
+          l’activité.
+        </p>
+      </div>
+      <div class="fondation">
+        <h3>Vos données vous appartiennent</h3>
+        <p>
+          Elles vivent sur vos postes et, si vous le souhaitez, sur votre
+          serveur. Elles s’exportent au format tableur à tout moment, sans
+          intervention de notre part.
+        </p>
+      </div>
+      <div class="fondation">
+        <h3>L’écriture comptable ne se réécrit pas</h3>
+        <p>
+          Une vente enregistrée n’est jamais modifiée : elle s’annule ou se
+          rembourse, et la trace demeure. C’est ce qui rend un journal
+          opposable, et ce qui protège aussi bien le gérant que le caissier.
+        </p>
+      </div>
+      <div class="fondation">
+        <h3>Chacun voit son périmètre</h3>
+        <p>
+          Le caissier encaisse et clôture son tiroir. Le responsable ouvre le
+          catalogue, les achats, les rapports et le personnel. Les droits sont
+          appliqués sur le poste comme sur le serveur.
+        </p>
+      </div>
+      <div class="fondation">
+        <h3>L’ariary est traité comme un ariary</h3>
+        <p>
+          Aucune décimale inventée : les totaux tombent juste à l’écran, sur le
+          ticket et dans les rapports. C’est le premier point de contrôle d’un
+          gérant, et la première faiblesse d’un logiciel importé.
+        </p>
+      </div>
+      <div class="fondation">
+        <h3>Le matériel reste le vôtre</h3>
+        <p>
+          Le logiciel fonctionne sur un ordinateur ordinaire, sous Windows ou
+          Linux. Nous ne vous imposons ni terminal propriétaire, ni abonnement
+          matériel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Déroulé ═════════════════════════════════════════════════════════-->
+  <section class="section">
+    <div class="chapeau apparait">
+      <p class="etiquette">Déroulement</p>
+      <h2>De la démonstration à la mise en service.</h2>
+    </div>
+
+    <div class="etapes apparait">
       <div class="etape">
-        <span class="rang num">01</span>
-        <h3>Nous venons chez vous</h3>
+        <span class="rang">Étape 01</span>
+        <h3>Démonstration</h3>
         <p>
-          Démonstration gratuite, sur place, sans engagement. Vous manipulez le logiciel avec
+          Sur place, gratuite, sans engagement. Vous manipulez le logiciel avec
           vos propres articles et vos propres prix.
         </p>
       </div>
       <div class="etape">
-        <span class="rang num">02</span>
-        <h3>Nous reprenons vos données</h3>
+        <span class="rang">Étape 02</span>
+        <h3>Reprise des données</h3>
         <p>
-          Votre catalogue, vos clients, vos soldes d’ardoise. Vous ne repartez pas d’une page
-          blanche.
+          Catalogue, clients, soldes d’ardoise, stock de départ. Vous ne
+          repartez pas d’une base vide.
         </p>
       </div>
       <div class="etape">
-        <span class="rang num">03</span>
-        <h3>Nous formons votre équipe</h3>
+        <span class="rang">Étape 03</span>
+        <h3>Installation et formation</h3>
         <p>
-          Un caissier doit savoir vendre en dix minutes. Si la formation prend une journée,
-          c’est le logiciel qui est mal fait.
+          Mise en service sur vos postes et formation de vos équipes. Un
+          caissier doit savoir vendre en dix minutes.
         </p>
       </div>
       <div class="etape">
-        <span class="rang num">04</span>
-        <h3>Nous restons joignables</h3>
+        <span class="rang">Étape 04</span>
+        <h3>Accompagnement</h3>
         <p>
-          Une caisse qui s’arrête un samedi après-midi, ça ne s’explique pas à un client. Vous
-          nous appelez, nous répondons.
+          Assistance à la prise en main, corrections et évolutions. Une caisse
+          arrêtée un samedi après-midi ne s’explique pas à un client.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Questions ═══════════════════════════════════════════════════════-->
+  <section class="section" id="questions">
+    <div class="chapeau apparait">
+      <p class="etiquette">Questions fréquentes</p>
+      <h2>Ce que les gérants nous demandent avant de décider.</h2>
+    </div>
+
+    <div class="questions apparait">
+      <details>
+        <summary>Le logiciel fonctionne-t-il vraiment sans internet ?</summary>
+        <p>
+          Oui, et sans restriction : encaissement, stock, ardoise et rapports du
+          poste fonctionnent hors connexion. Le réseau ne sert qu’à consolider
+          plusieurs caisses ou plusieurs boutiques entre elles. Un établissement
+          à caisse unique peut fonctionner sans jamais être connecté.
+        </p>
+      </details>
+      <details>
+        <summary>Faut-il acheter du matériel particulier ?</summary>
+        <p>
+          Non. Un ordinateur ordinaire suffit, sous Windows ou Linux. Si vous
+          disposez déjà d’une imprimante à tickets, d’un lecteur de codes-barres
+          ou d’une balance, nous étudions leur raccordement lors de la
+          démonstration.
+        </p>
+      </details>
+      <details>
+        <summary>Que devient notre catalogue actuel ?</summary>
+        <p>
+          Nous le reprenons. Un fichier tableur, un export de votre logiciel
+          actuel ou même un inventaire papier : la reprise fait partie de la
+          mise en service, elle n’est pas facturée séparément.
+        </p>
+      </details>
+      <details>
+        <summary>Combien de temps pour former une équipe ?</summary>
+        <p>
+          Un caissier doit savoir encaisser en dix minutes. La formation
+          complète d’une équipe — vente, clôture de tiroir, gestion du stock —
+          tient dans une demi-journée. Si elle prend davantage, c’est le
+          logiciel qui est mal conçu.
+        </p>
+      </details>
+      <details>
+        <summary>Nos données sont-elles récupérables si nous changeons d’avis ?</summary>
+        <p>
+          À tout moment, et sans nous solliciter. Les ventes, le catalogue et
+          les comptes clients s’exportent au format tableur depuis le logiciel
+          lui-même. Nous ne considérons pas la rétention de données comme un
+          argument commercial.
+        </p>
+      </details>
+      <details>
+        <summary>Comment se passe l’assistance ?</summary>
+        <p>
+          Par téléphone et WhatsApp, et sur place lorsque c’est nécessaire.
+          Comme le logiciel fonctionne sans connexion, une panne de réseau ne
+          devient jamais une panne de caisse — ce qui écarte la cause la plus
+          fréquente d’appel en urgence.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══ Contact ═════════════════════════════════════════════════════════-->
+  <section class="section" id="contact">
+    <div class="contact apparait">
+      <div class="contact-grille">
+        <div>
+          <p class="etiquette" style="color: var(--accent);">Prendre contact</p>
+          <h2 style="margin-top: 0.8rem;">Parlons de votre établissement.</h2>
+          <p class="plomb" style="margin-top: 1rem; max-width: 40rem;">
+            Décrivez-nous ce que vous utilisez aujourd’hui — un cahier, un
+            tableur, un autre logiciel — et nous vous dirons franchement si nous
+            pouvons faire mieux. La démonstration est gratuite et sans
+            engagement.
+          </p>
+        </div>
+
+        <div class="coordonnees">
+          <div class="coordonnee">
+            <span class="etiquette">Téléphone</span>
+            <a class="num" href="tel:+261XXXXXXXXX">+261 XX XX XXX XX</a>
+          </div>
+          <div class="coordonnee">
+            <span class="etiquette">WhatsApp</span>
+            <a href="https://wa.me/261XXXXXXXXX">Écrire maintenant</a>
+          </div>
+          <div class="coordonnee">
+            <span class="etiquette">Facebook</span>
+            <a href="https://facebook.com/VOTRE-PAGE">Notre page</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<section class="contact">
-  <div class="large">
-    <h2>Parlons de votre commerce.</h2>
-    <p class="plomb">
-      Dites-nous ce que vous gérez aujourd’hui — un cahier, un tableur, un autre logiciel — et
-      nous vous dirons franchement si nous pouvons faire mieux.
-    </p>
-
-    <div class="coordonnees">
-      <div class="coordonnee">
-        <span class="mono">Téléphone</span>
-        <a class="valeur num" href="tel:+261XXXXXXXXX">+261 XX XX XXX XX</a>
-      </div>
-      <div class="coordonnee">
-        <span class="mono">WhatsApp</span>
-        <a class="valeur" href="https://wa.me/261XXXXXXXXX">Écrire maintenant</a>
-      </div>
-      <div class="coordonnee">
-        <span class="mono">Facebook</span>
-        <a class="valeur" href="https://facebook.com/VOTRE-PAGE">Notre page</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer class="large">
-  <div class="pied mono">
+  <div class="pied etiquette">
     <span>Logiciels Pro &amp; Sur Mesure — Madagascar</span>
     <span>Conçu et développé sur place</span>
   </div>
@@ -596,22 +715,11 @@
 <script>
   'use strict';
 
-  /* ── Bandeau défilant ──────────────────────────────────────────────────
-     Deux copies identiques qui glissent : la seconde prend la place de la
-     première pile au moment où celle-ci sort, et la boucle ne se voit pas. */
+  /* ── Apparitions au défilement ─────────────────────────────────────────
+     Discrètes : sur un site de fournisseur, le mouvement doit accompagner la
+     lecture, jamais la retarder. */
   (function () {
-    const MOTS = [
-      'Caisse', 'Rendez-vous', 'Gestion d’école', 'Sur mesure',
-      'Hors ligne', 'Restaurant', 'Quincaillerie', 'Grande surface',
-    ];
-    const contenu = MOTS.map((m) => '<span>' + m + '</span>').join('');
-    document.getElementById('defile-a').innerHTML = contenu;
-    document.getElementById('defile-b').innerHTML = contenu;
-  })();
-
-  /* ── Apparitions au défilement ─────────────────────────────────────────*/
-  (function () {
-    const cibles = document.querySelectorAll('.monte-au-vue');
+    const cibles = document.querySelectorAll('.apparait');
     if (!('IntersectionObserver' in window)) {
       cibles.forEach((c) => c.classList.add('vu'));
       return;
@@ -620,16 +728,16 @@
       entrees.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add('vu');
-        obs.unobserve(e.target);   // une fois vu, c'est vu
+        obs.unobserve(e.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
     cibles.forEach((c) => obs.observe(c));
   })();
 
-  /* ── Le ticket ─────────────────────────────────────────────────────────
+  /* ── Démonstration hors ligne ──────────────────────────────────────────
      Rejoue une vente pendant que le réseau est coupé, puis la synchronise au
-     retour de la connexion. C'est l'argument de la page : il vaut mieux le
-     voir que le lire. */
+     retour de la connexion. C'est l'argument de la page : il se démontre
+     mieux qu'il ne s'affirme. */
   (function () {
     const ARTICLES = [
       { nom: 'Riz Makalioka 1 kg', q: 2, p: 3400 },
@@ -645,7 +753,7 @@
 
     /* Espace insécable étroit selon les moteurs : on normalise pour que le
        montant ne se coupe jamais en fin de ligne. */
-    const ar = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' Ar';
+    const ar = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' Ar';
     const somme = ARTICLES.reduce((s, a) => s + a.q * a.p, 0);
 
     function ligne(article, anime) {
@@ -658,8 +766,7 @@
       return el;
     }
 
-    /* Sans mouvement : on montre directement l'état final, qui porte le même
-       message. Une animation retirée ne doit pas emporter l'argument. */
+    /* Sans mouvement : on montre l'état final, qui porte le même message. */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       ARTICLES.forEach((a) => lignes.appendChild(ligne(a, false)));
       total.textContent = ar(somme);
@@ -692,16 +799,16 @@
       apres(fin + 450, () => {
         etat.innerHTML = '<strong>Vente enregistrée</strong> · en attente de synchronisation';
       });
-      apres(fin + 2300, () => {
+      apres(fin + 2400, () => {
         reseau.dataset.etat = 'revenu';
         rTexte.textContent = 'Réseau revenu';
         etat.innerHTML = '<strong>Synchronisée</strong> · visible sur vos autres caisses';
       });
-      apres(fin + 5800, jouer);
+      apres(fin + 6000, jouer);
     }
 
-    /* On n'anime que si le ticket est à l'écran : un onglet en fond n'a
-       personne à convaincre. */
+    /* On n'anime que si la fenêtre est à l'écran : un onglet en arrière-plan
+       n'a personne à convaincre. */
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entrees) => {
         entrees.forEach((e) => (e.isIntersecting ? jouer() : arreter()));
