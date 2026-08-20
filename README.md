@@ -26,18 +26,39 @@ la page comme en production :
 python3 -m http.server 8000
 ```
 
+## Identité visuelle
+
+`assets/logo.png` — logo d'entreprise, détouré depuis le fichier d'origine et
+réduit à 360 px de haut. `assets/favicon.png` — le même, carré, 180 px, sert
+d'icône d'onglet et d'icône d'écran d'accueil sur mobile.
+
+La palette du site est relevée **du logo lui-même**, au pixel :
+
+| Rôle                  | Valeur    | Emploi                                        |
+| --------------------- | --------- | --------------------------------------------- |
+| Marine                | `#071B49` | Bandeau, boutons, titres                      |
+| Vert de marque        | `#70AB2E` | Pastilles, marques de liste, filets           |
+| Vert lisible          | `#4B721E` | Partout où le vert porte du texte             |
+
+Le vert du logo ne contraste qu'à 2,8 contre un fond blanc, là où il en faut
+4,5 : il ne porte donc jamais de texte. Sa version foncée s'en charge.
+
+La barre de navigation est **claire** et non marine : le logo est bleu sur
+blanc, il disparaîtrait sur un bandeau de sa propre couleur.
+
 ## Coordonnées
 
-Téléphone et WhatsApp : **+261 34 06 261 29** (`261340626129` dans les liens).
+- Téléphone et WhatsApp : **+261 34 06 261 29** (`261340626129` dans les liens)
+- Courriel : **logicielsurmesures@gmail.com**
+- Antananarivo, Madagascar
 
 Le lien vers la page Facebook a été **retiré du bloc contact** en attendant son
-adresse exacte. Un lien de recherche Facebook aurait envoyé un prospect vers une
-page de résultats où figurent aussi des concurrents : mieux vaut deux canaux
-sûrs que trois dont un incertain.
+adresse exacte. Un lien de recherche Facebook aurait envoyé un prospect vers
+une page de résultats où figurent aussi des concurrents : mieux vaut deux
+canaux sûrs que trois dont un incertain.
 
 Pour le rétablir, récupérer l'adresse dans la barre du navigateur en ouvrant la
-page sur ordinateur — de la forme `facebook.com/<identifiant>` ou
-`facebook.com/profile.php?id=…` — puis rajouter dans `.coordonnees` :
+page sur ordinateur, puis rajouter dans `.coordonnees` :
 
 ```html
 <div class="coordonnee">

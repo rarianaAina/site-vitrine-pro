@@ -1,5 +1,7 @@
 <title>Logiciels Pro &amp; Sur Mesure</title>
 <meta name="description" content="Logiciels de gestion pour entreprises malgaches : caisse, prise de rendez-vous, gestion d'école et développement sur mesure. Conçus pour fonctionner sans connexion permanente.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -22,26 +24,26 @@
 
     /* Palette reprise du logo : bleu marine pour la structure, vert vif
        pour les signaux. Le site suit la marque, jamais l'inverse. */
-    --accent:    #14295A;
-    --accent-vif:#1E3C7B;
-    --accent-t:  #14295a0f;
+    --accent:    #071B49;
+    --accent-vif:#0E2C6E;
+    --sur-accent:#FFFFFF;
 
     /* Le vert de marque est trop clair pour porter du texte sur fond blanc :
        il sert aux marques et aux pastilles, et cède la place à sa version
        foncée dès qu'il faut se lire. */
-    --vert:      #6FBE44;
-    --vert-lisible: #427822;
+    --vert:      #70AB2E;
+    --vert-lisible: #4B721E;
+    --vert-t:    #70ab2e14;
 
     --ambre:     #8A6218;
     --ardoise:   #4A5C6B;
 
     /* Bandeau d'en-tête : le marine de la marque, tenu dans les deux thèmes.
        Ses jetons ne sont jamais redéfinis. */
-    --nuit:      #12264F;
-    --nuit-2:    #1B3467;
+    --nuit:      #071B49;
     --nuit-clair:#EAEEF6;
-    --nuit-2clair:#9BAAC7;
-    --nuit-accent:#6FBE44;
+    --nuit-2clair:#9AAAC6;
+    --nuit-accent:#8FCB55;
 
     --pas: clamp(3.5rem, 6.5vw, 6rem);
     --bord: clamp(1.15rem, 4vw, 2.5rem);
@@ -62,9 +64,10 @@
          place à un bleu clair, et le vert de marque s'éclaircit d'autant. */
       --accent:    #7FA5E8;
       --accent-vif:#9BBAF0;
-      --accent-t:  #7fa5e814;
-      --vert:      #8FD16A;
-      --vert-lisible: #8FD16A;
+      --sur-accent:#0E1519;
+      --vert:      #8FCB55;
+      --vert-lisible: #8FCB55;
+      --vert-t:    #8fcb5514;
       --ambre:     #CFA65A;
       --ardoise:   #8FA3B0;
     }
@@ -81,9 +84,10 @@
     --filet-fort:#33454E;
     --accent:    #7FA5E8;
     --accent-vif:#9BBAF0;
-    --accent-t:  #7fa5e814;
-    --vert:      #8FD16A;
-    --vert-lisible: #8FD16A;
+    --sur-accent:#0E1519;
+    --vert:      #8FCB55;
+    --vert-lisible: #8FCB55;
+    --vert-t:    #8fcb5514;
     --ambre:     #CFA65A;
     --ardoise:   #8FA3B0;
   }
@@ -134,33 +138,29 @@
   /* ── Navigation ────────────────────────────────────────────────────────*/
   .nav {
     position: sticky; top: 0; z-index: 50;
-    background: var(--nuit);
-    color: var(--nuit-clair);
-    border-bottom: 1px solid #ffffff14;
+    background: var(--surface);
+    border-bottom: 1px solid var(--filet);
   }
   .nav-int {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 1rem; height: 4rem;
+    gap: 1rem; height: 4.5rem;
   }
-  .marque {
-    font-family: 'Archivo', sans-serif; font-weight: 700;
-    font-size: 0.9375rem; letter-spacing: -0.005em;
-    display: flex; align-items: center; gap: 0.55rem;
-    text-decoration: none;
-  }
-  .marque .puce { width: 0.6rem; height: 0.6rem; background: var(--nuit-accent); flex: none; }
+  .marque { display: flex; align-items: center; text-decoration: none; }
+  /* Hauteur fixe, largeur libre : le logo garde ses proportions quel que
+     soit le fichier qu'on y remettra plus tard. */
+  .marque img { height: 2.6rem; width: auto; display: block; }
 
   .nav-liens { display: flex; align-items: center; gap: 1.75rem; }
   .nav-liens a {
-    text-decoration: none; font-size: 0.875rem; color: var(--nuit-2clair);
+    text-decoration: none; font-size: 0.875rem; color: var(--encre-2);
     transition: color 0.15s ease;
   }
-  .nav-liens a:hover { color: var(--nuit-clair); }
+  .nav-liens a:hover { color: var(--accent); }
   .nav-cta {
-    background: var(--nuit-accent); color: var(--nuit) !important;
-    padding: 0.55rem 1rem; font-weight: 600;
+    background: var(--accent); color: var(--sur-accent) !important;
+    padding: 0.6rem 1.1rem; font-weight: 600;
   }
-  .nav-cta:hover { opacity: 0.88; }
+  .nav-cta:hover { opacity: 0.9; }
   @media (max-width: 52rem) { .nav-liens .masquable { display: none; } }
 
   /* ── Héros ─────────────────────────────────────────────────────────────*/
@@ -180,7 +180,7 @@
     display: inline-flex; align-items: center; gap: 0.5rem;
     padding: 0.8rem 1.4rem; font-size: 0.9375rem; font-weight: 600;
     text-decoration: none; border: 1px solid transparent;
-    background: var(--accent-vif); color: #FFFFFF;
+    background: var(--accent-vif); color: var(--sur-accent);
     transition: opacity 0.15s ease;
   }
   .bouton:hover { opacity: 0.88; }
@@ -263,7 +263,7 @@
     padding: 0.3rem 0.55rem; white-space: nowrap; flex: none;
     border: 1px solid currentColor;
   }
-  .etat.dispo    { color: var(--vert-lisible); background: #6fbe4414; }
+  .etat.dispo    { color: var(--vert-lisible); background: var(--vert-t); }
   .etat.chantier { color: var(--ambre); }
   .etat.devis    { color: var(--ardoise); }
 
@@ -322,14 +322,28 @@
   .coordonnee a {
     font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 1.1875rem;
     text-decoration: none; letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
   }
   .coordonnee a:hover { color: var(--accent); }
+  .coordonnee .lieu {
+    font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 1.1875rem;
+    letter-spacing: -0.01em;
+  }
 
   /* ── Pied ──────────────────────────────────────────────────────────────*/
   .pied {
-    border-top: 1px solid var(--filet); padding: 2rem 0 2.75rem;
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+    border-top: 1px solid var(--filet); padding: 2.25rem 0 2.75rem;
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 1.5rem 2rem;
   }
+  .pied-marque { display: flex; align-items: center; gap: 1rem; }
+  .pied-marque img { height: 3.25rem; width: auto; display: block; }
+  .signature {
+    font-family: 'Archivo', sans-serif; font-weight: 500; font-style: italic;
+    color: var(--encre-2); font-size: 0.9375rem;
+  }
+  .pied-mentions { display: flex; flex-direction: column; gap: 0.2rem; text-align: right; }
+  @media (max-width: 40rem) { .pied-mentions { text-align: left; } }
 
   .apparait { opacity: 0; transform: translateY(0.9rem); transition: opacity 0.5s ease, transform 0.5s ease; }
   .apparait.vu { opacity: 1; transform: none; }
@@ -343,7 +357,9 @@
 
 <nav class="nav">
   <div class="large nav-int">
-    <a class="marque" href="#haut"><span class="puce"></span>Logiciels Pro &amp; Sur&nbsp;Mesure</a>
+    <a class="marque" href="#haut">
+      <img src="assets/logo.png" alt="Logiciels Pro &amp; Sur Mesure" width="352" height="360">
+    </a>
     <div class="nav-liens">
       <a class="masquable" href="#offre">Nos logiciels</a>
       <a class="masquable" href="#couverture">Couverture</a>
@@ -709,6 +725,14 @@
             <span class="etiquette">WhatsApp</span>
             <a href="https://wa.me/261340626129">+261 34 06 261 29</a>
           </div>
+          <div class="coordonnee">
+            <span class="etiquette">Courriel</span>
+            <a href="mailto:logicielsurmesures@gmail.com">logicielsurmesures@gmail.com</a>
+          </div>
+          <div class="coordonnee">
+            <span class="etiquette">Adresse</span>
+            <span class="lieu">Antananarivo, Madagascar</span>
+          </div>
         </div>
       </div>
     </div>
@@ -716,9 +740,15 @@
 </main>
 
 <footer class="large">
-  <div class="pied etiquette">
-    <span>Logiciels Pro &amp; Sur Mesure — Madagascar</span>
-    <span>Conçu et développé sur place</span>
+  <div class="pied">
+    <div class="pied-marque">
+      <img src="assets/logo.png" alt="Logiciels Pro &amp; Sur Mesure" width="352" height="360">
+      <p class="signature">Votre vision, notre expertise.</p>
+    </div>
+    <div class="pied-mentions etiquette">
+      <span>Antananarivo, Madagascar</span>
+      <span>Conçu et développé sur place</span>
+    </div>
   </div>
 </footer>
 
