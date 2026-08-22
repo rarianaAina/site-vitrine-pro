@@ -1,3 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!--
+  Le fichier commençait directement par <title>, sans doctype ni <head>.
+  Trois conséquences, toutes mesurées avant correction :
+
+  1. Sans doctype, le navigateur bascule en mode « quirks » — un modèle de
+     boîte hérité d'avant les standards, où les largeurs ne se calculent pas
+     comme le CSS moderne le suppose.
+
+  2. Sans <meta charset>, l'encodage est deviné. Servi sans en-tête HTTP
+     adéquat, le texte tombait en windows-1257 : « démonstration » devenait
+     « dĆ©monstration ». Vercel ajoutait l'en-tête et masquait le défaut ; un
+     autre hébergement ne le fera pas.
+
+  3. Sans <meta viewport>, un téléphone de 390 px rendait la page sur 980 px.
+     Tout était deux fois et demie trop petit, et il fallait pincer pour lire —
+     sur un site qui s'adresse d'abord à des gérants équipés d'un téléphone.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logiciels Pro &amp; Sur Mesure</title>
 <meta name="description" content="Logiciels de gestion pour entreprises malgaches : caisse, prise de rendez-vous, gestion d'école et développement sur mesure. Conçus pour fonctionner sans connexion permanente.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -355,6 +377,9 @@
   }
 </style>
 
+</head>
+<body>
+
 <nav class="nav">
   <div class="large nav-int">
     <a class="marque" href="#haut">
@@ -383,6 +408,15 @@
 
       <div class="actions">
         <a class="bouton" href="#contact">Demander une démonstration</a>
+        <!-- Le portail présente les applications et y mène. Nouvel onglet :
+             on ne fait pas quitter la page de vente à qui vient seulement
+             regarder. -->
+        <a
+          class="bouton creux"
+          href="https://portail-three-xi.vercel.app/"
+          target="_blank"
+          rel="noopener"
+        >Essayer en ligne</a>
         <a class="bouton creux" href="#offre">Consulter l’offre</a>
       </div>
 
@@ -608,6 +642,11 @@
         <p>
           Sur place, gratuite, sans engagement. Vous manipulez le logiciel avec
           vos propres articles et vos propres prix.
+        </p>
+        <p>
+          Vous pouvez aussi
+          <a href="https://portail-three-xi.vercel.app/" target="_blank" rel="noopener">essayer dès
+          maintenant en ligne</a>, sans rendez-vous ni inscription.
         </p>
       </div>
       <div class="etape">
@@ -858,3 +897,5 @@
     }
   })();
 </script>
+</body>
+</html>
