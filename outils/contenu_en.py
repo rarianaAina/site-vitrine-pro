@@ -104,7 +104,7 @@ PAGES["accueil"] = {
       <article class="carte">
         <span class="etat">Quote on request</span>
         <h3>Odoo &amp; custom software</h3>
-        <p>Odoo 19 modules: Malagasy payroll, Mobile Money at the till, budgets, dashboards and portals. And software built for you.</p>
+        <p>Odoo modules for every version, Community and Enterprise: Malagasy payroll, Mobile Money at the till, budgets, dashboards and portals. And software built for you.</p>
         <a class="lien" href="/en/odoo-custom-development/">Discover our services</a>
       </article>
     </div>
@@ -424,17 +424,17 @@ PAGES["odoo"] = {
     "court": "Odoo & Custom",
     "titre": "Odoo Modules for Madagascar and Custom Software",
     "description": (
-        "Odoo 19 modules: Malagasy payroll with IRSA, CNaPS and OSTIE, Mobile Money at the till and "
-        "statement reconciliation. Custom software development."
+        "Odoo modules for every version, Community and Enterprise: Malagasy payroll, "
+        "Mobile Money at the till and statement reconciliation. Custom software development."
     ),
     "corps": """
 <section class="ouverture">
   <div class="conteneur avec-visuel">
     <div class="ouverture-texte">
-      <span class="surtitre">Odoo 19 · Custom development</span>
+      <span class="surtitre">Odoo Community and Enterprise · Custom development</span>
       <h1>Odoo adapted to Malagasy rules, and software <em>built for you</em>.</h1>
-      <p class="chapeau">We build modules for Odoo 19, and custom software when no standard product
-      fits the way you work.</p>
+      <p class="chapeau">We build modules for every version of Odoo, Community and Enterprise, and custom software
+      when no standard product fits the way you work.</p>
       <ul class="coches">
         <li><strong>Malagasy payroll.</strong> IRSA, CNaPS and OSTIE calculated by Odoo.</li>
         <li><strong>Mobile Money.</strong> At the till, then matched with statements.</li>
@@ -453,7 +453,7 @@ PAGES["odoo"] = {
 
 <section class="fond-surface">
   <div class="conteneur">
-    <span class="surtitre">Odoo 19 modules</span>
+    <span class="surtitre">Odoo modules</span>
     <h2>Three modules for Malagasy companies.</h2>
     <div class="grille">
       <article class="carte">

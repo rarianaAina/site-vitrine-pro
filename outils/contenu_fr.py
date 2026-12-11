@@ -105,7 +105,7 @@ PAGES["accueil"] = {
       <article class="carte">
         <span class="etat">Sur devis</span>
         <h3>Odoo et sur mesure</h3>
-        <p>Modules Odoo 19 : paie malgache, Mobile Money en caisse, budget, tableaux de bord et portails. Et des logiciels développés pour vous.</p>
+        <p>Modules Odoo Community et Enterprise, toutes versions : paie malgache, Mobile Money en caisse, budget, tableaux de bord et portails. Et des logiciels développés pour vous.</p>
         <a class="lien" href="/odoo-sur-mesure/">Découvrir nos services</a>
       </article>
     </div>
@@ -424,17 +424,17 @@ PAGES["odoo"] = {
     "court": "Odoo et sur mesure",
     "titre": "Modules Odoo pour Madagascar et développement sur mesure",
     "description": (
-        "Modules Odoo 19 : paie malgache IRSA, CNaPS et OSTIE, Mobile Money en caisse et rapprochement "
-        "des relevés. Développement de logiciels sur mesure."
+        "Modules Odoo Community et Enterprise, toutes versions : paie malgache, "
+        "Mobile Money en caisse et rapprochement des relevés. Développement de logiciels sur mesure."
     ),
     "corps": """
 <section class="ouverture">
   <div class="conteneur avec-visuel">
     <div class="ouverture-texte">
-      <span class="surtitre">Odoo 19 · Développement sur mesure</span>
+      <span class="surtitre">Odoo Community et Enterprise · Développement sur mesure</span>
       <h1>Odoo adapté aux règles malgaches, et des logiciels <em>faits pour vous</em>.</h1>
-      <p class="chapeau">Nous développons des modules pour Odoo 19 et des logiciels sur mesure quand aucun
-      produit standard ne correspond à votre façon de travailler.</p>
+      <p class="chapeau">Nous développons des modules pour toutes les versions d’Odoo, Community et Enterprise,
+      et des logiciels sur mesure quand aucun produit standard ne correspond à votre façon de travailler.</p>
       <ul class="coches">
         <li><strong>Paie malgache.</strong> IRSA, CNaPS et OSTIE calculés par Odoo.</li>
         <li><strong>Mobile Money.</strong> En caisse, puis rapproché des relevés.</li>
@@ -453,7 +453,7 @@ PAGES["odoo"] = {
 
 <section class="fond-surface">
   <div class="conteneur">
-    <span class="surtitre">Modules Odoo 19</span>
+    <span class="surtitre">Modules Odoo</span>
     <h2>Trois modules pour les entreprises malgaches.</h2>
     <div class="grille">
       <article class="carte">
