@@ -17,7 +17,7 @@ LOGICIELS = [
     ("gestion-financiere", "Ventes, dépenses et bénéfice net du mois, sans connexion.", "Disponible"),
     ("mobi-stock", "Stock et caisse des boutiques de téléphones, suivi par IMEI.", "Sur démonstration"),
     ("applive", "Une boutique en ligne pour les articles montrés en live.", "Disponible"),
-    ("mes-outils", "Tableau de bord de travail pour freelances et assistants.", "Gratuit"),
+    ("mes-outils", "Tableau de bord de travail pour freelances et assistants.", "Disponible"),
 ]
 
 CONTACT_SURTITRE = "Contact"
@@ -97,7 +97,7 @@ PAGES["accueil"] = {
         <a class="lien" href="/applive/">Découvrir AppLive</a>
       </article>
       <article class="carte">
-        <span class="etat disponible">Gratuit</span>
+        <span class="etat disponible">Disponible</span>
         <h3>Mes outils</h3>
         <p>Un tableau de bord de travail pour freelances et assistants : tâches, contacts, factures, dépenses et mails, sur Windows et Linux.</p>
         <a class="lien" href="/mes-outils/">Découvrir Mes outils</a>
@@ -119,7 +119,7 @@ PAGES["accueil"] = {
     <ul class="fonctions">
       <li><strong>Le travail continue sans réseau</strong><span>Gestion financière, Mobi Stock et Mes outils enregistrent tout sur votre ordinateur. Une coupure ne bloque ni une vente ni une facture.</span></li>
       <li><strong>Vos données restent chez vous</strong><span>Elles vivent sur vos postes, pas sur un serveur à l’étranger. Vous les sauvegardez et les exportez vous-même.</span></li>
-      <li><strong>Vous essayez avant de payer</strong><span>30 jours d’essai complet pour Gestion financière, Mobi Stock et AppLive. Mes outils est gratuit.</span></li>
+      <li><strong>Vous essayez avant de payer</strong><span>30 jours d’essai complet pour Gestion financière, Mobi Stock et AppLive.</span></li>
       <li><strong>Un ordinateur ordinaire suffit</strong><span>Pas de terminal propriétaire ni d’abonnement matériel. Vos logiciels tournent sur le PC que vous avez déjà.</span></li>
     </ul>
   </div>
@@ -356,9 +356,9 @@ PAGES["applive"] = {
 PAGES["mes-outils"] = {
     "chemin": "/mes-outils/",
     "court": "Mes outils",
-    "titre": "Mes outils · Tableau de bord gratuit pour Windows et Linux",
+    "titre": "Mes outils · Tableau de bord de travail pour Windows et Linux",
     "description": (
-        "Tableau de bord de travail gratuit pour freelances et assistants : tâches, contacts, devis et "
+        "Tableau de bord de travail pour freelances et assistants : tâches, contacts, devis et "
         "factures, dépenses, mails et agenda, sur votre PC."
     ),
     "corps": """
@@ -371,7 +371,7 @@ PAGES["mes-outils"] = {
       vos devis et factures, vos dépenses, vos mails et votre agenda. Au premier lancement, vous choisissez
       votre métier et gardez les applications qui vous servent.</p>
       <ul class="coches">
-        <li><strong>Gratuit.</strong> Code source ouvert, licence MIT.</li>
+        <li><strong>Windows et Linux.</strong> Sans droits administrateur.</li>
         <li><strong>Aucun compte.</strong> Vos données restent sur votre ordinateur.</li>
         <li><strong>Deux langues.</strong> Français et anglais, thème clair ou sombre.</li>
       </ul>
@@ -412,13 +412,8 @@ PAGES["mes-outils"] = {
       <tr><th scope="row">Système</th><td>Windows 10 et 11, ou Linux (AppImage), sans droits administrateur</td></tr>
       <tr><th scope="row">Connexion</th><td>Aucune, sauf pour vos mails. Pas de compte à créer.</td></tr>
       <tr><th scope="row">Langues</th><td>Français et anglais, thème clair ou sombre</td></tr>
-      <tr><th scope="row">Prix</th><td>Gratuit, code source ouvert (licence MIT)</td></tr>
       <tr><th scope="row">Guide</th><td><a href="https://github.com/rarianaAina/mes-outils/blob/main/docs/GUIDE.md">Guide d’utilisation illustré</a></td></tr>
     </table>
-    <div class="questions">
-      <details><summary>Windows affiche « Windows a protégé votre ordinateur ». Que faire ?</summary>
-        <p>L’installateur ne porte pas encore de certificat de signature. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</p></details>
-    </div>
   </div>
 </section>
 """,

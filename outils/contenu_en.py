@@ -16,7 +16,7 @@ LOGICIELS = [
     ("gestion-financiere", "Sales, expenses and monthly net profit, offline.", "Available"),
     ("mobi-stock", "Stock and till for phone shops, tracked by IMEI.", "Demo on request"),
     ("applive", "An online shop for the items you show in live videos.", "Available"),
-    ("mes-outils", "A work dashboard for freelancers and assistants.", "Free"),
+    ("mes-outils", "A work dashboard for freelancers and assistants.", "Available"),
 ]
 
 CONTACT_SURTITRE = "Contact"
@@ -96,7 +96,7 @@ PAGES["accueil"] = {
         <a class="lien" href="/en/applive/">Discover AppLive</a>
       </article>
       <article class="carte">
-        <span class="etat disponible">Free</span>
+        <span class="etat disponible">Available</span>
         <h3 translate="no">Mes outils</h3>
         <p>A work dashboard for freelancers and assistants: tasks, contacts, invoices, expenses and email, on Windows and Linux.</p>
         <a class="lien" href="/en/mes-outils/">Discover <span translate="no">Mes outils</span></a>
@@ -118,7 +118,7 @@ PAGES["accueil"] = {
     <ul class="fonctions">
       <li><strong>Work goes on without a network</strong><span>Gestion financière, Mobi Stock and <span translate="no">Mes outils</span> store everything on your computer. An outage blocks neither a sale nor an invoice.</span></li>
       <li><strong>Your data stays with you</strong><span>It lives on your computers, not on a server abroad. You back it up and export it yourself.</span></li>
-      <li><strong>You try before you pay</strong><span>A 30-day full trial for Gestion financière, Mobi Stock and AppLive. <span translate="no">Mes outils</span> is free.</span></li>
+      <li><strong>You try before you pay</strong><span>A 30-day full trial for Gestion financière, Mobi Stock and AppLive.</span></li>
       <li><strong>An ordinary computer is enough</strong><span>No proprietary terminal and no hardware subscription. Your software runs on the PC you already own.</span></li>
     </ul>
   </div>
@@ -356,9 +356,9 @@ PAGES["applive"] = {
 PAGES["mes-outils"] = {
     "chemin": "/en/mes-outils/",
     "court": "Mes outils",
-    "titre": "Mes outils · Free Work Dashboard for Windows and Linux",
+    "titre": "Mes outils · Work Dashboard for Windows and Linux",
     "description": (
-        "A free work dashboard for freelancers and assistants: tasks, contacts, quotes and invoices, "
+        "A work dashboard for freelancers and assistants: tasks, contacts, quotes and invoices, "
         "expenses, email and calendar, on your own PC."
     ),
     "corps": """
@@ -371,7 +371,7 @@ PAGES["mes-outils"] = {
       quotes and invoices, expenses, email and calendar. On first launch you pick your role and keep
       the apps you need.</p>
       <ul class="coches">
-        <li><strong>Free.</strong> Open source, MIT licence.</li>
+        <li><strong>Windows and Linux.</strong> No administrator rights needed.</li>
         <li><strong>No account.</strong> Your data stays on your computer.</li>
         <li><strong>Two languages.</strong> French and English, light or dark theme.</li>
       </ul>
@@ -412,13 +412,8 @@ PAGES["mes-outils"] = {
       <tr><th scope="row">System</th><td>Windows 10 and 11, or Linux (AppImage), no administrator rights needed</td></tr>
       <tr><th scope="row">Connection</th><td>None, except for your email. No account to create.</td></tr>
       <tr><th scope="row">Languages</th><td>French and English, light or dark theme</td></tr>
-      <tr><th scope="row">Price</th><td>Free, open source (MIT licence)</td></tr>
       <tr><th scope="row">Guide</th><td><a href="https://github.com/rarianaAina/mes-outils/blob/main/docs/GUIDE.en.md">Illustrated user guide</a></td></tr>
     </table>
-    <div class="questions">
-      <details><summary>Windows shows “Windows protected your PC”. What should I do?</summary>
-        <p>The installer does not carry a code-signing certificate yet. Click “More info”, then “Run anyway”.</p></details>
-    </div>
   </div>
 </section>
 """,
