@@ -7,8 +7,8 @@ en français (racine) et en anglais (`/en/`).
 | ------------------- | ---------------------- | -------------------------------- |
 | Accueil             | `/`                    | `/en/`                           |
 | Gestion financière  | `/gestion-financiere/` | `/en/financial-management/`      |
-| MOBI STOCK          | `/mobi-stock/`         | `/en/mobi-stock/`                |
-| APPLIVE             | `/applive/`            | `/en/applive/`                   |
+| Mobi Stock          | `/mobi-stock/`         | `/en/mobi-stock/`                |
+| AppLive             | `/applive/`            | `/en/applive/`                   |
 | Mes outils          | `/mes-outils/`         | `/en/mes-outils/`                |
 | Odoo et sur mesure  | `/odoo-sur-mesure/`    | `/en/odoo-custom-development/`   |
 
@@ -47,8 +47,12 @@ indique le plan du site.
   claire et version pour le mode sombre.
 - `assets/icone-32.png`, `icone-180.png`, `icone-512.png` : icônes d'onglet et
   d'écran d'accueil.
+- `assets/captures/` : captures des logiciels en WebP. Gestion financière et
+  Odoo sont prises sur des données fictives (« Glacier Analakely », « Société
+  Exemple SA ») ; aucun nom de client ne doit y apparaître.
 - `assets/style.css` : une seule feuille, mode clair et mode sombre suivant le
-  réglage de l'appareil. Accent bleu `#2563eb` (`#4f86f7` en sombre).
+  réglage de l'appareil. Menu flottant, boutons noirs arrondis, titres fins avec
+  un mot en italique, liens bleus `#2563eb` (`#6b9cf8` en sombre).
 
 ## Coordonnées
 

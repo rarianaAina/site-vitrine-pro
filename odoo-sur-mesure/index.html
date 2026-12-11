@@ -29,30 +29,41 @@
     <a class="marque" href="/" aria-label="A.RA, accueil">
       <picture>
         <source srcset="/assets/logo-ara-sombre.png" media="(prefers-color-scheme: dark)">
-        <img src="/assets/logo-ara.png" width="176" height="56" alt="A.RA" fetchpriority="high">
+        <img src="/assets/logo-ara.png" width="126" height="40" alt="A.RA">
       </picture>
     </a>
     <nav class="navigation" aria-label="Navigation principale">
       <a href="/gestion-financiere/">Gestion financière</a>
-      <a href="/mobi-stock/">MOBI STOCK</a>
-      <a href="/applive/">APPLIVE</a>
+      <a href="/mobi-stock/">Mobi Stock</a>
+      <a href="/applive/">AppLive</a>
       <a href="/mes-outils/">Mes outils</a>
       <a href="/odoo-sur-mesure/" aria-current="page">Odoo et sur mesure</a>
-      <a href="#contact">Contact</a>
       <a class="langue" href="/en/odoo-custom-development/" hreflang="en" lang="en">English</a>
     </nav>
+    <a class="bouton petit" href="#contact">Demander une démo</a>
   </div>
 </header>
 <main id="contenu">
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre">Odoo 19 · Développement sur mesure</span>
-    <h1>Odoo adapté aux règles malgaches, et des logiciels faits pour vous.</h1>
-    <p class="chapeau">Nous développons des modules pour Odoo 19 et des logiciels sur mesure quand aucun
-    produit standard ne correspond à votre façon de travailler.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Décrire votre besoin</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre">Odoo 19 · Développement sur mesure</span>
+      <h1>Odoo adapté aux règles malgaches, et des logiciels <em>faits pour vous</em>.</h1>
+      <p class="chapeau">Nous développons des modules pour Odoo 19 et des logiciels sur mesure quand aucun
+      produit standard ne correspond à votre façon de travailler.</p>
+      <ul class="coches">
+        <li><strong>Paie malgache.</strong> IRSA, CNaPS et OSTIE calculés par Odoo.</li>
+        <li><strong>Mobile Money.</strong> En caisse, puis rapproché des relevés.</li>
+        <li><strong>Sur mesure.</strong> Un devis après l’étude de votre besoin.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Décrire votre besoin</a>
+      </div>
     </div>
+    <figure class="visuel">
+      <img src="/assets/captures/odoo-tableau-de-bord-fr.webp" width="1440" height="900" fetchpriority="high"
+           alt="Tableau de bord de direction dans Odoo : chiffre d’affaires, marge brute, taux de marge par produit et produit vendu sous son coût">
+    </figure>
   </div>
 </section>
 
@@ -76,6 +87,23 @@
         <p>Importez le relevé de l’opérateur en CSV ou Excel. Le module signale les écarts de montant, les
         faux SMS et les paiements oubliés en caisse.</p>
       </article>
+    </div>
+    <div class="captures trois">
+      <figure>
+        <a href="/assets/captures/odoo-paie-fr.webp"><img src="/assets/captures/odoo-paie-fr.webp" width="1440" height="900" loading="lazy"
+             alt="Bulletin de paie Odoo d’un salarié malgache : salaire brut, CNaPS, OSTIE, IRSA avec réduction pour personnes à charge, salaire net et charges patronales"></a>
+        <figcaption>Paie Madagascar : IRSA, CNaPS et OSTIE sur le bulletin.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-mobile-money-fr.webp"><img src="/assets/captures/odoo-mobile-money-fr.webp" width="1440" height="900" loading="lazy"
+             alt="Caisse Odoo : paiement MVola avec saisie du numéro de transaction et du numéro du payeur"></a>
+        <figcaption>Référence Mobile Money : transaction et payeur saisis en caisse.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-rapprochement-fr.webp"><img src="/assets/captures/odoo-rapprochement-fr.webp" width="1440" height="780" loading="lazy"
+             alt="Relevé MVola rapproché dans Odoo : paiements confirmés, écart de montant, paiement absent de la caisse"></a>
+        <figcaption>Rapprochement : le relevé de l’opérateur face aux ventes de la caisse.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -123,6 +151,18 @@
         <p>Documents des véhicules avec alerte avant échéance, garage, entretiens, pneus, missions et contrôles physiques.</p>
       </article>
     </div>
+    <div class="captures">
+      <figure>
+        <a href="/assets/captures/odoo-controle-interne-fr.webp"><img src="/assets/captures/odoo-controle-interne-fr.webp" width="1440" height="872" loading="lazy"
+             alt="Tableau de bord du contrôle interne : situation par module, avancement des 74 contrôles du mois et anomalies"></a>
+        <figcaption>Contrôle interne comptable : 74 contrôles suivis mois par mois.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-budget-fr.webp"><img src="/assets/captures/odoo-budget-fr.webp" width="1440" height="900" loading="lazy"
+             alt="Budget annuel consolidé dans Odoo : compte de résultat prévisionnel par trimestre, chiffre d’affaires, achats et marges par famille"></a>
+        <figcaption>Budget annuel consolidé : compte de résultat prévisionnel par trimestre.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -155,7 +195,7 @@
 <footer class="pied">
   <div class="conteneur">
     <span>© 2026 A.RA · Développement logiciel et conseil, Antananarivo</span>
-    <nav aria-label="Nos logiciels"><a href="/gestion-financiere/">Gestion financière</a> <a href="/mobi-stock/">MOBI STOCK</a> <a href="/applive/">APPLIVE</a> <a href="/mes-outils/">Mes outils</a> <a href="/odoo-sur-mesure/">Odoo et sur mesure</a></nav>
+    <nav aria-label="Nos logiciels"><a href="/gestion-financiere/">Gestion financière</a> <a href="/mobi-stock/">Mobi Stock</a> <a href="/applive/">AppLive</a> <a href="/mes-outils/">Mes outils</a> <a href="/odoo-sur-mesure/">Odoo et sur mesure</a></nav>
   </div>
 </footer>
 </body>

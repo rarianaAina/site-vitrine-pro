@@ -4,13 +4,13 @@ EVITEMENT = "Skip to content"
 ACCUEIL_ARIA = "A.RA, home"
 NAV_ARIA = "Main navigation"
 LIBELLE_AUTRE_LANGUE = "Français"
+NAV_ACTION = "Book a Demo"
 NAVIGATION = [
     ("gestion-financiere", "Gestion financière"),
-    ("mobi-stock", "MOBI STOCK"),
-    ("applive", "APPLIVE"),
+    ("mobi-stock", "Mobi Stock"),
+    ("applive", "AppLive"),
     ("mes-outils", "Mes outils"),
     ("odoo", "Odoo & Custom"),
-    ("#contact", "Contact"),
 ]
 
 CONTACT_SURTITRE = "Contact"
@@ -43,20 +43,26 @@ PAGES["accueil"] = {
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre">Software publisher · Antananarivo</span>
-    <h1>Business software designed for Madagascar.</h1>
-    <p class="chapeau">Point of sale, stock, invoices, online selling. Our desktop software keeps working
-    when the network or the power goes down, and your data stays on your computers.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Request a Demo</a>
-      <a class="bouton secondaire" href="#logiciels">See Our Software</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre">Software publisher · Antananarivo</span>
+      <h1>Business software designed for <em>Madagascar</em>.</h1>
+      <p class="chapeau">Point of sale, stock, invoices, online selling. Our desktop software keeps working
+      when the network or the power goes down, and your data stays on your computers.</p>
+      <ul class="coches">
+        <li><strong>Built in Antananarivo.</strong> Developed and supported locally.</li>
+        <li><strong>Free trial.</strong> You test before you buy.</li>
+        <li><strong>Amounts in ariary.</strong> With no made-up decimals.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Request a Demo</a>
+        <a class="bouton secondaire" href="#logiciels">See Our Software</a>
+      </div>
     </div>
-    <ul class="reperes">
-      <li>Designed and built in Antananarivo</li>
-      <li>Free trial before you buy</li>
-      <li>Amounts in ariary, with no made-up decimals</li>
-    </ul>
+    <figure class="visuel">
+      <img src="/assets/captures/gestion-financiere-benefice.webp" width="1424" height="725" fetchpriority="high"
+           alt="Gestion financière profit screen: monthly net profit, sales excluding tax, expenses and depreciation in ariary">
+    </figure>
   </div>
 </section>
 
@@ -73,15 +79,15 @@ PAGES["accueil"] = {
       </article>
       <article class="carte">
         <span class="etat">Demo on request</span>
-        <h3 translate="no">MOBI STOCK</h3>
+        <h3 translate="no">Mobi Stock</h3>
         <p>For phone and computer shops: every device tracked by its IMEI, from purchase to sale.</p>
-        <a class="lien" href="/en/mobi-stock/">Discover MOBI STOCK</a>
+        <a class="lien" href="/en/mobi-stock/">Discover Mobi Stock</a>
       </article>
       <article class="carte">
         <span class="etat disponible">Available</span>
-        <h3 translate="no">APPLIVE</h3>
+        <h3 translate="no">AppLive</h3>
         <p>Your online shop for the items you show in live videos. Customers reserve, pay by Mobile Money, you deliver.</p>
-        <a class="lien" href="/en/applive/">Discover APPLIVE</a>
+        <a class="lien" href="/en/applive/">Discover AppLive</a>
       </article>
       <article class="carte">
         <span class="etat disponible">Free</span>
@@ -104,9 +110,9 @@ PAGES["accueil"] = {
     <span class="surtitre">Our principles</span>
     <h2>What you can expect from our software.</h2>
     <ul class="fonctions">
-      <li><strong>Work goes on without a network</strong><span>Gestion financière, MOBI STOCK and <span translate="no">Mes outils</span> store everything on your computer. An outage blocks neither a sale nor an invoice.</span></li>
+      <li><strong>Work goes on without a network</strong><span>Gestion financière, Mobi Stock and <span translate="no">Mes outils</span> store everything on your computer. An outage blocks neither a sale nor an invoice.</span></li>
       <li><strong>Your data stays with you</strong><span>It lives on your computers, not on a server abroad. You back it up and export it yourself.</span></li>
-      <li><strong>You try before you pay</strong><span>A 30-day full trial for Gestion financière, MOBI STOCK and APPLIVE. <span translate="no">Mes outils</span> is free.</span></li>
+      <li><strong>You try before you pay</strong><span>A 30-day full trial for Gestion financière, Mobi Stock and AppLive. <span translate="no">Mes outils</span> is free.</span></li>
       <li><strong>An ordinary computer is enough</strong><span>No proprietary terminal and no hardware subscription. Your software runs on the PC you already own.</span></li>
     </ul>
   </div>
@@ -137,15 +143,26 @@ PAGES["gestion-financiere"] = {
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre"><span translate="no">Gestion financière</span> · Windows</span>
-    <h1>Your monthly net profit, calculated on your own computer.</h1>
-    <p class="chapeau"><span translate="no">Gestion financière</span> (“financial management”) records your
-    sales, your expenses and the wear of your equipment, then gives you the real profit of each month.
-    It works without an internet connection.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Request a Demo</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre"><span translate="no">Gestion financière</span> · Windows</span>
+      <h1>Your monthly net profit, calculated <em>on your own computer</em>.</h1>
+      <p class="chapeau"><span translate="no">Gestion financière</span> (“financial management”) records your
+      sales, your expenses and the wear of your equipment, then gives you the real profit of each month.
+      It works without an internet connection. Screens are in French.</p>
+      <ul class="coches">
+        <li><strong>Net profit.</strong> Calculated every month, expenses and depreciation included.</li>
+        <li><strong>Works offline.</strong> An outage blocks no sale.</li>
+        <li><strong>30-day trial.</strong> Every feature, no commitment.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Request a Demo</a>
+      </div>
     </div>
+    <figure class="visuel">
+      <img src="/assets/captures/gestion-financiere-benefice.webp" width="1424" height="725" fetchpriority="high"
+           alt="Gestion financière profit screen: monthly net profit, sales excluding tax, expenses and depreciation in ariary">
+    </figure>
   </div>
 </section>
 
@@ -163,6 +180,13 @@ PAGES["gestion-financiere"] = {
       <li><strong>Till closing</strong><span>Note-by-note cash count at the end of the day, and accounting export as CSV.</span></li>
       <li><strong>Several companies</strong><span>Up to 5 companies on the same computer, each with its own books.</span></li>
     </ul>
+    <div class="captures">
+      <figure>
+        <img src="/assets/captures/gestion-financiere-analyses.webp" width="1424" height="775" loading="lazy"
+             alt="Gestion financière analysis screen: sales for the year month by month, compared with the previous year">
+        <figcaption>Sales for the year compared with the previous year, month by month. Screens in French.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -200,8 +224,8 @@ PAGES["gestion-financiere"] = {
 
 PAGES["mobi-stock"] = {
     "chemin": "/en/mobi-stock/",
-    "court": "MOBI STOCK",
-    "titre": "MOBI STOCK · Stock and Sales for Phone Shops",
+    "court": "Mobi Stock",
+    "titre": "Mobi Stock · Stock and Sales for Phone Shops",
     "description": (
         "Stock and point-of-sale software for phone and computer shops: IMEI tracking, purchases with "
         "customs costs, several shops, works offline."
@@ -209,12 +233,19 @@ PAGES["mobi-stock"] = {
     "corps": """
 <section class="ouverture">
   <div class="conteneur">
-    <span class="surtitre"><span translate="no">MOBI STOCK</span> · Windows and Linux</span>
-    <h1>Every phone tracked by its IMEI, from delivery to sale.</h1>
-    <p class="chapeau"><span translate="no">MOBI STOCK</span> runs the stock and the till of shops selling
-    smartphones, accessories and computer equipment. You know where each device is and what it cost you.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Request a Demo</a>
+    <div class="ouverture-texte">
+      <span class="surtitre"><span translate="no">Mobi Stock</span> · Windows and Linux</span>
+      <h1>Every phone tracked by its IMEI, <em>from delivery to sale</em>.</h1>
+      <p class="chapeau"><span translate="no">Mobi Stock</span> runs the stock and the till of shops selling
+      smartphones, accessories and computer equipment. You know where each device is and what it cost you.</p>
+      <ul class="coches">
+        <li><strong>Stock and till.</strong> In one program.</li>
+        <li><strong>Several shops.</strong> Up to three shops linked over a network.</li>
+        <li><strong>30-day trial.</strong> On your own stock.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Request a Demo</a>
+      </div>
     </div>
   </div>
 </section>
@@ -222,7 +253,7 @@ PAGES["mobi-stock"] = {
 <section class="fond-surface">
   <div class="conteneur">
     <span class="surtitre">Features</span>
-    <h2>What <span translate="no">MOBI STOCK</span> does.</h2>
+    <h2>What <span translate="no">Mobi Stock</span> does.</h2>
     <ul class="fonctions">
       <li><strong>IMEI tracking</strong><span>Each IMEI checked and unique, or a serial number for computer equipment.</span></li>
       <li><strong>Point of sale</strong><span>Barcode scanning, split payments and printed receipt.</span></li>
@@ -254,44 +285,49 @@ PAGES["mobi-stock"] = {
 
 PAGES["applive"] = {
     "chemin": "/en/applive/",
-    "court": "APPLIVE",
-    "titre": "APPLIVE · Online Shop for Live Sellers",
+    "court": "AppLive",
+    "titre": "AppLive · Online Shop for Live Sellers",
     "description": (
         "Put the items you show in live videos online. 15-minute reservation, payment by Mobile Money "
         "or on delivery, confirmation by WhatsApp. 30-day trial."
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre"><span translate="no">APPLIVE</span> · Web app</span>
-    <h1>Missed it in the live? It is waiting for you here.</h1>
-    <p class="chapeau"><span translate="no">APPLIVE</span> gives your Facebook, TikTok or Instagram live an online
-    shop. Your customers reserve an item, pay by Mobile Money or on delivery, and confirm with you on WhatsApp.</p>
-    <div class="actions">
-      <a class="bouton" href="https://applive-go.vercel.app/demo">See the Demo Shop</a>
-      <a class="bouton secondaire" href="#contact">Open My Shop</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre"><span translate="no">AppLive</span> · Web app</span>
+      <h1>Missed it in the live? <em>It is waiting for you here.</em></h1>
+      <p class="chapeau"><span translate="no">AppLive</span> gives your Facebook, TikTok or Instagram live an online
+      shop. Your customers reserve an item, pay by Mobile Money or on delivery, and confirm with you on WhatsApp.</p>
+      <ul class="coches">
+        <li><strong>15-minute reservation.</strong> The item is held for one customer.</li>
+        <li><strong>Mobile Money.</strong> MVola, Orange Money and Airtel Money.</li>
+        <li><strong>French and Malagasy.</strong> Your customers pick their language.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="https://applive-go.vercel.app/demo">See the Demo Shop</a>
+        <a class="bouton secondaire" href="#contact">Open My Shop</a>
+      </div>
     </div>
+    <figure class="visuel telephone">
+      <img src="/assets/applive-accueil.jpg" width="360" height="640" fetchpriority="high"
+           alt="Home page of an AppLive shop on a phone: items with their price in ariary, FR or MG language choice">
+    </figure>
   </div>
 </section>
 
 <section class="fond-surface">
   <div class="conteneur">
     <span class="surtitre">Features</span>
-    <h2>What <span translate="no">APPLIVE</span> does.</h2>
-    <div class="grille deux">
-      <ul class="fonctions">
-        <li><strong>Catalogue</strong><span>Search, filters, product pages with several photos. Customers fill their basket without an account.</span></li>
-        <li><strong>15-minute reservation</strong><span>The item is held for one customer, then goes back on sale if nobody pays.</span></li>
-        <li><strong>Payment</strong><span>MVola, Orange Money or Airtel Money with your merchant number, or payment on delivery.</span></li>
-        <li><strong>Confirmation</strong><span>A pre-filled message to your WhatsApp or Messenger.</span></li>
-        <li><strong>Back office</strong><span>Add products and photos, manage reservations, see the parcels to deliver grouped by customer.</span></li>
-        <li><strong>French and Malagasy</strong><span>Your customers switch language in one tap.</span></li>
-      </ul>
-      <figure>
-        <img src="/assets/applive-accueil.jpg" width="360" height="640" loading="lazy"
-             alt="APPLIVE shop home screen on a phone: items with prices in ariary and a FR or MG language switch">
-      </figure>
-    </div>
+    <h2>What <span translate="no">AppLive</span> does.</h2>
+    <ul class="fonctions">
+      <li><strong>Catalogue</strong><span>Search, filters, product pages with several photos. Customers fill their basket without an account.</span></li>
+      <li><strong>15-minute reservation</strong><span>The item is held for one customer, then goes back on sale if nobody pays.</span></li>
+      <li><strong>Payment</strong><span>MVola, Orange Money or Airtel Money with your merchant number, or payment on delivery.</span></li>
+      <li><strong>Confirmation</strong><span>A pre-filled message to your WhatsApp or Messenger.</span></li>
+      <li><strong>Back office</strong><span>Add products and photos, manage reservations, see the parcels to deliver grouped by customer.</span></li>
+      <li><strong>French and Malagasy</strong><span>Your customers switch language in one tap.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -321,16 +357,27 @@ PAGES["mes-outils"] = {
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre"><span translate="no">Mes outils</span> · Windows and Linux</span>
-    <h1>Your working day, one click away.</h1>
-    <p class="chapeau">A small bubble floats on your screen. One click opens your tasks, contacts,
-    quotes and invoices, expenses, email and calendar. On first launch you pick your role and keep
-    the apps you need.</p>
-    <div class="actions">
-      <a class="bouton" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-Setup.exe">Download for Windows</a>
-      <a class="bouton secondaire" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-x86_64.AppImage">Download for Linux</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre"><span translate="no">Mes outils</span> · Windows and Linux</span>
+      <h1>Your working day, <em>one click away</em>.</h1>
+      <p class="chapeau">A small bubble floats on your screen. One click opens your tasks, contacts,
+      quotes and invoices, expenses, email and calendar. On first launch you pick your role and keep
+      the apps you need.</p>
+      <ul class="coches">
+        <li><strong>Free.</strong> Open source, MIT licence.</li>
+        <li><strong>No account.</strong> Your data stays on your computer.</li>
+        <li><strong>Two languages.</strong> French and English, light or dark theme.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-Setup.exe">Download for Windows</a>
+        <a class="bouton secondaire" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-x86_64.AppImage">Download for Linux</a>
+      </div>
     </div>
+    <figure class="visuel">
+      <img src="/assets/captures/mes-outils-accueil-en.webp" width="1280" height="800" fetchpriority="high"
+           alt="Mes outils home screen: today’s appointments, pinned notes, email, tasks, invoices to collect and monthly expenses">
+    </figure>
   </div>
 </section>
 
@@ -381,14 +428,25 @@ PAGES["odoo"] = {
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre">Odoo 19 · Custom development</span>
-    <h1>Odoo adapted to Malagasy rules, and software built for you.</h1>
-    <p class="chapeau">We build modules for Odoo 19, and custom software when no standard product
-    fits the way you work.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Describe Your Needs</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre">Odoo 19 · Custom development</span>
+      <h1>Odoo adapted to Malagasy rules, and software <em>built for you</em>.</h1>
+      <p class="chapeau">We build modules for Odoo 19, and custom software when no standard product
+      fits the way you work.</p>
+      <ul class="coches">
+        <li><strong>Malagasy payroll.</strong> IRSA, CNaPS and OSTIE calculated by Odoo.</li>
+        <li><strong>Mobile Money.</strong> At the till, then matched with statements.</li>
+        <li><strong>Custom work.</strong> A quote once we have studied your needs.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Describe Your Needs</a>
+      </div>
     </div>
+    <figure class="visuel">
+      <img src="/assets/captures/odoo-tableau-de-bord-en.webp" width="1440" height="900" fetchpriority="high"
+           alt="Management dashboard in Odoo: revenue, gross margin, margin rate per product and a product sold below cost">
+    </figure>
   </div>
 </section>
 
@@ -412,6 +470,23 @@ PAGES["odoo"] = {
         <p>Import the operator statement as CSV or Excel. The module flags amount gaps, fake text
         messages and payments missed at the till.</p>
       </article>
+    </div>
+    <div class="captures trois">
+      <figure>
+        <a href="/assets/captures/odoo-paie-en.webp"><img src="/assets/captures/odoo-paie-en.webp" width="1440" height="900" loading="lazy"
+             alt="Odoo payslip of a Malagasy employee: gross salary, CNaPS, OSTIE, IRSA with dependant reduction, net salary and employer contributions"></a>
+        <figcaption>Madagascar payroll: IRSA, CNaPS and OSTIE on the payslip.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-mobile-money-en.webp"><img src="/assets/captures/odoo-mobile-money-en.webp" width="1440" height="900" loading="lazy"
+             alt="Odoo point of sale: MVola payment with the transaction number and the payer number"></a>
+        <figcaption>Mobile Money reference: transaction and payer entered at the till.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-rapprochement-en.webp"><img src="/assets/captures/odoo-rapprochement-en.webp" width="1440" height="780" loading="lazy"
+             alt="MVola statement matched in Odoo: confirmed payments, amount gap, payment missing from the till"></a>
+        <figcaption>Reconciliation: the operator statement against the till sales.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -458,6 +533,18 @@ PAGES["odoo"] = {
         <h3>Vehicle fleet</h3>
         <p>Vehicle documents with alerts before expiry, garage, maintenance, tyres, missions and physical checks.</p>
       </article>
+    </div>
+    <div class="captures">
+      <figure>
+        <a href="/assets/captures/odoo-controle-interne-en.webp"><img src="/assets/captures/odoo-controle-interne-en.webp" width="1440" height="852" loading="lazy"
+             alt="Internal control dashboard: status by module, progress of the 74 monthly controls and findings"></a>
+        <figcaption>Internal accounting control: 74 controls tracked month by month.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-budget-en.webp"><img src="/assets/captures/odoo-budget-en.webp" width="1440" height="900" loading="lazy"
+             alt="Consolidated annual budget in Odoo: forecast income statement by quarter, revenue, purchases and margins by family"></a>
+        <figcaption>Consolidated annual budget: forecast income statement by quarter.</figcaption>
+      </figure>
     </div>
   </div>
 </section>

@@ -56,12 +56,13 @@ def entete(langue, page_id):
     <a class="marque" href="{chemin_de(langue, 'accueil')}" aria-label="{echapper(c.ACCUEIL_ARIA)}">
       <picture>
         <source srcset="/assets/logo-ara-sombre.png" media="(prefers-color-scheme: dark)">
-        <img src="/assets/logo-ara.png" width="176" height="56" alt="A.RA" fetchpriority="high">
+        <img src="/assets/logo-ara.png" width="126" height="40" alt="A.RA">
       </picture>
     </a>
     <nav class="navigation" aria-label="{echapper(c.NAV_ARIA)}">
       {chr(10).join('      ' + l for l in liens).strip()}
     </nav>
+    <a class="bouton petit" href="#contact">{echapper(c.NAV_ACTION)}</a>
   </div>
 </header>"""
 

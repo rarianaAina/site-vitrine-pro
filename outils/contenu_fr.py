@@ -4,13 +4,13 @@ EVITEMENT = "Aller au contenu"
 ACCUEIL_ARIA = "A.RA, accueil"
 NAV_ARIA = "Navigation principale"
 LIBELLE_AUTRE_LANGUE = "English"
+NAV_ACTION = "Demander une démo"
 NAVIGATION = [
     ("gestion-financiere", "Gestion financière"),
-    ("mobi-stock", "MOBI STOCK"),
-    ("applive", "APPLIVE"),
+    ("mobi-stock", "Mobi Stock"),
+    ("applive", "AppLive"),
     ("mes-outils", "Mes outils"),
     ("odoo", "Odoo et sur mesure"),
-    ("#contact", "Contact"),
 ]
 
 CONTACT_SURTITRE = "Contact"
@@ -43,20 +43,26 @@ PAGES["accueil"] = {
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre">Éditeur de logiciels · Antananarivo</span>
-    <h1>Des logiciels de gestion pensés pour Madagascar.</h1>
-    <p class="chapeau">Caisse, stock, factures, vente en ligne. Nos logiciels de bureau continuent de
-    fonctionner quand le réseau ou le courant coupe, et vos données restent sur vos ordinateurs.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Demander une démonstration</a>
-      <a class="bouton secondaire" href="#logiciels">Voir les logiciels</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre">Éditeur de logiciels · Antananarivo</span>
+      <h1>Des logiciels de gestion pensés pour <em>Madagascar</em>.</h1>
+      <p class="chapeau">Caisse, stock, factures, vente en ligne. Nos logiciels de bureau continuent de
+      fonctionner quand le réseau ou le courant coupe, et vos données restent sur vos ordinateurs.</p>
+      <ul class="coches">
+        <li><strong>Conçus à Antananarivo.</strong> Développés et suivis sur place.</li>
+        <li><strong>Essai gratuit.</strong> Vous testez avant tout achat.</li>
+        <li><strong>Montants en ariary.</strong> Sans décimale inventée.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Demander une démonstration</a>
+        <a class="bouton secondaire" href="#logiciels">Voir les logiciels</a>
+      </div>
     </div>
-    <ul class="reperes">
-      <li>Conçus et développés à Antananarivo</li>
-      <li>Essai gratuit avant tout achat</li>
-      <li>Montants en ariary, sans décimale inventée</li>
-    </ul>
+    <figure class="visuel">
+      <img src="/assets/captures/gestion-financiere-benefice.webp" width="1424" height="725" fetchpriority="high"
+           alt="Écran Bénéfice de Gestion financière : bénéfice net du mois, ventes hors taxes, dépenses et amortissement en ariary">
+    </figure>
   </div>
 </section>
 
@@ -73,15 +79,15 @@ PAGES["accueil"] = {
       </article>
       <article class="carte">
         <span class="etat">Sur démonstration</span>
-        <h3>MOBI STOCK</h3>
+        <h3>Mobi Stock</h3>
         <p>Pour les boutiques de téléphones et d’informatique : chaque appareil suivi par son IMEI, de l’achat à la vente.</p>
-        <a class="lien" href="/mobi-stock/">Découvrir MOBI STOCK</a>
+        <a class="lien" href="/mobi-stock/">Découvrir Mobi Stock</a>
       </article>
       <article class="carte">
         <span class="etat disponible">Disponible</span>
-        <h3>APPLIVE</h3>
+        <h3>AppLive</h3>
         <p>Votre boutique en ligne pour les articles montrés en live. Le client réserve, paie par Mobile Money, vous livrez.</p>
-        <a class="lien" href="/applive/">Découvrir APPLIVE</a>
+        <a class="lien" href="/applive/">Découvrir AppLive</a>
       </article>
       <article class="carte">
         <span class="etat disponible">Gratuit</span>
@@ -104,9 +110,9 @@ PAGES["accueil"] = {
     <span class="surtitre">Nos principes</span>
     <h2>Ce que vous pouvez attendre de nos logiciels.</h2>
     <ul class="fonctions">
-      <li><strong>Le travail continue sans réseau</strong><span>Gestion financière, MOBI STOCK et Mes outils enregistrent tout sur votre ordinateur. Une coupure ne bloque ni une vente ni une facture.</span></li>
+      <li><strong>Le travail continue sans réseau</strong><span>Gestion financière, Mobi Stock et Mes outils enregistrent tout sur votre ordinateur. Une coupure ne bloque ni une vente ni une facture.</span></li>
       <li><strong>Vos données restent chez vous</strong><span>Elles vivent sur vos postes, pas sur un serveur à l’étranger. Vous les sauvegardez et les exportez vous-même.</span></li>
-      <li><strong>Vous essayez avant de payer</strong><span>30 jours d’essai complet pour Gestion financière, MOBI STOCK et APPLIVE. Mes outils est gratuit.</span></li>
+      <li><strong>Vous essayez avant de payer</strong><span>30 jours d’essai complet pour Gestion financière, Mobi Stock et AppLive. Mes outils est gratuit.</span></li>
       <li><strong>Un ordinateur ordinaire suffit</strong><span>Pas de terminal propriétaire ni d’abonnement matériel. Vos logiciels tournent sur le PC que vous avez déjà.</span></li>
     </ul>
   </div>
@@ -137,14 +143,25 @@ PAGES["gestion-financiere"] = {
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre">Gestion financière · Windows</span>
-    <h1>Votre bénéfice net du mois, calculé sur votre ordinateur.</h1>
-    <p class="chapeau">Gestion financière enregistre vos ventes, vos dépenses et l’usure de votre matériel,
-    puis vous donne le bénéfice réel de chaque mois. Le logiciel fonctionne sans connexion.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Demander une démonstration</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre">Gestion financière · Windows</span>
+      <h1>Votre bénéfice net du mois, calculé <em>sur votre ordinateur</em>.</h1>
+      <p class="chapeau">Gestion financière enregistre vos ventes, vos dépenses et l’usure de votre matériel,
+      puis vous donne le bénéfice réel de chaque mois. Le logiciel fonctionne sans connexion.</p>
+      <ul class="coches">
+        <li><strong>Bénéfice net.</strong> Calculé chaque mois, dépenses et amortissements compris.</li>
+        <li><strong>Sans connexion.</strong> Une coupure ne bloque aucune vente.</li>
+        <li><strong>30 jours d’essai.</strong> Toutes les fonctions, sans engagement.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Demander une démonstration</a>
+      </div>
     </div>
+    <figure class="visuel">
+      <img src="/assets/captures/gestion-financiere-benefice.webp" width="1424" height="725" fetchpriority="high"
+           alt="Écran Bénéfice de Gestion financière : bénéfice net du mois, ventes hors taxes, dépenses et amortissement en ariary">
+    </figure>
   </div>
 </section>
 
@@ -162,6 +179,13 @@ PAGES["gestion-financiere"] = {
       <li><strong>Clôture de caisse</strong><span>Comptage billet par billet en fin de journée, et export comptable au format CSV.</span></li>
       <li><strong>Plusieurs sociétés</strong><span>Jusqu’à 5 sociétés sur le même ordinateur, chacune avec ses propres comptes.</span></li>
     </ul>
+    <div class="captures">
+      <figure>
+        <img src="/assets/captures/gestion-financiere-analyses.webp" width="1424" height="775" loading="lazy"
+             alt="Écran Analyses de Gestion financière : ventes de l’année mois par mois, comparées à l’année précédente">
+        <figcaption>Les ventes de l’année comparées à l’année précédente, mois par mois.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -199,8 +223,8 @@ PAGES["gestion-financiere"] = {
 
 PAGES["mobi-stock"] = {
     "chemin": "/mobi-stock/",
-    "court": "MOBI STOCK",
-    "titre": "MOBI STOCK · Gestion de boutique de téléphones",
+    "court": "Mobi Stock",
+    "titre": "Mobi Stock · Gestion de boutique de téléphones",
     "description": (
         "Logiciel de stock et de caisse pour boutiques de téléphones et d’informatique : suivi par IMEI, "
         "achats avec frais de douane, plusieurs boutiques, sans connexion."
@@ -208,12 +232,19 @@ PAGES["mobi-stock"] = {
     "corps": """
 <section class="ouverture">
   <div class="conteneur">
-    <span class="surtitre">MOBI STOCK · Windows et Linux</span>
-    <h1>Chaque téléphone suivi par son IMEI, de l’arrivage à la vente.</h1>
-    <p class="chapeau">MOBI STOCK gère le stock et la caisse des boutiques de smartphones, d’accessoires et de
-    matériel informatique. Vous savez où se trouve chaque appareil et combien il vous a coûté.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Demander une démonstration</a>
+    <div class="ouverture-texte">
+      <span class="surtitre">Mobi Stock · Windows et Linux</span>
+      <h1>Chaque téléphone suivi par son IMEI, <em>de l’arrivage à la vente</em>.</h1>
+      <p class="chapeau">Mobi Stock gère le stock et la caisse des boutiques de smartphones, d’accessoires et de
+      matériel informatique. Vous savez où se trouve chaque appareil et combien il vous a coûté.</p>
+      <ul class="coches">
+        <li><strong>Stock et caisse.</strong> Dans un seul logiciel.</li>
+        <li><strong>Plusieurs boutiques.</strong> Jusqu’à trois boutiques reliées en réseau.</li>
+        <li><strong>30 jours d’essai.</strong> Sur votre propre stock.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Demander une démonstration</a>
+      </div>
     </div>
   </div>
 </section>
@@ -221,7 +252,7 @@ PAGES["mobi-stock"] = {
 <section class="fond-surface">
   <div class="conteneur">
     <span class="surtitre">Fonctions</span>
-    <h2>Ce que fait MOBI STOCK.</h2>
+    <h2>Ce que fait Mobi Stock.</h2>
     <ul class="fonctions">
       <li><strong>Suivi par IMEI</strong><span>IMEI contrôlé et unique, ou numéro de série pour le matériel informatique.</span></li>
       <li><strong>Caisse</strong><span>Lecture des codes, paiements mixtes et ticket imprimé.</span></li>
@@ -253,44 +284,49 @@ PAGES["mobi-stock"] = {
 
 PAGES["applive"] = {
     "chemin": "/applive/",
-    "court": "APPLIVE",
-    "titre": "APPLIVE · Boutique en ligne pour vendeurs en live",
+    "court": "AppLive",
+    "titre": "AppLive · Boutique en ligne pour vendeurs en live",
     "description": (
         "Mettez en ligne les articles montrés en live. Réservation de 15 minutes, paiement Mobile Money "
         "ou à la livraison, confirmation par WhatsApp. Essai 30 jours."
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre">APPLIVE · Application web</span>
-    <h1>Vous l’avez raté en live ? Il vous attend ici.</h1>
-    <p class="chapeau">APPLIVE donne à votre live Facebook, TikTok ou Instagram une boutique en ligne. Vos clients
-    réservent une pièce, la paient par Mobile Money ou à la livraison, et vous confirment par WhatsApp.</p>
-    <div class="actions">
-      <a class="bouton" href="https://applive-go.vercel.app/demo">Voir la boutique de démonstration</a>
-      <a class="bouton secondaire" href="#contact">Ouvrir ma boutique</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre">AppLive · Application web</span>
+      <h1>Vous l’avez raté en live ? <em>Il vous attend ici.</em></h1>
+      <p class="chapeau">AppLive donne à votre live Facebook, TikTok ou Instagram une boutique en ligne. Vos clients
+      réservent une pièce, la paient par Mobile Money ou à la livraison, et vous confirment par WhatsApp.</p>
+      <ul class="coches">
+        <li><strong>Réservation de 15 minutes.</strong> La pièce est bloquée pour un seul client.</li>
+        <li><strong>Mobile Money.</strong> MVola, Orange Money et Airtel Money.</li>
+        <li><strong>Français et malgache.</strong> Votre client choisit sa langue.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="https://applive-go.vercel.app/demo">Voir la boutique de démonstration</a>
+        <a class="bouton secondaire" href="#contact">Ouvrir ma boutique</a>
+      </div>
     </div>
+    <figure class="visuel telephone">
+      <img src="/assets/applive-accueil.jpg" width="360" height="640" fetchpriority="high"
+           alt="Accueil d’une boutique AppLive sur téléphone : articles avec leur prix en ariary, choix de la langue FR ou MG">
+    </figure>
   </div>
 </section>
 
 <section class="fond-surface">
   <div class="conteneur">
     <span class="surtitre">Fonctions</span>
-    <h2>Ce que fait APPLIVE.</h2>
-    <div class="grille deux">
-      <ul class="fonctions">
-        <li><strong>Catalogue</strong><span>Recherche, filtres, fiche produit avec plusieurs photos. Le client remplit son panier sans compte.</span></li>
-        <li><strong>Réservation de 15 minutes</strong><span>La pièce est bloquée pour un seul client, puis remise en vente si personne ne paie.</span></li>
-        <li><strong>Paiement</strong><span>MVola, Orange Money ou Airtel Money avec votre numéro marchand, ou paiement à la livraison.</span></li>
-        <li><strong>Confirmation</strong><span>Message prérempli vers votre WhatsApp ou votre Messenger.</span></li>
-        <li><strong>Administration</strong><span>Ajout de produits et de photos, réservations, liste des colis à livrer regroupés par client.</span></li>
-        <li><strong>Français et malgache</strong><span>Votre client choisit sa langue d’un geste.</span></li>
-      </ul>
-      <figure>
-        <img src="/assets/applive-accueil.jpg" width="360" height="640" loading="lazy"
-             alt="Accueil d’une boutique APPLIVE sur téléphone : articles avec leur prix en ariary, choix de la langue FR ou MG">
-      </figure>
-    </div>
+    <h2>Ce que fait AppLive.</h2>
+    <ul class="fonctions">
+      <li><strong>Catalogue</strong><span>Recherche, filtres, fiche produit avec plusieurs photos. Le client remplit son panier sans compte.</span></li>
+      <li><strong>Réservation de 15 minutes</strong><span>La pièce est bloquée pour un seul client, puis remise en vente si personne ne paie.</span></li>
+      <li><strong>Paiement</strong><span>MVola, Orange Money ou Airtel Money avec votre numéro marchand, ou paiement à la livraison.</span></li>
+      <li><strong>Confirmation</strong><span>Message prérempli vers votre WhatsApp ou votre Messenger.</span></li>
+      <li><strong>Administration</strong><span>Ajout de produits et de photos, réservations, liste des colis à livrer regroupés par client.</span></li>
+      <li><strong>Français et malgache</strong><span>Votre client choisit sa langue d’un geste.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -320,16 +356,27 @@ PAGES["mes-outils"] = {
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre">Mes outils · Windows et Linux</span>
-    <h1>Votre journée de travail, ouverte d’un clic.</h1>
-    <p class="chapeau">Une petite bulle flotte sur votre écran. Un clic ouvre vos tâches, vos contacts,
-    vos devis et factures, vos dépenses, vos mails et votre agenda. Au premier lancement, vous choisissez
-    votre métier et gardez les applications qui vous servent.</p>
-    <div class="actions">
-      <a class="bouton" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-Setup.exe">Télécharger pour Windows</a>
-      <a class="bouton secondaire" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-x86_64.AppImage">Télécharger pour Linux</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre">Mes outils · Windows et Linux</span>
+      <h1>Votre journée de travail, <em>ouverte d’un clic</em>.</h1>
+      <p class="chapeau">Une petite bulle flotte sur votre écran. Un clic ouvre vos tâches, vos contacts,
+      vos devis et factures, vos dépenses, vos mails et votre agenda. Au premier lancement, vous choisissez
+      votre métier et gardez les applications qui vous servent.</p>
+      <ul class="coches">
+        <li><strong>Gratuit.</strong> Code source ouvert, licence MIT.</li>
+        <li><strong>Aucun compte.</strong> Vos données restent sur votre ordinateur.</li>
+        <li><strong>Deux langues.</strong> Français et anglais, thème clair ou sombre.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-Setup.exe">Télécharger pour Windows</a>
+        <a class="bouton secondaire" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-x86_64.AppImage">Télécharger pour Linux</a>
+      </div>
     </div>
+    <figure class="visuel">
+      <img src="/assets/captures/mes-outils-accueil-fr.webp" width="1280" height="800" fetchpriority="high"
+           alt="Accueil de Mes outils : rendez-vous du jour, notes épinglées, mails, tâches, factures à encaisser et dépenses du mois">
+    </figure>
   </div>
 </section>
 
@@ -380,14 +427,25 @@ PAGES["odoo"] = {
     ),
     "corps": """
 <section class="ouverture">
-  <div class="conteneur">
-    <span class="surtitre">Odoo 19 · Développement sur mesure</span>
-    <h1>Odoo adapté aux règles malgaches, et des logiciels faits pour vous.</h1>
-    <p class="chapeau">Nous développons des modules pour Odoo 19 et des logiciels sur mesure quand aucun
-    produit standard ne correspond à votre façon de travailler.</p>
-    <div class="actions">
-      <a class="bouton" href="#contact">Décrire votre besoin</a>
+  <div class="conteneur avec-visuel">
+    <div class="ouverture-texte">
+      <span class="surtitre">Odoo 19 · Développement sur mesure</span>
+      <h1>Odoo adapté aux règles malgaches, et des logiciels <em>faits pour vous</em>.</h1>
+      <p class="chapeau">Nous développons des modules pour Odoo 19 et des logiciels sur mesure quand aucun
+      produit standard ne correspond à votre façon de travailler.</p>
+      <ul class="coches">
+        <li><strong>Paie malgache.</strong> IRSA, CNaPS et OSTIE calculés par Odoo.</li>
+        <li><strong>Mobile Money.</strong> En caisse, puis rapproché des relevés.</li>
+        <li><strong>Sur mesure.</strong> Un devis après l’étude de votre besoin.</li>
+      </ul>
+      <div class="actions">
+        <a class="bouton" href="#contact">Décrire votre besoin</a>
+      </div>
     </div>
+    <figure class="visuel">
+      <img src="/assets/captures/odoo-tableau-de-bord-fr.webp" width="1440" height="900" fetchpriority="high"
+           alt="Tableau de bord de direction dans Odoo : chiffre d’affaires, marge brute, taux de marge par produit et produit vendu sous son coût">
+    </figure>
   </div>
 </section>
 
@@ -411,6 +469,23 @@ PAGES["odoo"] = {
         <p>Importez le relevé de l’opérateur en CSV ou Excel. Le module signale les écarts de montant, les
         faux SMS et les paiements oubliés en caisse.</p>
       </article>
+    </div>
+    <div class="captures trois">
+      <figure>
+        <a href="/assets/captures/odoo-paie-fr.webp"><img src="/assets/captures/odoo-paie-fr.webp" width="1440" height="900" loading="lazy"
+             alt="Bulletin de paie Odoo d’un salarié malgache : salaire brut, CNaPS, OSTIE, IRSA avec réduction pour personnes à charge, salaire net et charges patronales"></a>
+        <figcaption>Paie Madagascar : IRSA, CNaPS et OSTIE sur le bulletin.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-mobile-money-fr.webp"><img src="/assets/captures/odoo-mobile-money-fr.webp" width="1440" height="900" loading="lazy"
+             alt="Caisse Odoo : paiement MVola avec saisie du numéro de transaction et du numéro du payeur"></a>
+        <figcaption>Référence Mobile Money : transaction et payeur saisis en caisse.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-rapprochement-fr.webp"><img src="/assets/captures/odoo-rapprochement-fr.webp" width="1440" height="780" loading="lazy"
+             alt="Relevé MVola rapproché dans Odoo : paiements confirmés, écart de montant, paiement absent de la caisse"></a>
+        <figcaption>Rapprochement : le relevé de l’opérateur face aux ventes de la caisse.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -457,6 +532,18 @@ PAGES["odoo"] = {
         <h3>Parc automobile</h3>
         <p>Documents des véhicules avec alerte avant échéance, garage, entretiens, pneus, missions et contrôles physiques.</p>
       </article>
+    </div>
+    <div class="captures">
+      <figure>
+        <a href="/assets/captures/odoo-controle-interne-fr.webp"><img src="/assets/captures/odoo-controle-interne-fr.webp" width="1440" height="872" loading="lazy"
+             alt="Tableau de bord du contrôle interne : situation par module, avancement des 74 contrôles du mois et anomalies"></a>
+        <figcaption>Contrôle interne comptable : 74 contrôles suivis mois par mois.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/captures/odoo-budget-fr.webp"><img src="/assets/captures/odoo-budget-fr.webp" width="1440" height="900" loading="lazy"
+             alt="Budget annuel consolidé dans Odoo : compte de résultat prévisionnel par trimestre, chiffre d’affaires, achats et marges par famille"></a>
+        <figcaption>Budget annuel consolidé : compte de résultat prévisionnel par trimestre.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
