@@ -53,5 +53,5 @@ indique le plan du site.
 ## Coordonnées
 
 - Téléphone et WhatsApp : +261 34 06 261 29
-- Courriel : logicielsurmesures@gmail.com
+- Courriel : contact@ara-logiciels.com
 - Antananarivo, Madagascar

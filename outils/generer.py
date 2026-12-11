@@ -27,7 +27,7 @@ LANGUES = {"fr": contenu_fr, "en": contenu_en}
 TELEPHONE_AFFICHE = "+261 34 06 261 29"
 TELEPHONE_LIEN = "+261340626129"
 WHATSAPP = "261340626129"
-COURRIEL = "logicielsurmesures@gmail.com"
+COURRIEL = "contact@ara-logiciels.com"
 
 
 def echapper(texte):
