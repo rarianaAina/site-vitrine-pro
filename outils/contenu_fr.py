@@ -6,11 +6,18 @@ NAV_ARIA = "Navigation principale"
 LIBELLE_AUTRE_LANGUE = "English"
 NAV_ACTION = "Demander une démo"
 NAVIGATION = [
-    ("gestion-financiere", "Gestion financière"),
-    ("mobi-stock", "Mobi Stock"),
-    ("applive", "AppLive"),
-    ("mes-outils", "Mes outils"),
     ("odoo", "Odoo et sur mesure"),
+]
+LIB_LOGICIELS = "Logiciels"
+LIB_MENU = "Menu"
+LIB_TOUS = "Voir tous les logiciels"
+# Menu « Logiciels » : un logiciel par ligne (page, description courte, état).
+# À partir d'une dizaine, ajouter une famille par logiciel et regrouper le panneau.
+LOGICIELS = [
+    ("gestion-financiere", "Ventes, dépenses et bénéfice net du mois, sans connexion.", "Disponible"),
+    ("mobi-stock", "Stock et caisse des boutiques de téléphones, suivi par IMEI.", "Sur démonstration"),
+    ("applive", "Une boutique en ligne pour les articles montrés en live.", "Disponible"),
+    ("mes-outils", "Tableau de bord de travail pour freelances et assistants.", "Gratuit"),
 ]
 
 CONTACT_SURTITRE = "Contact"

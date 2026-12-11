@@ -16,11 +16,13 @@
   <meta property="og:url" content="https://ara-logiciels.com/odoo-sur-mesure/">
   <meta property="og:image" content="https://ara-logiciels.com/assets/icone-512.png">
   <meta property="og:locale" content="fr_FR">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/icone-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icone-180.png">
   <link rel="stylesheet" href="/assets/style.css">
+  <script>(function(r){r.classList.add("js");if(matchMedia("(prefers-reduced-motion: no-preference)").matches)r.classList.add("anime");setTimeout(function(){if(!window.araScripts)r.classList.remove("js","anime")},3000)})(document.documentElement)</script>
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -32,11 +34,20 @@
         <img src="/assets/logo-ara.png" width="126" height="40" alt="A.RA">
       </picture>
     </a>
-    <nav class="navigation" aria-label="Navigation principale">
-      <a href="/gestion-financiere/">Gestion financière</a>
-      <a href="/mobi-stock/">Mobi Stock</a>
-      <a href="/applive/">AppLive</a>
-      <a href="/mes-outils/">Mes outils</a>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav class="navigation" id="navigation" aria-label="Navigation principale">
+      <div class="menu-logiciels">
+        <a class="declencheur" href="/#logiciels" aria-controls="panneau-logiciels">Logiciels<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="panneau" id="panneau-logiciels">
+          <ul>
+          <li><a href="/gestion-financiere/"><span class="nom" translate="no">Gestion financière</span><span class="etat-menu">Disponible</span><span class="desc">Ventes, dépenses et bénéfice net du mois, sans connexion.</span></a></li>
+          <li><a href="/mobi-stock/"><span class="nom" translate="no">Mobi Stock</span><span class="etat-menu">Sur démonstration</span><span class="desc">Stock et caisse des boutiques de téléphones, suivi par IMEI.</span></a></li>
+          <li><a href="/applive/"><span class="nom" translate="no">AppLive</span><span class="etat-menu">Disponible</span><span class="desc">Une boutique en ligne pour les articles montrés en live.</span></a></li>
+          <li><a href="/mes-outils/"><span class="nom" translate="no">Mes outils</span><span class="etat-menu">Gratuit</span><span class="desc">Tableau de bord de travail pour freelances et assistants.</span></a></li>
+          </ul>
+          <a class="tous" href="/#logiciels">Voir tous les logiciels</a>
+        </div>
+      </div>
       <a href="/odoo-sur-mesure/" aria-current="page">Odoo et sur mesure</a>
       <a class="langue" href="/en/odoo-custom-development/" hreflang="en" lang="en">English</a>
     </nav>

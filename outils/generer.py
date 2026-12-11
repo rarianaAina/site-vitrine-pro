@@ -38,10 +38,49 @@ def chemin_de(langue, page_id):
     return LANGUES[langue].PAGES[page_id]["chemin"]
 
 
+SCRIPTS = (
+    '  <script>(function(r){r.classList.add("js");'
+    'if(matchMedia("(prefers-reduced-motion: no-preference)").matches)r.classList.add("anime");'
+    'setTimeout(function(){if(!window.araScripts)r.classList.remove("js","anime")},3000)})(document.documentElement)</script>\n'
+    '  <script src="/assets/site.js" defer></script>'
+)
+
+CHEVRON = (
+    '<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">'
+    '<path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" '
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+
+
+def menu_logiciels(langue, page_id):
+    """Menu déroulant « Logiciels ». Sans JavaScript, le lien mène à la liste de l'accueil."""
+    c = LANGUES[langue]
+    actif = " actif" if page_id in {pid for pid, _, _ in c.LOGICIELS} else ""
+    elements = []
+    for pid, description, etat in c.LOGICIELS:
+        courant = ' aria-current="page"' if pid == page_id else ""
+        elements.append(
+            f'          <li><a href="{chemin_de(langue, pid)}"{courant}>'
+            f'<span class="nom" translate="no">{echapper(c.PAGES[pid]["court"])}</span>'
+            f'<span class="etat-menu">{echapper(etat)}</span>'
+            f'<span class="desc">{echapper(description)}</span></a></li>'
+        )
+    tous = chemin_de(langue, "accueil") + "#logiciels"
+    return f"""<div class="menu-logiciels">
+        <a class="declencheur{actif}" href="{tous}" aria-controls="panneau-logiciels">{echapper(c.LIB_LOGICIELS)}{CHEVRON}</a>
+        <div class="panneau" id="panneau-logiciels">
+          <ul>
+{chr(10).join(elements)}
+          </ul>
+          <a class="tous" href="{tous}">{echapper(c.LIB_TOUS)}</a>
+        </div>
+      </div>"""
+
+
 def entete(langue, page_id):
     c = LANGUES[langue]
     autre = "en" if langue == "fr" else "fr"
-    liens = []
+    liens = [menu_logiciels(langue, page_id)]
     for cible, libelle in c.NAVIGATION:
         courant = ' aria-current="page"' if cible == page_id else ""
         href = cible if cible.startswith("#") else chemin_de(langue, cible)
@@ -59,7 +98,8 @@ def entete(langue, page_id):
         <img src="/assets/logo-ara.png" width="126" height="40" alt="A.RA">
       </picture>
     </a>
-    <nav class="navigation" aria-label="{echapper(c.NAV_ARIA)}">
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation" hidden>{echapper(c.LIB_MENU)}</button>
+    <nav class="navigation" id="navigation" aria-label="{echapper(c.NAV_ARIA)}">
       {chr(10).join('      ' + l for l in liens).strip()}
     </nav>
     <a class="bouton petit" href="#contact">{echapper(c.NAV_ACTION)}</a>
@@ -149,11 +189,12 @@ def page(langue, page_id):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{DOMAINE}/assets/icone-512.png">
   <meta property="og:locale" content="{'fr_FR' if langue == 'fr' else 'en_US'}">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/icone-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icone-180.png">
   <link rel="stylesheet" href="/assets/style.css">{jsonld}
+{SCRIPTS}
 </head>
 <body>
 {entete(langue, page_id)}
@@ -179,6 +220,7 @@ def page_404():
   <meta name="robots" content="noindex">
   <link rel="icon" href="/assets/icone-32.png" sizes="32x32" type="image/png">
   <link rel="stylesheet" href="/assets/style.css">
+{SCRIPTS}
 </head>
 <body>
 {entete('fr', 'accueil').replace(' aria-current="page"', '')}

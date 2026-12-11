@@ -6,11 +6,17 @@ NAV_ARIA = "Main navigation"
 LIBELLE_AUTRE_LANGUE = "Français"
 NAV_ACTION = "Book a Demo"
 NAVIGATION = [
-    ("gestion-financiere", "Gestion financière"),
-    ("mobi-stock", "Mobi Stock"),
-    ("applive", "AppLive"),
-    ("mes-outils", "Mes outils"),
     ("odoo", "Odoo & Custom"),
+]
+LIB_LOGICIELS = "Software"
+LIB_MENU = "Menu"
+LIB_TOUS = "See all software"
+# "Software" menu: one program per line (page, short description, status).
+LOGICIELS = [
+    ("gestion-financiere", "Sales, expenses and monthly net profit, offline.", "Available"),
+    ("mobi-stock", "Stock and till for phone shops, tracked by IMEI.", "Demo on request"),
+    ("applive", "An online shop for the items you show in live videos.", "Available"),
+    ("mes-outils", "A work dashboard for freelancers and assistants.", "Free"),
 ]
 
 CONTACT_SURTITRE = "Contact"

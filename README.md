@@ -26,6 +26,11 @@ Les pages HTML sont générées : ne pas les modifier à la main.
 
 Coordonnées et domaine : constantes en tête de `outils/generer.py`.
 
+**Ajouter un logiciel** : créer sa page dans `PAGES` (français et anglais), l'ajouter à
+`LOGICIELS` (menu « Logiciels » : description courte et état) et à `PIED`, puis sa
+carte sur l'accueil. Le menu s'agrandit seul ; à partir d'une dizaine de logiciels,
+les regrouper par famille dans le panneau.
+
 ## Aperçu en local
 
 ```bash
@@ -50,6 +55,10 @@ indique le plan du site.
 - `assets/captures/` : captures des logiciels en WebP. Gestion financière et
   Odoo sont prises sur des données fictives (« Glacier Analakely », « Société
   Exemple SA ») ; aucun nom de client ne doit y apparaître.
+- `assets/site.js` : menu « Logiciels » (clic, clavier, Échap), bouton « Menu » du
+  téléphone et animations discrètes. Sans JavaScript, tout reste visible et le menu
+  mène à la liste de l'accueil ; les animations s'arrêtent si l'appareil demande de
+  réduire les animations.
 - `assets/style.css` : une seule feuille, mode clair et mode sombre suivant le
   réglage de l'appareil. Menu flottant, boutons noirs arrondis, titres fins avec
   un mot en italique, liens bleus `#2563eb` (`#6b9cf8` en sombre).
