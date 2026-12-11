@@ -1,901 +1,151 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<!--
-  Le fichier commençait directement par <title>, sans doctype ni <head>.
-  Trois conséquences, toutes mesurées avant correction :
-
-  1. Sans doctype, le navigateur bascule en mode « quirks » — un modèle de
-     boîte hérité d'avant les standards, où les largeurs ne se calculent pas
-     comme le CSS moderne le suppose.
-
-  2. Sans <meta charset>, l'encodage est deviné. Servi sans en-tête HTTP
-     adéquat, le texte tombait en windows-1257 : « démonstration » devenait
-     « dĆ©monstration ». Vercel ajoutait l'en-tête et masquait le défaut ; un
-     autre hébergement ne le fera pas.
-
-  3. Sans <meta viewport>, un téléphone de 390 px rendait la page sur 980 px.
-     Tout était deux fois et demie trop petit, et il fallait pincer pour lire —
-     sur un site qui s'adresse d'abord à des gérants équipés d'un téléphone.
--->
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logiciels Pro &amp; Sur Mesure</title>
-<meta name="description" content="Logiciels de gestion pour entreprises malgaches : caisse, prise de rendez-vous, gestion d'école et développement sur mesure. Conçus pour fonctionner sans connexion permanente.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-
-<style>
-  /* ═══════════════════════════════════════════════════════════════════════
-     Fournisseur de logiciels de gestion. Le ton est celui d'un dossier
-     commercial : sobre, structuré, vérifiable. Un accent unique — vert
-     pétrole — et des neutres biaisés vers le bleu de l'encre.
-     ═══════════════════════════════════════════════════════════════════════ */
-  :root {
-    --fond:      #FBFBF9;
-    --surface:   #FFFFFF;
-    --surface-2: #F1F2EF;
-    --encre:     #111A20;
-    --encre-2:   #43525C;
-    --encre-3:   #74828C;
-    --filet:     #DEE1DC;
-    --filet-fort:#C4C9C3;
-
-    /* Palette reprise du logo : bleu marine pour la structure, vert vif
-       pour les signaux. Le site suit la marque, jamais l'inverse. */
-    --accent:    #071B49;
-    --accent-vif:#0E2C6E;
-    --sur-accent:#FFFFFF;
-
-    /* Le vert de marque est trop clair pour porter du texte sur fond blanc :
-       il sert aux marques et aux pastilles, et cède la place à sa version
-       foncée dès qu'il faut se lire. */
-    --vert:      #70AB2E;
-    --vert-lisible: #4B721E;
-    --vert-t:    #70ab2e14;
-
-    --ambre:     #8A6218;
-    --ardoise:   #4A5C6B;
-
-    /* Bandeau d'en-tête : le marine de la marque, tenu dans les deux thèmes.
-       Ses jetons ne sont jamais redéfinis. */
-    --nuit:      #071B49;
-    --nuit-clair:#EAEEF6;
-    --nuit-2clair:#9AAAC6;
-    --nuit-accent:#8FCB55;
-
-    --pas: clamp(3.5rem, 6.5vw, 6rem);
-    --bord: clamp(1.15rem, 4vw, 2.5rem);
-    --large: 74rem;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --fond:      #0E1519;
-      --surface:   #141F25;
-      --surface-2: #1B282F;
-      --encre:     #E7EBE9;
-      --encre-2:   #A9B6BD;
-      --encre-3:   #78868E;
-      --filet:     #24333A;
-      --filet-fort:#33454E;
-      /* Le marine ne fait pas un accent lisible sur fond sombre : il cède la
-         place à un bleu clair, et le vert de marque s'éclaircit d'autant. */
-      --accent:    #7FA5E8;
-      --accent-vif:#9BBAF0;
-      --sur-accent:#0E1519;
-      --vert:      #8FCB55;
-      --vert-lisible: #8FCB55;
-      --vert-t:    #8fcb5514;
-      --ambre:     #CFA65A;
-      --ardoise:   #8FA3B0;
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --fond:      #0E1519;
-    --surface:   #141F25;
-    --surface-2: #1B282F;
-    --encre:     #E7EBE9;
-    --encre-2:   #A9B6BD;
-    --encre-3:   #78868E;
-    --filet:     #24333A;
-    --filet-fort:#33454E;
-    --accent:    #7FA5E8;
-    --accent-vif:#9BBAF0;
-    --sur-accent:#0E1519;
-    --vert:      #8FCB55;
-    --vert-lisible: #8FCB55;
-    --vert-t:    #8fcb5514;
-    --ambre:     #CFA65A;
-    --ardoise:   #8FA3B0;
-  }
-
-  /* ── Base ──────────────────────────────────────────────────────────────*/
-  * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-
-  body {
-    margin: 0;
-    background: var(--fond);
-    color: var(--encre);
-    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-    font-size: 1rem;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.018em;
-    text-wrap: balance;
-    margin: 0;
-  }
-  h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.08; }
-  h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
-  h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
-  h4 { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; }
-  p  { margin: 0; }
-  a  { color: inherit; }
-
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  .num { font-variant-numeric: tabular-nums; }
-
-  .etiquette {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--encre-3);
-  }
-
-  .large { max-width: var(--large); margin: 0 auto; padding: 0 var(--bord); }
-  .plomb { color: var(--encre-2); font-size: 1.0625rem; }
-
-  /* ── Navigation ────────────────────────────────────────────────────────*/
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--surface);
-    border-bottom: 1px solid var(--filet);
-  }
-  .nav-int {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 1rem; height: 4.5rem;
-  }
-  .marque { display: flex; align-items: center; text-decoration: none; }
-  /* Hauteur fixe, largeur libre : le logo garde ses proportions quel que
-     soit le fichier qu'on y remettra plus tard. */
-  .marque img { height: 2.6rem; width: auto; display: block; }
-
-  .nav-liens { display: flex; align-items: center; gap: 1.75rem; }
-  .nav-liens a {
-    text-decoration: none; font-size: 0.875rem; color: var(--encre-2);
-    transition: color 0.15s ease;
-  }
-  .nav-liens a:hover { color: var(--accent); }
-  .nav-cta {
-    background: var(--accent); color: var(--sur-accent) !important;
-    padding: 0.6rem 1.1rem; font-weight: 600;
-  }
-  .nav-cta:hover { opacity: 0.9; }
-  @media (max-width: 52rem) { .nav-liens .masquable { display: none; } }
-
-  /* ── Héros ─────────────────────────────────────────────────────────────*/
-  .heros { background: var(--nuit); color: var(--nuit-clair); padding-block: clamp(3rem, 6vw, 4.75rem) clamp(3.5rem, 7vw, 5.5rem); }
-  .heros-grille {
-    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center;
-  }
-  @media (max-width: 60rem) { .heros-grille { grid-template-columns: 1fr; } }
-
-  .heros .etiquette { color: var(--nuit-accent); }
-  .heros h1 { margin-top: 1.1rem; max-width: 17ch; }
-  .heros .plomb { color: var(--nuit-2clair); margin-top: 1.35rem; max-width: 34rem; font-size: 1.0625rem; }
-
-  .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
-  .bouton {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.8rem 1.4rem; font-size: 0.9375rem; font-weight: 600;
-    text-decoration: none; border: 1px solid transparent;
-    background: var(--accent-vif); color: var(--sur-accent);
-    transition: opacity 0.15s ease;
-  }
-  .bouton:hover { opacity: 0.88; }
-  .bouton.creux { background: transparent; color: var(--nuit-clair); border-color: #ffffff2e; }
-  .bouton.creux:hover { border-color: var(--nuit-clair); opacity: 1; }
-
-  /* Repères de confiance : des faits, pas des chiffres inventés. */
-  .reperes {
-    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
-    margin-top: 2.25rem; padding-top: 1.5rem;
-    border-top: 1px solid #ffffff1a;
-  }
-  .repere {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
-    color: var(--nuit-2clair); display: flex; align-items: center; gap: 0.45rem;
-  }
-  .repere::before { content: ''; width: 0.3rem; height: 0.3rem; background: var(--nuit-accent); flex: none; }
-
-  /* ── Démonstration ─────────────────────────────────────────────────────*/
-  .fenetre {
-    background: var(--surface); color: var(--encre);
-    border: 1px solid var(--filet-fort);
-    box-shadow: 0 24px 48px -24px #00000059;
-  }
-  .fenetre-tete {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: 0.7rem 1rem; background: var(--surface-2);
-    border-bottom: 1px solid var(--filet);
-  }
-  .reseau { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .pastille { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; flex: none; }
-  .reseau[data-etat="coupe"]  { color: var(--ambre); }
-  .reseau[data-etat="revenu"] { color: var(--vert-lisible); }
-  .reseau[data-etat="coupe"] .pastille { animation: pulse 1.7s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: 0.25; } }
-
-  .lignes { padding: 0.35rem 1rem; min-height: 9rem; }
-  .ligne {
-    display: grid; grid-template-columns: 1fr auto auto; gap: 0 1rem;
-    align-items: baseline; padding: 0.5rem 0;
-    border-bottom: 1px solid var(--filet); font-size: 0.9375rem;
-  }
-  .ligne:last-child { border-bottom: 0; }
-  .ligne .q, .ligne .p { font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; color: var(--encre-2); }
-  .ligne.entrante { animation: monte 0.3s ease both; }
-  @keyframes monte { from { opacity: 0; transform: translateY(0.35rem); } }
-
-  .fenetre-pied {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-    padding: 0.85rem 1rem; border-top: 1px solid var(--filet); background: var(--surface-2);
-  }
-  .fenetre-total { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 1.3rem; }
-  .fenetre-etat {
-    padding: 0.6rem 1rem; border-top: 1px solid var(--filet);
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem;
-    color: var(--encre-3); min-height: 2.4rem; line-height: 1.5;
-  }
-  .fenetre-etat strong { color: var(--vert-lisible); font-weight: 500; }
-
-  /* ── Sections ──────────────────────────────────────────────────────────*/
-  .section { padding-block: var(--pas); border-top: 1px solid var(--filet); }
-
-  .chapeau { max-width: 44rem; display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .chapeau .etiquette { color: var(--accent); }
-
-  /* ── Offre ─────────────────────────────────────────────────────────────*/
-  .offres { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); background: var(--filet); border: 1px solid var(--filet); }
-  .offre { background: var(--surface); padding: clamp(1.4rem, 2.4vw, 1.85rem); display: flex; flex-direction: column; gap: 0.7rem; }
-  .offre-tete { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-  .offre p { color: var(--encre-2); font-size: 0.9375rem; }
-  .offre ul { margin: 0.15rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--encre-2); }
-  .offre li { display: flex; gap: 0.55rem; }
-  .offre li::before { content: '—'; color: var(--vert); flex: none; }
-
-  /* L'état dit ce que le client peut voir aujourd'hui. C'est une
-     information contractuelle, pas un ornement. */
-  .etat {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.625rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 0.3rem 0.55rem; white-space: nowrap; flex: none;
-    border: 1px solid currentColor;
-  }
-  .etat.dispo    { color: var(--vert-lisible); background: var(--vert-t); }
-  .etat.chantier { color: var(--ambre); }
-  .etat.devis    { color: var(--ardoise); }
-
-  /* ── Tableau de couverture ─────────────────────────────────────────────*/
-  .cadre-tableau { overflow-x: auto; border: 1px solid var(--filet); background: var(--surface); }
-  table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: 0.9375rem; }
-  caption { text-align: left; padding: 1rem 1.15rem; color: var(--encre-3); font-size: 0.875rem; border-bottom: 1px solid var(--filet); }
-  th, td { text-align: left; padding: 0.8rem 1.15rem; border-bottom: 1px solid var(--filet); vertical-align: top; }
-  thead th {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--encre-3);
-    font-weight: 400; background: var(--surface-2);
-  }
-  tbody th { font-weight: 600; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  td.oui { color: var(--vert-lisible); font-weight: 600; }
-  td.non { color: var(--encre-3); }
-
-  /* ── Fondations ────────────────────────────────────────────────────────*/
-  .fondations { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .fondation { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 1.1rem; border-top: 2px solid var(--vert); }
-  .fondation p { color: var(--encre-2); font-size: 0.9375rem; }
-
-  /* ── Déroulé ───────────────────────────────────────────────────────────*/
-  /* Numéroté parce que c'est une séquence : on ne saute pas d'étape. */
-  .etapes { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); background: var(--filet); border: 1px solid var(--filet); }
-  .etape { background: var(--surface); padding: clamp(1.3rem, 2.4vw, 1.7rem); display: flex; flex-direction: column; gap: 0.5rem; }
-  .etape .rang { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; }
-  .etape p { color: var(--encre-2); font-size: 0.9375rem; }
-
-  /* ── Questions ─────────────────────────────────────────────────────────*/
-  .questions { border-top: 1px solid var(--filet); }
-  details { border-bottom: 1px solid var(--filet); }
-  summary {
-    cursor: pointer; list-style: none;
-    padding: 1.15rem 2.5rem 1.15rem 0; position: relative;
-    font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 1.0625rem;
-    letter-spacing: -0.01em;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after {
-    content: '+'; position: absolute; right: 0.35rem; top: 50%;
-    transform: translateY(-50%);
-    font-family: 'IBM Plex Mono', monospace; font-size: 1.15rem;
-    color: var(--accent); font-weight: 400;
-  }
-  details[open] summary::after { content: '–'; }
-  details p { padding: 0 2.5rem 1.35rem 0; color: var(--encre-2); max-width: 58ch; }
-
-  /* ── Contact ───────────────────────────────────────────────────────────*/
-  .contact { background: var(--surface); border: 1px solid var(--filet); padding: clamp(1.75rem, 4vw, 3rem); }
-  .contact-grille { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; }
-  @media (max-width: 52rem) { .contact-grille { grid-template-columns: 1fr; } }
-  .coordonnees { display: flex; flex-direction: column; gap: 1.15rem; }
-  .coordonnee { display: flex; flex-direction: column; gap: 0.15rem; }
-  .coordonnee a {
-    font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 1.1875rem;
-    text-decoration: none; letter-spacing: -0.01em;
-    overflow-wrap: anywhere;
-  }
-  .coordonnee a:hover { color: var(--accent); }
-  .coordonnee .lieu {
-    font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 1.1875rem;
-    letter-spacing: -0.01em;
-  }
-
-  /* ── Pied ──────────────────────────────────────────────────────────────*/
-  .pied {
-    border-top: 1px solid var(--filet); padding: 2.25rem 0 2.75rem;
-    display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: space-between; gap: 1.5rem 2rem;
-  }
-  .pied-marque { display: flex; align-items: center; gap: 1rem; }
-  .pied-marque img { height: 3.25rem; width: auto; display: block; }
-  .signature {
-    font-family: 'Archivo', sans-serif; font-weight: 500; font-style: italic;
-    color: var(--encre-2); font-size: 0.9375rem;
-  }
-  .pied-mentions { display: flex; flex-direction: column; gap: 0.2rem; text-align: right; }
-  @media (max-width: 40rem) { .pied-mentions { text-align: left; } }
-
-  .apparait { opacity: 0; transform: translateY(0.9rem); transition: opacity 0.5s ease, transform 0.5s ease; }
-  .apparait.vu { opacity: 1; transform: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-    .apparait { opacity: 1; transform: none; }
-  }
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.RA · Logiciels de gestion conçus à Madagascar</title>
+  <meta name="description" content="Caisse, stock, facturation et vente en ligne pour les commerces et les PME de Madagascar. Logiciels qui fonctionnent sans connexion, essai gratuit.">
+  <link rel="canonical" href="https://ara-logiciels.com/">
+  <link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/">
+  <link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://ara-logiciels.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A.RA">
+  <meta property="og:title" content="A.RA · Logiciels de gestion conçus à Madagascar">
+  <meta property="og:description" content="Caisse, stock, facturation et vente en ligne pour les commerces et les PME de Madagascar. Logiciels qui fonctionnent sans connexion, essai gratuit.">
+  <meta property="og:url" content="https://ara-logiciels.com/">
+  <meta property="og:image" content="https://ara-logiciels.com/assets/icone-512.png">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icone-180.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "A.RA", "alternateName": "ARA Logiciels", "url": "https://ara-logiciels.com/", "logo": "https://ara-logiciels.com/assets/icone-512.png", "description": "Caisse, stock, facturation et vente en ligne pour les commerces et les PME de Madagascar. Logiciels qui fonctionnent sans connexion, essai gratuit.", "email": "logicielsurmesures@gmail.com", "telephone": "+261340626129", "address": {"@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG"}}</script>
 </head>
 <body>
-
-<nav class="nav">
-  <div class="large nav-int">
-    <a class="marque" href="#haut">
-      <img src="assets/logo.png" alt="Logiciels Pro &amp; Sur Mesure" width="352" height="360">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="/" aria-label="A.RA, accueil">
+      <picture>
+        <source srcset="/assets/logo-ara-sombre.png" media="(prefers-color-scheme: dark)">
+        <img src="/assets/logo-ara.png" width="176" height="56" alt="A.RA" fetchpriority="high">
+      </picture>
     </a>
-    <div class="nav-liens">
-      <a class="masquable" href="#offre">Nos logiciels</a>
-      <a class="masquable" href="#couverture">Couverture</a>
-      <a class="masquable" href="#questions">Questions</a>
-      <a class="nav-cta" href="#contact">Nous contacter</a>
-    </div>
-  </div>
-</nav>
-
-<header class="heros" id="haut">
-  <div class="large heros-grille">
-    <div>
-      <p class="etiquette">Éditeur de logiciels de gestion · Madagascar</p>
-      <h1>Des logiciels qui continuent quand le réseau s’arrête.</h1>
-      <p class="plomb">
-        Les solutions de gestion vendues ici supposent une connexion permanente.
-        À Madagascar, le réseau coupe et le courant aussi — pendant que votre
-        activité, elle, doit continuer. Nous concevons des logiciels qui
-        travaillent d’abord sur votre poste, et se synchronisent ensuite.
-      </p>
-
-      <div class="actions">
-        <a class="bouton" href="#contact">Demander une démonstration</a>
-        <!-- Le portail présente les applications et y mène. Nouvel onglet :
-             on ne fait pas quitter la page de vente à qui vient seulement
-             regarder. -->
-        <a
-          class="bouton creux"
-          href="https://portail-three-xi.vercel.app/"
-          target="_blank"
-          rel="noopener"
-        >Essayer en ligne</a>
-        <a class="bouton creux" href="#offre">Consulter l’offre</a>
-      </div>
-
-      <div class="reperes">
-        <span class="repere">Conçu et développé à Madagascar</span>
-        <span class="repere">Vos données restent chez vous</span>
-        <span class="repere">Installation et formation incluses</span>
-      </div>
-    </div>
-
-    <!-- L'argument central, montré plutôt qu'affirmé : une vente s'enregistre
-         pendant que l'indicateur réseau est éteint, puis se synchronise. -->
-    <div class="fenetre" id="demo" aria-label="Démonstration : une vente enregistrée sans connexion">
-      <div class="fenetre-tete">
-        <span class="etiquette">Caisse 1 · Boutique principale</span>
-        <span class="reseau" id="reseau" data-etat="coupe">
-          <span class="pastille"></span><span id="reseau-texte">Réseau coupé</span>
-        </span>
-      </div>
-      <div class="lignes" id="lignes"></div>
-      <div class="fenetre-pied">
-        <span class="etiquette">Total</span>
-        <span class="fenetre-total num" id="total">0 Ar</span>
-      </div>
-      <p class="fenetre-etat" id="etat-vente"></p>
-    </div>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="/gestion-financiere/">Gestion financière</a>
+      <a href="/mobi-stock/">MOBI STOCK</a>
+      <a href="/applive/">APPLIVE</a>
+      <a href="/bureo/">Bureo</a>
+      <a href="/odoo-sur-mesure/">Odoo et sur mesure</a>
+      <a href="#contact">Contact</a>
+      <a class="langue" href="/en/" hreflang="en" lang="en">English</a>
+    </nav>
   </div>
 </header>
-
-<main class="large">
-  <!-- ═══ Offre ═══════════════════════════════════════════════════════════-->
-  <section class="section" id="offre" style="border-top: 0;">
-    <div class="chapeau apparait">
-      <p class="etiquette">Notre offre</p>
-      <h2>Quatre logiciels, un même socle technique.</h2>
-      <p class="plomb">
-        Le cahier de crédit du commerce, le carnet de rendez-vous du cabinet, le
-        registre d’écolages de l’école : trois métiers, une même contrainte. Nos
-        logiciels partagent la même architecture hors ligne, les mêmes règles de
-        droits et la même synchronisation.
-      </p>
+<main id="contenu">
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">Éditeur de logiciels · Antananarivo</span>
+    <h1>Des logiciels de gestion pensés pour Madagascar.</h1>
+    <p class="chapeau">Caisse, stock, factures, vente en ligne. Nos logiciels de bureau continuent de
+    fonctionner quand le réseau ou le courant coupe, et vos données restent sur vos ordinateurs.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Demander une démonstration</a>
+      <a class="bouton secondaire" href="#logiciels">Voir les logiciels</a>
     </div>
+    <ul class="reperes">
+      <li>Conçus et développés à Antananarivo</li>
+      <li>Essai gratuit avant tout achat</li>
+      <li>Montants en ariary, sans décimale inventée</li>
+    </ul>
+  </div>
+</section>
 
-    <div class="offres apparait">
-      <article class="offre">
-        <div class="offre-tete">
-          <h3>Logiciel de caisse</h3>
-          <span class="etat dispo">Disponible</span>
-        </div>
-        <p>
-          Point de vente complet pour le commerce de détail, le restaurant et la
-          quincaillerie. Encaissement, stock, crédit client et rapports.
-        </p>
-        <ul>
-          <li>Vente et encaissement hors ligne</li>
-          <li>Stock, achats et réceptions fournisseurs</li>
-          <li>Ardoise client avec solde et historique</li>
-          <li>Multi-caisses et multi-boutiques</li>
-          <li>Rapports de journée et export comptable</li>
-        </ul>
+<section id="logiciels" class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Nos logiciels</span>
+    <h2>Un logiciel par métier, pas un outil à tout faire.</h2>
+    <div class="grille">
+      <article class="carte">
+        <span class="etat disponible">Disponible</span>
+        <h3>Gestion financière</h3>
+        <p>Ventes, dépenses, bénéfice net du mois et vendeurs ambulants, sur un ordinateur Windows, même sans connexion.</p>
+        <a class="lien" href="/gestion-financiere/">Découvrir Gestion financière</a>
       </article>
-
-      <article class="offre">
-        <div class="offre-tete">
-          <h3>Prise de rendez-vous</h3>
-          <span class="etat chantier">En développement</span>
-        </div>
-        <p>
-          Pour les cabinets, salons et ateliers : agenda partagé, rappels et
-          historique client, sur le même socle hors ligne.
-        </p>
-        <ul>
-          <li>Agenda par praticien ou par poste</li>
-          <li>Fiche et historique du client</li>
-          <li>Rappels de rendez-vous</li>
-        </ul>
+      <article class="carte">
+        <span class="etat">Sur démonstration</span>
+        <h3>MOBI STOCK</h3>
+        <p>Pour les boutiques de téléphones et d’informatique : chaque appareil suivi par son IMEI, de l’achat à la vente.</p>
+        <a class="lien" href="/mobi-stock/">Découvrir MOBI STOCK</a>
       </article>
-
-      <article class="offre">
-        <div class="offre-tete">
-          <h3>Gestion d’école</h3>
-          <span class="etat chantier">En développement</span>
-        </div>
-        <p>
-          Le registre de l’établissement, tenu sans dépendre d’une connexion
-          permanente.
-        </p>
-        <ul>
-          <li>Inscriptions et dossiers élèves</li>
-          <li>Écolages et suivi des paiements</li>
-          <li>Notes et bulletins</li>
-        </ul>
+      <article class="carte">
+        <span class="etat disponible">Disponible</span>
+        <h3>APPLIVE</h3>
+        <p>Votre boutique en ligne pour les articles montrés en live. Le client réserve, paie par Mobile Money, vous livrez.</p>
+        <a class="lien" href="/applive/">Découvrir APPLIVE</a>
       </article>
-
-      <article class="offre">
-        <div class="offre-tete">
-          <h3>Développement sur mesure</h3>
-          <span class="etat devis">Sur devis</span>
-        </div>
-        <p>
-          Lorsque votre organisation ne rentre pas dans un logiciel standard,
-          nous concevons l’outil qui correspond à votre façon de travailler.
-        </p>
-        <ul>
-          <li>Cadrage et chiffrage avant engagement</li>
-          <li>Livraisons par étapes, validées avec vous</li>
-          <li>Reprise de vos données existantes</li>
-        </ul>
+      <article class="carte">
+        <span class="etat disponible">Disponible</span>
+        <h3>Bureo</h3>
+        <p>Factures, agenda, notes, mails et mots de passe dans un seul logiciel de bureau, acheté une fois.</p>
+        <a class="lien" href="/bureo/">Découvrir Bureo</a>
       </article>
-    </div>
-  </section>
-
-  <!-- ═══ Couverture fonctionnelle ════════════════════════════════════════-->
-  <section class="section" id="couverture">
-    <div class="chapeau apparait">
-      <p class="etiquette">Couverture fonctionnelle</p>
-      <h2>Ce que couvre le logiciel de caisse, par métier.</h2>
-      <p class="plomb">
-        Un seul logiciel, réglé selon votre activité. Les fonctions ci-dessous
-        s’activent à l’installation ; vous ne payez pas pour un module que vous
-        n’ouvrirez jamais.
-      </p>
-    </div>
-
-    <div class="cadre-tableau apparait">
-      <table>
-        <caption>Fonctions activées selon le type d’établissement.</caption>
-        <thead>
-          <tr>
-            <th scope="col">Fonction</th>
-            <th scope="col">Commerce de détail</th>
-            <th scope="col">Restaurant</th>
-            <th scope="col">Grande surface</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Encaissement hors ligne</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
-          <tr><th scope="row">Stock et inventaire</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
-          <tr><th scope="row">Ardoise et crédit client</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
-          <tr><th scope="row">Achats et fournisseurs</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
-          <tr><th scope="row">Service en salle et envoi cuisine</th><td class="non">—</td><td class="oui">Oui</td><td class="non">—</td></tr>
-          <tr><th scope="row">Tarifs de gros et de détail</th><td class="oui">Oui</td><td class="non">—</td><td class="oui">Oui</td></tr>
-          <tr><th scope="row">Vente au poids et balance</th><td class="non">—</td><td class="non">—</td><td class="oui">Oui</td></tr>
-          <tr><th scope="row">Promotions et remises automatiques</th><td class="non">—</td><td class="non">—</td><td class="oui">Oui</td></tr>
-          <tr><th scope="row">Devis et paniers en attente</th><td class="oui">Oui</td><td class="non">—</td><td class="oui">Oui</td></tr>
-          <tr><th scope="row">Multi-boutiques</th><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ═══ Fondations ══════════════════════════════════════════════════════-->
-  <section class="section">
-    <div class="chapeau apparait">
-      <p class="etiquette">Nos partis pris techniques</p>
-      <h2>Ce sur quoi nous ne transigeons pas.</h2>
-    </div>
-
-    <div class="fondations apparait">
-      <div class="fondation">
-        <h3>Le réseau n’est jamais sur le chemin critique</h3>
-        <p>
-          Chaque poste dispose de sa propre base. Une vente, une réservation ou
-          une inscription s’enregistre sans attendre le serveur, et remonte
-          ensuite d’elle-même. Une coupure ralentit la consolidation, jamais
-          l’activité.
-        </p>
-      </div>
-      <div class="fondation">
-        <h3>Vos données vous appartiennent</h3>
-        <p>
-          Elles vivent sur vos postes et, si vous le souhaitez, sur votre
-          serveur. Elles s’exportent au format tableur à tout moment, sans
-          intervention de notre part.
-        </p>
-      </div>
-      <div class="fondation">
-        <h3>L’écriture comptable ne se réécrit pas</h3>
-        <p>
-          Une vente enregistrée n’est jamais modifiée : elle s’annule ou se
-          rembourse, et la trace demeure. C’est ce qui rend un journal
-          opposable, et ce qui protège aussi bien le gérant que le caissier.
-        </p>
-      </div>
-      <div class="fondation">
-        <h3>Chacun voit son périmètre</h3>
-        <p>
-          Le caissier encaisse et clôture son tiroir. Le responsable ouvre le
-          catalogue, les achats, les rapports et le personnel. Les droits sont
-          appliqués sur le poste comme sur le serveur.
-        </p>
-      </div>
-      <div class="fondation">
-        <h3>L’ariary est traité comme un ariary</h3>
-        <p>
-          Aucune décimale inventée : les totaux tombent juste à l’écran, sur le
-          ticket et dans les rapports. C’est le premier point de contrôle d’un
-          gérant, et la première faiblesse d’un logiciel importé.
-        </p>
-      </div>
-      <div class="fondation">
-        <h3>Le matériel reste le vôtre</h3>
-        <p>
-          Le logiciel fonctionne sur un ordinateur ordinaire, sous Windows ou
-          Linux. Nous ne vous imposons ni terminal propriétaire, ni abonnement
-          matériel.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ Déroulé ═════════════════════════════════════════════════════════-->
-  <section class="section">
-    <div class="chapeau apparait">
-      <p class="etiquette">Déroulement</p>
-      <h2>De la démonstration à la mise en service.</h2>
-    </div>
-
-    <div class="etapes apparait">
-      <div class="etape">
-        <span class="rang">Étape 01</span>
-        <h3>Démonstration</h3>
-        <p>
-          Sur place, gratuite, sans engagement. Vous manipulez le logiciel avec
-          vos propres articles et vos propres prix.
-        </p>
-        <p>
-          Vous pouvez aussi
-          <a href="https://portail-three-xi.vercel.app/" target="_blank" rel="noopener">essayer dès
-          maintenant en ligne</a>, sans rendez-vous ni inscription.
-        </p>
-      </div>
-      <div class="etape">
-        <span class="rang">Étape 02</span>
-        <h3>Reprise des données</h3>
-        <p>
-          Catalogue, clients, soldes d’ardoise, stock de départ. Vous ne
-          repartez pas d’une base vide.
-        </p>
-      </div>
-      <div class="etape">
-        <span class="rang">Étape 03</span>
-        <h3>Installation et formation</h3>
-        <p>
-          Mise en service sur vos postes et formation de vos équipes. Un
-          caissier doit savoir vendre en dix minutes.
-        </p>
-      </div>
-      <div class="etape">
-        <span class="rang">Étape 04</span>
-        <h3>Accompagnement</h3>
-        <p>
-          Assistance à la prise en main, corrections et évolutions. Une caisse
-          arrêtée un samedi après-midi ne s’explique pas à un client.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ Questions ═══════════════════════════════════════════════════════-->
-  <section class="section" id="questions">
-    <div class="chapeau apparait">
-      <p class="etiquette">Questions fréquentes</p>
-      <h2>Ce que les gérants nous demandent avant de décider.</h2>
-    </div>
-
-    <div class="questions apparait">
-      <details>
-        <summary>Le logiciel fonctionne-t-il vraiment sans internet ?</summary>
-        <p>
-          Oui, et sans restriction : encaissement, stock, ardoise et rapports du
-          poste fonctionnent hors connexion. Le réseau ne sert qu’à consolider
-          plusieurs caisses ou plusieurs boutiques entre elles. Un établissement
-          à caisse unique peut fonctionner sans jamais être connecté.
-        </p>
-      </details>
-      <details>
-        <summary>Faut-il acheter du matériel particulier ?</summary>
-        <p>
-          Non. Un ordinateur ordinaire suffit, sous Windows ou Linux. Si vous
-          disposez déjà d’une imprimante à tickets, d’un lecteur de codes-barres
-          ou d’une balance, nous étudions leur raccordement lors de la
-          démonstration.
-        </p>
-      </details>
-      <details>
-        <summary>Que devient notre catalogue actuel ?</summary>
-        <p>
-          Nous le reprenons. Un fichier tableur, un export de votre logiciel
-          actuel ou même un inventaire papier : la reprise fait partie de la
-          mise en service, elle n’est pas facturée séparément.
-        </p>
-      </details>
-      <details>
-        <summary>Combien de temps pour former une équipe ?</summary>
-        <p>
-          Un caissier doit savoir encaisser en dix minutes. La formation
-          complète d’une équipe — vente, clôture de tiroir, gestion du stock —
-          tient dans une demi-journée. Si elle prend davantage, c’est le
-          logiciel qui est mal conçu.
-        </p>
-      </details>
-      <details>
-        <summary>Nos données sont-elles récupérables si nous changeons d’avis ?</summary>
-        <p>
-          À tout moment, et sans nous solliciter. Les ventes, le catalogue et
-          les comptes clients s’exportent au format tableur depuis le logiciel
-          lui-même. Nous ne considérons pas la rétention de données comme un
-          argument commercial.
-        </p>
-      </details>
-      <details>
-        <summary>Comment se passe l’assistance ?</summary>
-        <p>
-          Par téléphone et WhatsApp, et sur place lorsque c’est nécessaire.
-          Comme le logiciel fonctionne sans connexion, une panne de réseau ne
-          devient jamais une panne de caisse — ce qui écarte la cause la plus
-          fréquente d’appel en urgence.
-        </p>
-      </details>
-    </div>
-  </section>
-
-  <!-- ═══ Contact ═════════════════════════════════════════════════════════-->
-  <section class="section" id="contact">
-    <div class="contact apparait">
-      <div class="contact-grille">
-        <div>
-          <p class="etiquette" style="color: var(--accent);">Prendre contact</p>
-          <h2 style="margin-top: 0.8rem;">Parlons de votre établissement.</h2>
-          <p class="plomb" style="margin-top: 1rem; max-width: 40rem;">
-            Décrivez-nous ce que vous utilisez aujourd’hui — un cahier, un
-            tableur, un autre logiciel — et nous vous dirons franchement si nous
-            pouvons faire mieux. La démonstration est gratuite et sans
-            engagement.
-          </p>
-        </div>
-
-        <div class="coordonnees">
-          <div class="coordonnee">
-            <span class="etiquette">Téléphone</span>
-            <a class="num" href="tel:+261340626129">+261 34 06 261 29</a>
-          </div>
-          <div class="coordonnee">
-            <span class="etiquette">WhatsApp</span>
-            <a href="https://wa.me/261340626129">+261 34 06 261 29</a>
-          </div>
-          <div class="coordonnee">
-            <span class="etiquette">Courriel</span>
-            <a href="mailto:logicielsurmesures@gmail.com">logicielsurmesures@gmail.com</a>
-          </div>
-          <div class="coordonnee">
-            <span class="etiquette">Adresse</span>
-            <span class="lieu">Antananarivo, Madagascar</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="large">
-  <div class="pied">
-    <div class="pied-marque">
-      <img src="assets/logo.png" alt="Logiciels Pro &amp; Sur Mesure" width="352" height="360">
-      <p class="signature">Votre vision, notre expertise.</p>
-    </div>
-    <div class="pied-mentions etiquette">
-      <span>Antananarivo, Madagascar</span>
-      <span>Conçu et développé sur place</span>
+      <article class="carte">
+        <span class="etat">Sur devis</span>
+        <h3>Odoo et sur mesure</h3>
+        <p>Modules Odoo 19 : paie malgache, Mobile Money en caisse, budget, tableaux de bord et portails. Et des logiciels développés pour vous.</p>
+        <a class="lien" href="/odoo-sur-mesure/">Découvrir nos services</a>
+      </article>
     </div>
   </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Nos principes</span>
+    <h2>Ce que vous pouvez attendre de nos logiciels.</h2>
+    <ul class="fonctions">
+      <li><strong>Le travail continue sans réseau</strong><span>Gestion financière, MOBI STOCK et Bureo enregistrent tout sur votre ordinateur. Une coupure ne bloque ni une vente ni une facture.</span></li>
+      <li><strong>Vos données restent chez vous</strong><span>Elles vivent sur vos postes, pas sur un serveur à l’étranger. Vous les sauvegardez et les exportez vous-même.</span></li>
+      <li><strong>Vous essayez avant de payer</strong><span>30 jours d’essai complet pour Gestion financière, MOBI STOCK et APPLIVE, 14 jours pour Bureo.</span></li>
+      <li><strong>Un ordinateur ordinaire suffit</strong><span>Pas de terminal propriétaire ni d’abonnement matériel. Vos logiciels tournent sur le PC que vous avez déjà.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Déroulement</span>
+    <h2>De la démonstration à la mise en service.</h2>
+    <ol class="etapes">
+      <li><strong>Démonstration</strong><span>Sur place ou en visio, gratuite. Vous manipulez le logiciel avec vos propres articles et vos prix.</span></li>
+      <li><strong>Reprise des données</strong><span>Nous reprenons votre catalogue et vos clients depuis un tableur ou votre ancien logiciel.</span></li>
+      <li><strong>Installation et formation</strong><span>Nous installons le logiciel sur vos postes et formons vos équipes à leur poste de travail.</span></li>
+      <li><strong>Accompagnement</strong><span>Assistance par téléphone et WhatsApp, et mises à jour installées depuis le logiciel.</span></li>
+    </ol>
+  </div>
+</section>
+<section id="contact" class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Contact</span>
+    <h2>Parlons de votre activité.</h2>
+    <p class="chapeau">Dites-nous ce que vous utilisez aujourd’hui : un cahier, un tableur ou un autre logiciel. Nous vous montrons le logiciel avec vos propres articles, gratuitement et sans engagement.</p>
+    <address class="coordonnees">
+      <div><span>Téléphone</span><a href="tel:+261340626129">+261 34 06 261 29</a></div>
+      <div><span>WhatsApp</span><a href="https://wa.me/261340626129">+261 34 06 261 29</a></div>
+      <div><span>Courriel</span><a href="mailto:logicielsurmesures@gmail.com">logicielsurmesures@gmail.com</a></div>
+      <div><span>Adresse</span><strong>Antananarivo, Madagascar</strong></div>
+    </address>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="conteneur">
+    <span>© 2026 A.RA · Développement logiciel et conseil, Antananarivo</span>
+    <nav aria-label="Nos logiciels"><a href="/gestion-financiere/">Gestion financière</a> <a href="/mobi-stock/">MOBI STOCK</a> <a href="/applive/">APPLIVE</a> <a href="/bureo/">Bureo</a> <a href="/odoo-sur-mesure/">Odoo et sur mesure</a></nav>
+  </div>
 </footer>
-
-<script>
-  'use strict';
-
-  /* ── Apparitions au défilement ─────────────────────────────────────────
-     Discrètes : sur un site de fournisseur, le mouvement doit accompagner la
-     lecture, jamais la retarder. */
-  (function () {
-    const cibles = document.querySelectorAll('.apparait');
-    if (!('IntersectionObserver' in window)) {
-      cibles.forEach((c) => c.classList.add('vu'));
-      return;
-    }
-    const obs = new IntersectionObserver((entrees) => {
-      entrees.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('vu');
-        obs.unobserve(e.target);
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-    cibles.forEach((c) => obs.observe(c));
-  })();
-
-  /* ── Démonstration hors ligne ──────────────────────────────────────────
-     Rejoue une vente pendant que le réseau est coupé, puis la synchronise au
-     retour de la connexion. C'est l'argument de la page : il se démontre
-     mieux qu'il ne s'affirme. */
-  (function () {
-    const ARTICLES = [
-      { nom: 'Riz Makalioka 1 kg', q: 2, p: 3400 },
-      { nom: 'Huile 1 L',          q: 1, p: 9800 },
-      { nom: 'Savon',              q: 3, p: 1200 },
-    ];
-
-    const lignes = document.getElementById('lignes');
-    const total  = document.getElementById('total');
-    const etat   = document.getElementById('etat-vente');
-    const reseau = document.getElementById('reseau');
-    const rTexte = document.getElementById('reseau-texte');
-
-    /* Espace insécable étroit selon les moteurs : on normalise pour que le
-       montant ne se coupe jamais en fin de ligne. */
-    const ar = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' Ar';
-    const somme = ARTICLES.reduce((s, a) => s + a.q * a.p, 0);
-
-    function ligne(article, anime) {
-      const el = document.createElement('div');
-      el.className = 'ligne' + (anime ? ' entrante' : '');
-      el.innerHTML =
-        '<span>' + article.nom + '</span>' +
-        '<span class="q num">' + article.q + '&nbsp;×</span>' +
-        '<span class="p num">' + ar(article.q * article.p) + '</span>';
-      return el;
-    }
-
-    /* Sans mouvement : on montre l'état final, qui porte le même message. */
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      ARTICLES.forEach((a) => lignes.appendChild(ligne(a, false)));
-      total.textContent = ar(somme);
-      etat.innerHTML = '<strong>Vente enregistrée</strong> · en attente de synchronisation';
-      return;
-    }
-
-    let minuteries = [];
-    const apres = (ms, fn) => minuteries.push(setTimeout(fn, ms));
-    const arreter = () => { minuteries.forEach(clearTimeout); minuteries = []; };
-
-    function jouer() {
-      arreter();
-      lignes.textContent = '';
-      total.textContent = ar(0);
-      etat.textContent = '';
-      reseau.dataset.etat = 'coupe';
-      rTexte.textContent = 'Réseau coupé';
-
-      let cumul = 0;
-      ARTICLES.forEach((article, i) => {
-        apres(650 + i * 800, () => {
-          lignes.appendChild(ligne(article, true));
-          cumul += article.q * article.p;
-          total.textContent = ar(cumul);
-        });
-      });
-
-      const fin = 650 + ARTICLES.length * 800;
-      apres(fin + 450, () => {
-        etat.innerHTML = '<strong>Vente enregistrée</strong> · en attente de synchronisation';
-      });
-      apres(fin + 2400, () => {
-        reseau.dataset.etat = 'revenu';
-        rTexte.textContent = 'Réseau revenu';
-        etat.innerHTML = '<strong>Synchronisée</strong> · visible sur vos autres caisses';
-      });
-      apres(fin + 6000, jouer);
-    }
-
-    /* On n'anime que si la fenêtre est à l'écran : un onglet en arrière-plan
-       n'a personne à convaincre. */
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entrees) => {
-        entrees.forEach((e) => (e.isIntersecting ? jouer() : arreter()));
-      }, { threshold: 0.3 }).observe(document.getElementById('demo'));
-    } else {
-      jouer();
-    }
-  })();
-</script>
 </body>
 </html>

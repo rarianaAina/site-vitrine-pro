@@ -1,0 +1,475 @@
+"""Textes français du site. Chaque page : chemin, titre, description, nom court, corps HTML."""
+
+EVITEMENT = "Aller au contenu"
+ACCUEIL_ARIA = "A.RA, accueil"
+NAV_ARIA = "Navigation principale"
+LIBELLE_AUTRE_LANGUE = "English"
+NAVIGATION = [
+    ("gestion-financiere", "Gestion financière"),
+    ("mobi-stock", "MOBI STOCK"),
+    ("applive", "APPLIVE"),
+    ("bureo", "Bureo"),
+    ("odoo", "Odoo et sur mesure"),
+    ("#contact", "Contact"),
+]
+
+CONTACT_SURTITRE = "Contact"
+CONTACT_TITRE = "Parlons de votre activité."
+CONTACT_TEXTE = (
+    "Dites-nous ce que vous utilisez aujourd’hui : un cahier, un tableur ou un autre logiciel. "
+    "Nous vous montrons le logiciel avec vos propres articles, gratuitement et sans engagement."
+)
+LIB_TELEPHONE = "Téléphone"
+LIB_COURRIEL = "Courriel"
+LIB_ADRESSE = "Adresse"
+
+PIED_TEXTE = "Développement logiciel et conseil, Antananarivo"
+PIED_ARIA = "Nos logiciels"
+PIED = ["gestion-financiere", "mobi-stock", "applive", "bureo", "odoo"]
+
+INTROUVABLE_TITRE = "Page introuvable"
+INTROUVABLE_TEXTE = "Cette adresse ne mène à aucune page du site. Le lien est peut-être ancien."
+INTROUVABLE_BOUTON = "Revenir à l’accueil"
+
+PAGES = {}
+
+PAGES["accueil"] = {
+    "chemin": "/",
+    "court": "Accueil",
+    "titre": "A.RA · Logiciels de gestion conçus à Madagascar",
+    "description": (
+        "Caisse, stock, facturation et vente en ligne pour les commerces et les PME de Madagascar. "
+        "Logiciels qui fonctionnent sans connexion, essai gratuit."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">Éditeur de logiciels · Antananarivo</span>
+    <h1>Des logiciels de gestion pensés pour Madagascar.</h1>
+    <p class="chapeau">Caisse, stock, factures, vente en ligne. Nos logiciels de bureau continuent de
+    fonctionner quand le réseau ou le courant coupe, et vos données restent sur vos ordinateurs.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Demander une démonstration</a>
+      <a class="bouton secondaire" href="#logiciels">Voir les logiciels</a>
+    </div>
+    <ul class="reperes">
+      <li>Conçus et développés à Antananarivo</li>
+      <li>Essai gratuit avant tout achat</li>
+      <li>Montants en ariary, sans décimale inventée</li>
+    </ul>
+  </div>
+</section>
+
+<section id="logiciels" class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Nos logiciels</span>
+    <h2>Un logiciel par métier, pas un outil à tout faire.</h2>
+    <div class="grille">
+      <article class="carte">
+        <span class="etat disponible">Disponible</span>
+        <h3>Gestion financière</h3>
+        <p>Ventes, dépenses, bénéfice net du mois et vendeurs ambulants, sur un ordinateur Windows, même sans connexion.</p>
+        <a class="lien" href="/gestion-financiere/">Découvrir Gestion financière</a>
+      </article>
+      <article class="carte">
+        <span class="etat">Sur démonstration</span>
+        <h3>MOBI STOCK</h3>
+        <p>Pour les boutiques de téléphones et d’informatique : chaque appareil suivi par son IMEI, de l’achat à la vente.</p>
+        <a class="lien" href="/mobi-stock/">Découvrir MOBI STOCK</a>
+      </article>
+      <article class="carte">
+        <span class="etat disponible">Disponible</span>
+        <h3>APPLIVE</h3>
+        <p>Votre boutique en ligne pour les articles montrés en live. Le client réserve, paie par Mobile Money, vous livrez.</p>
+        <a class="lien" href="/applive/">Découvrir APPLIVE</a>
+      </article>
+      <article class="carte">
+        <span class="etat disponible">Disponible</span>
+        <h3>Bureo</h3>
+        <p>Factures, agenda, notes, mails et mots de passe dans un seul logiciel de bureau, acheté une fois.</p>
+        <a class="lien" href="/bureo/">Découvrir Bureo</a>
+      </article>
+      <article class="carte">
+        <span class="etat">Sur devis</span>
+        <h3>Odoo et sur mesure</h3>
+        <p>Modules Odoo 19 : paie malgache, Mobile Money en caisse, budget, tableaux de bord et portails. Et des logiciels développés pour vous.</p>
+        <a class="lien" href="/odoo-sur-mesure/">Découvrir nos services</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Nos principes</span>
+    <h2>Ce que vous pouvez attendre de nos logiciels.</h2>
+    <ul class="fonctions">
+      <li><strong>Le travail continue sans réseau</strong><span>Gestion financière, MOBI STOCK et Bureo enregistrent tout sur votre ordinateur. Une coupure ne bloque ni une vente ni une facture.</span></li>
+      <li><strong>Vos données restent chez vous</strong><span>Elles vivent sur vos postes, pas sur un serveur à l’étranger. Vous les sauvegardez et les exportez vous-même.</span></li>
+      <li><strong>Vous essayez avant de payer</strong><span>30 jours d’essai complet pour Gestion financière, MOBI STOCK et APPLIVE, 14 jours pour Bureo.</span></li>
+      <li><strong>Un ordinateur ordinaire suffit</strong><span>Pas de terminal propriétaire ni d’abonnement matériel. Vos logiciels tournent sur le PC que vous avez déjà.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Déroulement</span>
+    <h2>De la démonstration à la mise en service.</h2>
+    <ol class="etapes">
+      <li><strong>Démonstration</strong><span>Sur place ou en visio, gratuite. Vous manipulez le logiciel avec vos propres articles et vos prix.</span></li>
+      <li><strong>Reprise des données</strong><span>Nous reprenons votre catalogue et vos clients depuis un tableur ou votre ancien logiciel.</span></li>
+      <li><strong>Installation et formation</strong><span>Nous installons le logiciel sur vos postes et formons vos équipes à leur poste de travail.</span></li>
+      <li><strong>Accompagnement</strong><span>Assistance par téléphone et WhatsApp, et mises à jour installées depuis le logiciel.</span></li>
+    </ol>
+  </div>
+</section>
+""",
+}
+
+PAGES["gestion-financiere"] = {
+    "chemin": "/gestion-financiere/",
+    "court": "Gestion financière",
+    "titre": "Gestion financière · Ventes, dépenses et bénéfice",
+    "description": (
+        "Logiciel Windows pour suivre ventes, dépenses, amortissements et bénéfice net du mois, "
+        "même sans connexion. Vendeurs ambulants, factures NIF et STAT."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">Gestion financière · Windows</span>
+    <h1>Votre bénéfice net du mois, calculé sur votre ordinateur.</h1>
+    <p class="chapeau">Gestion financière enregistre vos ventes, vos dépenses et l’usure de votre matériel,
+    puis vous donne le bénéfice réel de chaque mois. Le logiciel fonctionne sans connexion.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Demander une démonstration</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Fonctions</span>
+    <h2>Ce que fait Gestion financière.</h2>
+    <ul class="fonctions">
+      <li><strong>Vente et encaissement</strong><span>Espèces, carte, paiement mobile, bon d’achat ou ardoise, en un ou plusieurs paiements.</span></li>
+      <li><strong>Bénéfice net du mois</strong><span>Ventes moins coût des articles, pertes, dépenses et amortissements, mois par mois.</span></li>
+      <li><strong>Dépenses et amortissements</strong><span>Loyer, salaires, matières premières, et la part du mois de chaque machine achetée.</span></li>
+      <li><strong>Vendeurs ambulants</strong><span>Sortie du matin, retour du soir, versements, dettes et prix spéciaux par vendeur.</span></li>
+      <li><strong>Analyses</strong><span>Ventes comparées à l’année précédente, par article et par vendeur.</span></li>
+      <li><strong>Factures et devis</strong><span>Factures A4 numérotées sans trou, avec votre NIF et votre STAT.</span></li>
+      <li><strong>Clôture de caisse</strong><span>Comptage billet par billet en fin de journée, et export comptable au format CSV.</span></li>
+      <li><strong>Plusieurs sociétés</strong><span>Jusqu’à 5 sociétés sur le même ordinateur, chacune avec ses propres comptes.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Fiche technique</span>
+    <h2>Installation et licence.</h2>
+    <table class="fiche">
+      <tr><th scope="row">Système</th><td>Windows 10 et 11</td></tr>
+      <tr><th scope="row">Connexion</th><td>Aucune pour travailler. Un serveur reste possible pour regrouper plusieurs postes.</td></tr>
+      <tr><th scope="row">Pour qui</th><td>Commerces, restaurants, quincailleries, et producteurs qui vendent par des vendeurs ambulants</td></tr>
+      <tr><th scope="row">Essai</th><td>30 jours, toutes fonctions ouvertes</td></tr>
+      <tr><th scope="row">Licence</th><td>Clé d’activation liée à votre société, vérifiée sans connexion</td></tr>
+      <tr><th scope="row">Mises à jour</th><td>Installées depuis les réglages du logiciel</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Questions</span>
+    <h2>Avant de vous décider.</h2>
+    <div class="questions">
+      <details><summary>Le logiciel fonctionne-t-il vraiment sans internet ?</summary>
+        <p>Oui. Vente, stock, dépenses et bénéfice se calculent sur votre ordinateur. Internet sert seulement aux mises à jour et, si vous le souhaitez, à regrouper plusieurs postes.</p></details>
+      <details><summary>Que se passe-t-il à la fin de l’essai ?</summary>
+        <p>Vous recevez une clé d’activation pour votre société. Vous la collez dans le logiciel et vous gardez toutes vos données saisies pendant l’essai.</p></details>
+      <details><summary>Mon comptable peut-il récupérer les chiffres ?</summary>
+        <p>Oui. L’export comptable produit un fichier CSV que votre comptable ouvre dans son tableur.</p></details>
+    </div>
+  </div>
+</section>
+""",
+}
+
+PAGES["mobi-stock"] = {
+    "chemin": "/mobi-stock/",
+    "court": "MOBI STOCK",
+    "titre": "MOBI STOCK · Gestion de boutique de téléphones",
+    "description": (
+        "Logiciel de stock et de caisse pour boutiques de téléphones et d’informatique : suivi par IMEI, "
+        "achats avec frais de douane, plusieurs boutiques, sans connexion."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">MOBI STOCK · Windows et Linux</span>
+    <h1>Chaque téléphone suivi par son IMEI, de l’arrivage à la vente.</h1>
+    <p class="chapeau">MOBI STOCK gère le stock et la caisse des boutiques de smartphones, d’accessoires et de
+    matériel informatique. Vous savez où se trouve chaque appareil et combien il vous a coûté.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Demander une démonstration</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Fonctions</span>
+    <h2>Ce que fait MOBI STOCK.</h2>
+    <ul class="fonctions">
+      <li><strong>Suivi par IMEI</strong><span>IMEI contrôlé et unique, ou numéro de série pour le matériel informatique.</span></li>
+      <li><strong>Caisse</strong><span>Lecture des codes, paiements mixtes et ticket imprimé.</span></li>
+      <li><strong>Après-vente</strong><span>Factures, remboursements et échanges, avec leur trace.</span></li>
+      <li><strong>Achats et coût réel</strong><span>Frais de transport et de douane répartis sur le coût de chaque article reçu.</span></li>
+      <li><strong>Stock</strong><span>Inventaire, mouvements, arrivages et alerte quand un article manque.</span></li>
+      <li><strong>Plusieurs boutiques</strong><span>Transferts d’articles et synchronisation entre vos boutiques.</span></li>
+      <li><strong>Import Excel</strong><span>Reprise de votre catalogue avec aperçu avant import et annulation possible.</span></li>
+      <li><strong>Contrôle</strong><span>Rapports, évolution des prix, droits par utilisateur et journal des actions.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Formules</span>
+    <h2>Trois formules selon la taille de votre commerce.</h2>
+    <table class="fiche">
+      <tr><th scope="row">Boutique seule</th><td>Vente, après-vente, clients et import Excel. 1 poste, 1 boutique, 3 comptes.</td></tr>
+      <tr><th scope="row">Standard</th><td>Tout Boutique seule, plus achats et rapports. 2 postes, 1 boutique, 6 comptes.</td></tr>
+      <tr><th scope="row">Réseau de boutiques</th><td>Toutes les fonctions, dont transferts et synchronisation. 6 postes, 3 boutiques, 20 comptes.</td></tr>
+      <tr><th scope="row">Essai</th><td>30 jours, toutes fonctions ouvertes</td></tr>
+      <tr><th scope="row">Connexion</th><td>Aucune pour vendre. Internet sert seulement à synchroniser plusieurs boutiques.</td></tr>
+    </table>
+  </div>
+</section>
+""",
+}
+
+PAGES["applive"] = {
+    "chemin": "/applive/",
+    "court": "APPLIVE",
+    "titre": "APPLIVE · Boutique en ligne pour vendeurs en live",
+    "description": (
+        "Mettez en ligne les articles montrés en live. Réservation de 15 minutes, paiement Mobile Money "
+        "ou à la livraison, confirmation par WhatsApp. Essai 30 jours."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">APPLIVE · Application web</span>
+    <h1>Vous l’avez raté en live ? Il vous attend ici.</h1>
+    <p class="chapeau">APPLIVE donne à votre live Facebook, TikTok ou Instagram une boutique en ligne. Vos clients
+    réservent une pièce, la paient par Mobile Money ou à la livraison, et vous confirment par WhatsApp.</p>
+    <div class="actions">
+      <a class="bouton" href="https://applive-go.vercel.app/demo">Voir la boutique de démonstration</a>
+      <a class="bouton secondaire" href="#contact">Ouvrir ma boutique</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Fonctions</span>
+    <h2>Ce que fait APPLIVE.</h2>
+    <div class="grille deux">
+      <ul class="fonctions">
+        <li><strong>Catalogue</strong><span>Recherche, filtres, fiche produit avec plusieurs photos. Le client remplit son panier sans compte.</span></li>
+        <li><strong>Réservation de 15 minutes</strong><span>La pièce est bloquée pour un seul client, puis remise en vente si personne ne paie.</span></li>
+        <li><strong>Paiement</strong><span>MVola, Orange Money ou Airtel Money avec votre numéro marchand, ou paiement à la livraison.</span></li>
+        <li><strong>Confirmation</strong><span>Message prérempli vers votre WhatsApp ou votre Messenger.</span></li>
+        <li><strong>Administration</strong><span>Ajout de produits et de photos, réservations, liste des colis à livrer regroupés par client.</span></li>
+        <li><strong>Français et malgache</strong><span>Votre client choisit sa langue d’un geste.</span></li>
+      </ul>
+      <figure>
+        <img src="/assets/applive-accueil.jpg" width="360" height="640" loading="lazy"
+             alt="Accueil d’une boutique APPLIVE sur téléphone : articles avec leur prix en ariary, choix de la langue FR ou MG">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Fiche technique</span>
+    <h2>Installation et licence.</h2>
+    <table class="fiche">
+      <tr><th scope="row">Support</th><td>Site web installable sur l’écran d’accueil du téléphone, sans passer par un magasin d’applications</td></tr>
+      <tr><th scope="row">Connexion</th><td>Nécessaire : vos clients achètent en ligne</td></tr>
+      <tr><th scope="row">Adresse</th><td>Chaque boutique a sa propre adresse</td></tr>
+      <tr><th scope="row">Essai</th><td>30 jours</td></tr>
+      <tr><th scope="row">Licence</th><td>Formule unique, tout compris, à la durée choisie</td></tr>
+    </table>
+  </div>
+</section>
+""",
+}
+
+PAGES["bureo"] = {
+    "chemin": "/bureo/",
+    "court": "Bureo",
+    "titre": "Bureo · Factures, agenda, notes et mails sur Windows",
+    "description": (
+        "Logiciel de bureau pour indépendants et PME : factures et pro forma, agenda, notes, mails et "
+        "coffre à mots de passe. Achat unique, essai de 14 jours."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">Bureo · Windows 10 et 11</span>
+    <h1>Votre bureau dans un seul logiciel, acheté une fois.</h1>
+    <p class="chapeau">Bureo réunit vos factures, votre agenda, vos notes, vos mails et vos mots de passe.
+    Il s’installe sans droits administrateur et garde vos données sur votre ordinateur.</p>
+    <div class="actions">
+      <a class="bouton" href="https://github.com/rarianaAina/bureo-releases/releases/latest">Télécharger Bureo</a>
+      <a class="bouton secondaire" href="#contact">Poser une question</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Fonctions</span>
+    <h2>Ce que fait Bureo.</h2>
+    <ul class="fonctions">
+      <li><strong>Aujourd’hui</strong><span>Vos rendez-vous, notes épinglées, mails non lus et factures à relancer sur un seul écran.</span></li>
+      <li><strong>Factures et pro forma</strong><span>Fichier clients, numérotation automatique et PDF prêt à envoyer.</span></li>
+      <li><strong>Agenda</strong><span>Vue semaine et mois, avec rappels.</span></li>
+      <li><strong>Notes</strong><span>Listes à cocher, notes épinglées et rappels.</span></li>
+      <li><strong>Mails</strong><span>Gmail, Outlook, Yahoo ou votre propre messagerie, réglés par un assistant.</span></li>
+      <li><strong>Coffre à mots de passe</strong><span>Chiffré sur votre ordinateur, avec un générateur de mots de passe.</span></li>
+      <li><strong>Bulle de rappel</strong><span>Une bulle flottante pour noter une idée ou voir le prochain rappel.</span></li>
+      <li><strong>Mises à jour</strong><span>Bureo se met à jour tout seul, par des paquets signés.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Fiche technique</span>
+    <h2>Installation et licence.</h2>
+    <table class="fiche">
+      <tr><th scope="row">Système</th><td>Windows 10 et 11, sans droits administrateur</td></tr>
+      <tr><th scope="row">Connexion</th><td>Aucune, sauf pour envoyer et recevoir vos mails</td></tr>
+      <tr><th scope="row">Essai</th><td>14 jours. Ensuite, vous consultez toujours vos données, mais vous ne créez plus rien.</td></tr>
+      <tr><th scope="row">Licence</th><td>Achat unique, valable à vie. Les mises à jour sont comprises pendant la durée choisie.</td></tr>
+    </table>
+    <div class="questions">
+      <details><summary>Windows affiche « Windows a protégé votre ordinateur ». Que faire ?</summary>
+        <p>L’installateur ne porte pas encore de certificat de signature. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</p></details>
+    </div>
+  </div>
+</section>
+""",
+}
+
+PAGES["odoo"] = {
+    "chemin": "/odoo-sur-mesure/",
+    "court": "Odoo et sur mesure",
+    "titre": "Modules Odoo pour Madagascar et développement sur mesure",
+    "description": (
+        "Modules Odoo 19 : paie malgache IRSA, CNaPS et OSTIE, Mobile Money en caisse et rapprochement "
+        "des relevés. Développement de logiciels sur mesure."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">Odoo 19 · Développement sur mesure</span>
+    <h1>Odoo adapté aux règles malgaches, et des logiciels faits pour vous.</h1>
+    <p class="chapeau">Nous développons des modules pour Odoo 19 et des logiciels sur mesure quand aucun
+    produit standard ne correspond à votre façon de travailler.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Décrire votre besoin</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Modules Odoo 19</span>
+    <h2>Trois modules pour les entreprises malgaches.</h2>
+    <div class="grille">
+      <article class="carte">
+        <h3>Paie Madagascar</h3>
+        <p>Barème IRSA 2026, CNaPS, OSTIE ou SMIE et FMFP, avec des taux datés que vous mettez à jour.
+        Bulletins avec NIF et STAT, déclarations exportées en Excel. Pour Odoo 19 Enterprise.</p>
+      </article>
+      <article class="carte">
+        <h3>Référence Mobile Money en caisse</h3>
+        <p>Le caissier saisit le numéro de transaction et le téléphone du payeur. Odoo refuse une référence
+        absente ou déjà utilisée, et l’imprime sur le ticket.</p>
+      </article>
+      <article class="carte">
+        <h3>Rapprochement Mobile Money</h3>
+        <p>Importez le relevé de l’opérateur en CSV ou Excel. Le module signale les écarts de montant, les
+        faux SMS et les paiements oubliés en caisse.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Réalisations</span>
+    <h2>Des modules Odoo 19 développés pour nos clients.</h2>
+    <p class="chapeau">Un groupe agro-industriel et une société de transport à Madagascar travaillent chaque jour avec ces modules.</p>
+    <div class="grille">
+      <article class="carte">
+        <h3>Budget annuel consolidé</h3>
+        <p>Votre classeur de budget repris dans Odoo : ventes, achats, trésorerie et budget comparé au réalisé, avec les mêmes formules et les mêmes graphiques.</p>
+      </article>
+      <article class="carte">
+        <h3>Tableaux de bord de direction</h3>
+        <p>Sept écrans : marge par produit, résultat du mois, stock et marchandises en transit, trésorerie, clients, budget contre réalisé et qualité des données.</p>
+      </article>
+      <article class="carte">
+        <h3>Compte de résultat budgétaire</h3>
+        <p>Le compte de résultat du budget affiché dans les rapports d’Odoo, avec les mêmes chiffres partout.</p>
+      </article>
+      <article class="carte">
+        <h3>Contrôle interne comptable</h3>
+        <p>74 contrôles du quotidien à la clôture annuelle, avec responsable, preuve attendue, constats et rapport chaque semaine.</p>
+      </article>
+      <article class="carte">
+        <h3>Écarts d’inventaire</h3>
+        <p>Le comptage physique comparé au stock d’Odoo à la date du comptage, avec les pistes qui expliquent chaque écart.</p>
+      </article>
+      <article class="carte">
+        <h3>Portail ressources humaines</h3>
+        <p>Pointages en lecture seule et préparation de la paie du mois depuis un simple compte portail.</p>
+      </article>
+      <article class="carte">
+        <h3>Portail logistique</h3>
+        <p>Le magasinier saisit réceptions, livraisons, voyages de camions et transferts depuis le portail, avec photos et bons.</p>
+      </article>
+      <article class="carte">
+        <h3>Traçabilité d’un marché public</h3>
+        <p>Lots, numéro de série et code QR par sac, livraisons par point de distribution et page publique de traçabilité.</p>
+      </article>
+      <article class="carte">
+        <h3>Parc automobile</h3>
+        <p>Documents des véhicules avec alerte avant échéance, garage, entretiens, pneus, missions et contrôles physiques.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Sur mesure</span>
+    <h2>Quand votre organisation ne rentre pas dans un logiciel standard.</h2>
+    <ol class="etapes">
+      <li><strong>Cadrage</strong><span>Nous étudions votre façon de travailler et chiffrons le projet avant tout engagement.</span></li>
+      <li><strong>Livraisons par étapes</strong><span>Vous testez chaque partie et la validez avant la suivante.</span></li>
+      <li><strong>Reprise des données</strong><span>Vos tableurs et votre ancien logiciel alimentent le nouvel outil.</span></li>
+      <li><strong>Suivi</strong><span>Corrections et évolutions après la mise en service.</span></li>
+    </ol>
+  </div>
+</section>
+""",
+}

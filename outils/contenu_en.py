@@ -1,0 +1,477 @@
+"""Textes anglais du site : mêmes pages et même ordre que contenu_fr.py."""
+
+EVITEMENT = "Skip to content"
+ACCUEIL_ARIA = "A.RA, home"
+NAV_ARIA = "Main navigation"
+LIBELLE_AUTRE_LANGUE = "Français"
+NAVIGATION = [
+    ("gestion-financiere", "Gestion financière"),
+    ("mobi-stock", "MOBI STOCK"),
+    ("applive", "APPLIVE"),
+    ("bureo", "Bureo"),
+    ("odoo", "Odoo & Custom"),
+    ("#contact", "Contact"),
+]
+
+CONTACT_SURTITRE = "Contact"
+CONTACT_TITRE = "Tell us about your business."
+CONTACT_TEXTE = (
+    "Tell us what you use today: a notebook, a spreadsheet or another program. "
+    "We show you the software with your own products, free of charge and with no commitment."
+)
+LIB_TELEPHONE = "Phone"
+LIB_COURRIEL = "Email"
+LIB_ADRESSE = "Address"
+
+PIED_TEXTE = "Software development and consulting, Antananarivo"
+PIED_ARIA = "Our software"
+PIED = ["gestion-financiere", "mobi-stock", "applive", "bureo", "odoo"]
+
+INTROUVABLE_TITRE = "Page not found"
+INTROUVABLE_TEXTE = "This address does not lead to any page of the site. The link may be out of date."
+INTROUVABLE_BOUTON = "Go to the English home page"
+
+PAGES = {}
+
+PAGES["accueil"] = {
+    "chemin": "/en/",
+    "court": "Home",
+    "titre": "A.RA · Business Software Built in Madagascar",
+    "description": (
+        "Point of sale, stock, invoicing and online selling for shops and small businesses in Madagascar. "
+        "Software that keeps working offline, free trial."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">Software publisher · Antananarivo</span>
+    <h1>Business software designed for Madagascar.</h1>
+    <p class="chapeau">Point of sale, stock, invoices, online selling. Our desktop software keeps working
+    when the network or the power goes down, and your data stays on your computers.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Request a Demo</a>
+      <a class="bouton secondaire" href="#logiciels">See Our Software</a>
+    </div>
+    <ul class="reperes">
+      <li>Designed and built in Antananarivo</li>
+      <li>Free trial before you buy</li>
+      <li>Amounts in ariary, with no made-up decimals</li>
+    </ul>
+  </div>
+</section>
+
+<section id="logiciels" class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Our software</span>
+    <h2>One program per trade, not a tool that does everything.</h2>
+    <div class="grille">
+      <article class="carte">
+        <span class="etat disponible">Available</span>
+        <h3 translate="no">Gestion financière</h3>
+        <p>Sales, expenses, monthly net profit and street vendors, on a Windows computer, even offline.</p>
+        <a class="lien" href="/en/financial-management/">Discover Gestion financière</a>
+      </article>
+      <article class="carte">
+        <span class="etat">Demo on request</span>
+        <h3 translate="no">MOBI STOCK</h3>
+        <p>For phone and computer shops: every device tracked by its IMEI, from purchase to sale.</p>
+        <a class="lien" href="/en/mobi-stock/">Discover MOBI STOCK</a>
+      </article>
+      <article class="carte">
+        <span class="etat disponible">Available</span>
+        <h3 translate="no">APPLIVE</h3>
+        <p>Your online shop for the items you show in live videos. Customers reserve, pay by Mobile Money, you deliver.</p>
+        <a class="lien" href="/en/applive/">Discover APPLIVE</a>
+      </article>
+      <article class="carte">
+        <span class="etat disponible">Available</span>
+        <h3 translate="no">Bureo</h3>
+        <p>Invoices, calendar, notes, email and passwords in one desktop program, bought once.</p>
+        <a class="lien" href="/en/bureo/">Discover Bureo</a>
+      </article>
+      <article class="carte">
+        <span class="etat">Quote on request</span>
+        <h3>Odoo &amp; custom software</h3>
+        <p>Odoo 19 modules: Malagasy payroll, Mobile Money at the till, budgets, dashboards and portals. And software built for you.</p>
+        <a class="lien" href="/en/odoo-custom-development/">Discover our services</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Our principles</span>
+    <h2>What you can expect from our software.</h2>
+    <ul class="fonctions">
+      <li><strong>Work goes on without a network</strong><span>Gestion financière, MOBI STOCK and Bureo store everything on your computer. An outage blocks neither a sale nor an invoice.</span></li>
+      <li><strong>Your data stays with you</strong><span>It lives on your computers, not on a server abroad. You back it up and export it yourself.</span></li>
+      <li><strong>You try before you pay</strong><span>A 30-day full trial for Gestion financière, MOBI STOCK and APPLIVE, 14 days for Bureo.</span></li>
+      <li><strong>An ordinary computer is enough</strong><span>No proprietary terminal and no hardware subscription. Your software runs on the PC you already own.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">How it works</span>
+    <h2>From the demo to going live.</h2>
+    <ol class="etapes">
+      <li><strong>Demo</strong><span>On site or by video call, free. You use the software with your own products and prices.</span></li>
+      <li><strong>Data migration</strong><span>We bring in your catalogue and customers from a spreadsheet or your previous software.</span></li>
+      <li><strong>Installation and training</strong><span>We install the software on your computers and train your staff at their workstations.</span></li>
+      <li><strong>Support</strong><span>Help by phone and WhatsApp, and updates installed from within the software.</span></li>
+    </ol>
+  </div>
+</section>
+""",
+}
+
+PAGES["gestion-financiere"] = {
+    "chemin": "/en/financial-management/",
+    "court": "Gestion financière",
+    "titre": "Gestion financière · Sales, Expenses and Net Profit",
+    "description": (
+        "Windows software to track sales, expenses, depreciation and monthly net profit, even offline. "
+        "Street vendors, invoices with NIF and STAT numbers."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre"><span translate="no">Gestion financière</span> · Windows</span>
+    <h1>Your monthly net profit, calculated on your own computer.</h1>
+    <p class="chapeau"><span translate="no">Gestion financière</span> (“financial management”) records your
+    sales, your expenses and the wear of your equipment, then gives you the real profit of each month.
+    It works without an internet connection.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Request a Demo</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Features</span>
+    <h2>What <span translate="no">Gestion financière</span> does.</h2>
+    <ul class="fonctions">
+      <li><strong>Sales and payments</strong><span>Cash, card, mobile money, voucher or store credit, in one or several payments.</span></li>
+      <li><strong>Monthly net profit</strong><span>Sales minus cost of goods, losses, expenses and depreciation, month by month.</span></li>
+      <li><strong>Expenses and depreciation</strong><span>Rent, wages, raw materials, and the monthly share of each machine you bought.</span></li>
+      <li><strong>Street vendors</strong><span>Morning pick-up, evening return, payments, debts and special prices per vendor.</span></li>
+      <li><strong>Analytics</strong><span>Sales compared with the previous year, by product and by vendor.</span></li>
+      <li><strong>Invoices and quotes</strong><span>A4 invoices numbered without gaps, with your NIF and STAT numbers.</span></li>
+      <li><strong>Till closing</strong><span>Note-by-note cash count at the end of the day, and accounting export as CSV.</span></li>
+      <li><strong>Several companies</strong><span>Up to 5 companies on the same computer, each with its own books.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Specifications</span>
+    <h2>Installation and licence.</h2>
+    <table class="fiche">
+      <tr><th scope="row">System</th><td>Windows 10 and 11</td></tr>
+      <tr><th scope="row">Connection</th><td>None needed to work. A server can link several computers if you wish.</td></tr>
+      <tr><th scope="row">Made for</th><td>Shops, restaurants, hardware stores, and producers who sell through street vendors</td></tr>
+      <tr><th scope="row">Trial</th><td>30 days, all features open</td></tr>
+      <tr><th scope="row">Licence</th><td>Activation key tied to your company, checked offline</td></tr>
+      <tr><th scope="row">Updates</th><td>Installed from the software settings</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Questions</span>
+    <h2>Before you decide.</h2>
+    <div class="questions">
+      <details><summary>Does it really work without internet?</summary>
+        <p>Yes. Sales, stock, expenses and profit are calculated on your computer. The internet is only used for updates and, if you wish, to link several computers.</p></details>
+      <details><summary>What happens when the trial ends?</summary>
+        <p>You receive an activation key for your company. You paste it into the software and keep all the data you entered during the trial.</p></details>
+      <details><summary>Can my accountant get the figures?</summary>
+        <p>Yes. The accounting export produces a CSV file your accountant opens in a spreadsheet.</p></details>
+    </div>
+  </div>
+</section>
+""",
+}
+
+PAGES["mobi-stock"] = {
+    "chemin": "/en/mobi-stock/",
+    "court": "MOBI STOCK",
+    "titre": "MOBI STOCK · Stock and Sales for Phone Shops",
+    "description": (
+        "Stock and point-of-sale software for phone and computer shops: IMEI tracking, purchases with "
+        "customs costs, several shops, works offline."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre"><span translate="no">MOBI STOCK</span> · Windows and Linux</span>
+    <h1>Every phone tracked by its IMEI, from delivery to sale.</h1>
+    <p class="chapeau"><span translate="no">MOBI STOCK</span> runs the stock and the till of shops selling
+    smartphones, accessories and computer equipment. You know where each device is and what it cost you.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Request a Demo</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Features</span>
+    <h2>What <span translate="no">MOBI STOCK</span> does.</h2>
+    <ul class="fonctions">
+      <li><strong>IMEI tracking</strong><span>Each IMEI checked and unique, or a serial number for computer equipment.</span></li>
+      <li><strong>Point of sale</strong><span>Barcode scanning, split payments and printed receipt.</span></li>
+      <li><strong>After-sales</strong><span>Invoices, refunds and exchanges, all on record.</span></li>
+      <li><strong>Purchases and true cost</strong><span>Transport and customs costs spread over the cost of each item received.</span></li>
+      <li><strong>Stock</strong><span>Inventory, movements, deliveries and alerts when an item runs low.</span></li>
+      <li><strong>Several shops</strong><span>Item transfers and synchronisation between your shops.</span></li>
+      <li><strong>Excel import</strong><span>Bring in your catalogue with a preview before import and an undo option.</span></li>
+      <li><strong>Control</strong><span>Reports, price history, per-user permissions and an action log.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Plans</span>
+    <h2>Three plans to fit the size of your business.</h2>
+    <table class="fiche">
+      <tr><th scope="row">Single shop</th><td>Sales, after-sales, customers and Excel import. 1 computer, 1 shop, 3 accounts.</td></tr>
+      <tr><th scope="row">Standard</th><td>Everything in Single shop, plus purchases and reports. 2 computers, 1 shop, 6 accounts.</td></tr>
+      <tr><th scope="row">Shop network</th><td>All features, including transfers and synchronisation. 6 computers, 3 shops, 20 accounts.</td></tr>
+      <tr><th scope="row">Trial</th><td>30 days, all features open</td></tr>
+      <tr><th scope="row">Connection</th><td>None needed to sell. The internet only syncs several shops.</td></tr>
+    </table>
+  </div>
+</section>
+""",
+}
+
+PAGES["applive"] = {
+    "chemin": "/en/applive/",
+    "court": "APPLIVE",
+    "titre": "APPLIVE · Online Shop for Live Sellers",
+    "description": (
+        "Put the items you show in live videos online. 15-minute reservation, payment by Mobile Money "
+        "or on delivery, confirmation by WhatsApp. 30-day trial."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre"><span translate="no">APPLIVE</span> · Web app</span>
+    <h1>Missed it in the live? It is waiting for you here.</h1>
+    <p class="chapeau"><span translate="no">APPLIVE</span> gives your Facebook, TikTok or Instagram live an online
+    shop. Your customers reserve an item, pay by Mobile Money or on delivery, and confirm with you on WhatsApp.</p>
+    <div class="actions">
+      <a class="bouton" href="https://applive-go.vercel.app/demo">See the Demo Shop</a>
+      <a class="bouton secondaire" href="#contact">Open My Shop</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Features</span>
+    <h2>What <span translate="no">APPLIVE</span> does.</h2>
+    <div class="grille deux">
+      <ul class="fonctions">
+        <li><strong>Catalogue</strong><span>Search, filters, product pages with several photos. Customers fill their basket without an account.</span></li>
+        <li><strong>15-minute reservation</strong><span>The item is held for one customer, then goes back on sale if nobody pays.</span></li>
+        <li><strong>Payment</strong><span>MVola, Orange Money or Airtel Money with your merchant number, or payment on delivery.</span></li>
+        <li><strong>Confirmation</strong><span>A pre-filled message to your WhatsApp or Messenger.</span></li>
+        <li><strong>Back office</strong><span>Add products and photos, manage reservations, see the parcels to deliver grouped by customer.</span></li>
+        <li><strong>French and Malagasy</strong><span>Your customers switch language in one tap.</span></li>
+      </ul>
+      <figure>
+        <img src="/assets/applive-accueil.jpg" width="360" height="640" loading="lazy"
+             alt="APPLIVE shop home screen on a phone: items with prices in ariary and a FR or MG language switch">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Specifications</span>
+    <h2>Installation and licence.</h2>
+    <table class="fiche">
+      <tr><th scope="row">Platform</th><td>Website that installs on the phone home screen, with no app store</td></tr>
+      <tr><th scope="row">Connection</th><td>Required: your customers buy online</td></tr>
+      <tr><th scope="row">Address</th><td>Each shop has its own web address</td></tr>
+      <tr><th scope="row">Trial</th><td>30 days</td></tr>
+      <tr><th scope="row">Licence</th><td>Single all-inclusive plan, for the length you choose</td></tr>
+    </table>
+  </div>
+</section>
+""",
+}
+
+PAGES["bureo"] = {
+    "chemin": "/en/bureo/",
+    "court": "Bureo",
+    "titre": "Bureo · Invoices, Calendar, Notes and Email on Windows",
+    "description": (
+        "Desktop software for freelancers and small businesses: invoices and pro forma, calendar, notes, "
+        "email and password vault. One-time purchase, 14-day trial."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre"><span translate="no">Bureo</span> · Windows 10 and 11</span>
+    <h1>Your office in one program, bought once.</h1>
+    <p class="chapeau"><span translate="no">Bureo</span> brings together your invoices, calendar, notes, email
+    and passwords. It installs without administrator rights and keeps your data on your computer.</p>
+    <p class="chapeau">The program is in French.</p>
+    <div class="actions">
+      <a class="bouton" href="https://github.com/rarianaAina/bureo-releases/releases/latest">Download Bureo</a>
+      <a class="bouton secondaire" href="#contact">Ask a Question</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Features</span>
+    <h2>What <span translate="no">Bureo</span> does.</h2>
+    <ul class="fonctions">
+      <li><strong>Today</strong><span>Your appointments, pinned notes, unread email and invoices to chase on one screen.</span></li>
+      <li><strong>Invoices and pro forma</strong><span>Customer file, automatic numbering and a PDF ready to send.</span></li>
+      <li><strong>Calendar</strong><span>Week and month views, with reminders.</span></li>
+      <li><strong>Notes</strong><span>Checklists, pinned notes and reminders.</span></li>
+      <li><strong>Email</strong><span>Gmail, Outlook, Yahoo or your own mail server, set up by a wizard.</span></li>
+      <li><strong>Password vault</strong><span>Encrypted on your computer, with a password generator.</span></li>
+      <li><strong>Reminder bubble</strong><span>A floating bubble to jot down an idea or see the next reminder.</span></li>
+      <li><strong>Updates</strong><span><span translate="no">Bureo</span> updates itself with signed packages.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Specifications</span>
+    <h2>Installation and licence.</h2>
+    <table class="fiche">
+      <tr><th scope="row">System</th><td>Windows 10 and 11, no administrator rights needed</td></tr>
+      <tr><th scope="row">Connection</th><td>None, except to send and receive email</td></tr>
+      <tr><th scope="row">Trial</th><td>14 days. Afterwards you can still read your data, but you cannot create anything new.</td></tr>
+      <tr><th scope="row">Licence</th><td>One-time purchase, valid for life. Updates are included for the period you choose.</td></tr>
+    </table>
+    <div class="questions">
+      <details><summary>Windows shows “Windows protected your PC”. What should I do?</summary>
+        <p>The installer does not carry a code-signing certificate yet. Click “More info”, then “Run anyway”.</p></details>
+    </div>
+  </div>
+</section>
+""",
+}
+
+PAGES["odoo"] = {
+    "chemin": "/en/odoo-custom-development/",
+    "court": "Odoo & Custom",
+    "titre": "Odoo Modules for Madagascar and Custom Software",
+    "description": (
+        "Odoo 19 modules: Malagasy payroll with IRSA, CNaPS and OSTIE, Mobile Money at the till and "
+        "statement reconciliation. Custom software development."
+    ),
+    "corps": """
+<section class="ouverture">
+  <div class="conteneur">
+    <span class="surtitre">Odoo 19 · Custom development</span>
+    <h1>Odoo adapted to Malagasy rules, and software built for you.</h1>
+    <p class="chapeau">We build modules for Odoo 19, and custom software when no standard product
+    fits the way you work.</p>
+    <div class="actions">
+      <a class="bouton" href="#contact">Describe Your Needs</a>
+    </div>
+  </div>
+</section>
+
+<section class="fond-surface">
+  <div class="conteneur">
+    <span class="surtitre">Odoo 19 modules</span>
+    <h2>Three modules for Malagasy companies.</h2>
+    <div class="grille">
+      <article class="carte">
+        <h3>Madagascar payroll</h3>
+        <p>IRSA 2026 tax scale, CNaPS, OSTIE or SMIE and FMFP, with dated rates you keep up to date.
+        Payslips with NIF and STAT, returns exported to Excel. For Odoo 19 Enterprise.</p>
+      </article>
+      <article class="carte">
+        <h3>Mobile Money reference at the till</h3>
+        <p>The cashier enters the transaction number and the payer’s phone. Odoo refuses a missing or
+        already used reference, and prints it on the receipt.</p>
+      </article>
+      <article class="carte">
+        <h3>Mobile Money reconciliation</h3>
+        <p>Import the operator statement as CSV or Excel. The module flags amount gaps, fake text
+        messages and payments missed at the till.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Our work</span>
+    <h2>Odoo 19 modules built for our clients.</h2>
+    <p class="chapeau">An agro-industrial group and a transport company in Madagascar use these modules every day.</p>
+    <div class="grille">
+      <article class="carte">
+        <h3>Consolidated annual budget</h3>
+        <p>Your budget workbook rebuilt in Odoo: sales, purchases, cash flow and budget against actuals, with the same formulas and charts.</p>
+      </article>
+      <article class="carte">
+        <h3>Management dashboards</h3>
+        <p>Seven screens: margin by product, monthly result, stock and goods in transit, cash, customers, budget against actuals and data quality.</p>
+      </article>
+      <article class="carte">
+        <h3>Budget income statement</h3>
+        <p>The budget income statement shown in Odoo’s own reports, with the same figures everywhere.</p>
+      </article>
+      <article class="carte">
+        <h3>Internal accounting control</h3>
+        <p>74 controls from daily checks to the annual closing, with an owner, expected proof, findings and a weekly report.</p>
+      </article>
+      <article class="carte">
+        <h3>Inventory gaps</h3>
+        <p>The physical count compared with Odoo stock on the count date, with the leads that explain each gap.</p>
+      </article>
+      <article class="carte">
+        <h3>Human resources portal</h3>
+        <p>Read-only attendance and monthly payroll preparation from a simple portal account.</p>
+      </article>
+      <article class="carte">
+        <h3>Logistics portal</h3>
+        <p>The warehouse keeper records receipts, deliveries, truck trips and transfers from the portal, with photos and delivery notes.</p>
+      </article>
+      <article class="carte">
+        <h3>Public tender traceability</h3>
+        <p>Lots, a serial number and QR code per bag, deliveries by distribution point and a public traceability page.</p>
+      </article>
+      <article class="carte">
+        <h3>Vehicle fleet</h3>
+        <p>Vehicle documents with alerts before expiry, garage, maintenance, tyres, missions and physical checks.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <span class="surtitre">Custom software</span>
+    <h2>When your organisation does not fit standard software.</h2>
+    <ol class="etapes">
+      <li><strong>Scoping</strong><span>We study how you work and quote the project before any commitment.</span></li>
+      <li><strong>Delivery in stages</strong><span>You test each part and approve it before the next one.</span></li>
+      <li><strong>Data migration</strong><span>Your spreadsheets and previous software feed the new tool.</span></li>
+      <li><strong>Follow-up</strong><span>Fixes and improvements after going live.</span></li>
+    </ol>
+  </div>
+</section>
+""",
+}

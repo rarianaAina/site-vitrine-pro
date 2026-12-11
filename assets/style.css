@@ -1,0 +1,536 @@
+/* ARA Logiciels : feuille de style commune à toutes les pages (français et anglais). */
+
+:root {
+  color-scheme: light dark;
+  --fond: #ffffff;
+  --surface: #f5f6f8;
+  --texte: #1e2833;
+  --discret: #566070;
+  --bordure: #e1e4e8;
+  --accent: #2563eb;
+  --accent-survol: #1d4ed8;
+  --sur-accent: #ffffff;
+  --largeur: 1080px;
+  --rayon: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #16191d;
+    --surface: #1f2328;
+    --texte: #e8e9eb;
+    --discret: #a3a9b1;
+    --bordure: #343a41;
+    --accent: #4f86f7;
+    --accent-survol: #73a0f9;
+    --sur-accent: #0d1420;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent-survol);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+  margin: 0 0 0.6em;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+.conteneur {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.evitement {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--accent);
+  color: var(--sur-accent);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--rayon);
+  z-index: 10;
+}
+
+.evitement:focus {
+  left: 0.5rem;
+}
+
+/* ---------- En-tête ---------- */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--fond);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  flex-wrap: wrap;
+}
+
+.marque {
+  display: block;
+  line-height: 0;
+}
+
+.marque img {
+  width: 176px;
+  height: 56px;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.97rem;
+}
+
+.navigation a {
+  color: var(--texte);
+  text-decoration: none;
+  padding: 0.35rem 0;
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"] {
+  color: var(--accent);
+}
+
+.navigation .langue {
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Sections ---------- */
+
+section {
+  padding: 4rem 0;
+}
+
+section + section {
+  border-top: 1px solid var(--bordure);
+}
+
+.fond-surface {
+  background: var(--surface);
+}
+
+.surtitre {
+  display: block;
+  color: var(--discret);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.chapeau {
+  font-size: 1.15rem;
+  color: var(--discret);
+  max-width: 46rem;
+}
+
+.ouverture {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.ouverture h1 {
+  max-width: 44rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--rayon);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bouton:hover {
+  background: var(--accent-survol);
+  border-color: var(--accent-survol);
+  color: var(--sur-accent);
+}
+
+.bouton.secondaire {
+  background: transparent;
+  color: var(--texte);
+  border-color: var(--bordure);
+}
+
+.bouton.secondaire:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.reperes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 2.25rem 0 0;
+  color: var(--discret);
+  font-size: 0.95rem;
+}
+
+.reperes li::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--accent);
+  margin-right: 0.55rem;
+  vertical-align: 0.12em;
+}
+
+/* ---------- Grilles et cartes ---------- */
+
+.grille {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  margin-top: 2rem;
+}
+
+.grille.deux {
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .grille.deux {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grille.deux .fonctions {
+  margin-top: 0;
+  grid-template-columns: 1fr;
+}
+
+.grille.deux figure {
+  margin: 0;
+}
+
+.grille.deux img {
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+  background: var(--fond);
+}
+
+.carte h3 {
+  margin-bottom: 0.35rem;
+}
+
+.carte p {
+  color: var(--discret);
+  flex-grow: 1;
+}
+
+.carte .lien {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.carte .lien:hover {
+  text-decoration: underline;
+}
+
+.etat {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid var(--bordure);
+  color: var(--discret);
+  margin-bottom: 0.8rem;
+}
+
+.etat.disponible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Listes de fonctions ---------- */
+
+.fonctions {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  gap: 1.1rem 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+}
+
+.fonctions li {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.9rem;
+  min-width: 0;
+}
+
+.fonctions strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.fonctions span {
+  color: var(--discret);
+}
+
+.etapes {
+  counter-reset: etape;
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.etapes li {
+  counter-increment: etape;
+  min-width: 0;
+}
+
+.etapes li::before {
+  content: counter(etape, decimal-leading-zero);
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.etapes strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.etapes span {
+  color: var(--discret);
+}
+
+/* ---------- Fiche technique ---------- */
+
+.fiche {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  font-size: 0.98rem;
+}
+
+.fiche th,
+.fiche td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.fiche th {
+  width: 32%;
+  color: var(--discret);
+  font-weight: 600;
+}
+
+/* ---------- Questions ---------- */
+
+.questions {
+  margin-top: 1.5rem;
+  max-width: 50rem;
+}
+
+.questions details {
+  border-bottom: 1px solid var(--bordure);
+  padding: 0.9rem 0;
+}
+
+.questions summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.questions details p {
+  margin: 0.6rem 0 0;
+  color: var(--discret);
+}
+
+/* ---------- Contact ---------- */
+
+.coordonnees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 3.5rem;
+  margin-top: 1.75rem;
+  font-style: normal;
+}
+
+.coordonnees span {
+  display: block;
+  color: var(--discret);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.coordonnees a,
+.coordonnees strong {
+  font-size: 1.05rem;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+  border-top: 1px solid var(--bordure);
+  padding: 2rem 0;
+  color: var(--discret);
+  font-size: 0.92rem;
+}
+
+.pied .conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.pied nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.pied a {
+  color: var(--discret);
+}
+
+.pied a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  section {
+    padding: 3rem 0;
+  }
+
+  .ouverture {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .entete .conteneur {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .navigation {
+    width: 100%;
+    gap: 0.25rem 1rem;
+    font-size: 0.93rem;
+  }
+
+  .fiche th {
+    width: 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

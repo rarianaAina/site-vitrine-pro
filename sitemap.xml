@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ara-logiciels.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/gestion-financiere/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/gestion-financiere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/financial-management/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/mobi-stock/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/mobi-stock/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/mobi-stock/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/applive/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/applive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/applive/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/bureo/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/bureo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/bureo/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/odoo-sur-mesure/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/odoo-sur-mesure/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/odoo-custom-development/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/en/financial-management/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/gestion-financiere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/financial-management/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/en/mobi-stock/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/mobi-stock/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/mobi-stock/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/en/applive/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/applive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/applive/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/en/bureo/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/bureo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/bureo/"/>
+  </url>
+  <url>
+    <loc>https://ara-logiciels.com/en/odoo-custom-development/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/odoo-sur-mesure/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/odoo-custom-development/"/>
+  </url>
+</urlset>
