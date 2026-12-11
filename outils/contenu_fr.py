@@ -8,7 +8,7 @@ NAVIGATION = [
     ("gestion-financiere", "Gestion financière"),
     ("mobi-stock", "MOBI STOCK"),
     ("applive", "APPLIVE"),
-    ("bureo", "Bureo"),
+    ("mes-outils", "Mes outils"),
     ("odoo", "Odoo et sur mesure"),
     ("#contact", "Contact"),
 ]
@@ -25,7 +25,7 @@ LIB_ADRESSE = "Adresse"
 
 PIED_TEXTE = "Développement logiciel et conseil, Antananarivo"
 PIED_ARIA = "Nos logiciels"
-PIED = ["gestion-financiere", "mobi-stock", "applive", "bureo", "odoo"]
+PIED = ["gestion-financiere", "mobi-stock", "applive", "mes-outils", "odoo"]
 
 INTROUVABLE_TITRE = "Page introuvable"
 INTROUVABLE_TEXTE = "Cette adresse ne mène à aucune page du site. Le lien est peut-être ancien."
@@ -84,10 +84,10 @@ PAGES["accueil"] = {
         <a class="lien" href="/applive/">Découvrir APPLIVE</a>
       </article>
       <article class="carte">
-        <span class="etat disponible">Disponible</span>
-        <h3>Bureo</h3>
-        <p>Factures, agenda, notes, mails et mots de passe dans un seul logiciel de bureau, acheté une fois.</p>
-        <a class="lien" href="/bureo/">Découvrir Bureo</a>
+        <span class="etat disponible">Gratuit</span>
+        <h3>Mes outils</h3>
+        <p>Un tableau de bord de travail pour freelances et assistants : tâches, contacts, factures, dépenses et mails, sur Windows et Linux.</p>
+        <a class="lien" href="/mes-outils/">Découvrir Mes outils</a>
       </article>
       <article class="carte">
         <span class="etat">Sur devis</span>
@@ -104,9 +104,9 @@ PAGES["accueil"] = {
     <span class="surtitre">Nos principes</span>
     <h2>Ce que vous pouvez attendre de nos logiciels.</h2>
     <ul class="fonctions">
-      <li><strong>Le travail continue sans réseau</strong><span>Gestion financière, MOBI STOCK et Bureo enregistrent tout sur votre ordinateur. Une coupure ne bloque ni une vente ni une facture.</span></li>
+      <li><strong>Le travail continue sans réseau</strong><span>Gestion financière, MOBI STOCK et Mes outils enregistrent tout sur votre ordinateur. Une coupure ne bloque ni une vente ni une facture.</span></li>
       <li><strong>Vos données restent chez vous</strong><span>Elles vivent sur vos postes, pas sur un serveur à l’étranger. Vous les sauvegardez et les exportez vous-même.</span></li>
-      <li><strong>Vous essayez avant de payer</strong><span>30 jours d’essai complet pour Gestion financière, MOBI STOCK et APPLIVE, 14 jours pour Bureo.</span></li>
+      <li><strong>Vous essayez avant de payer</strong><span>30 jours d’essai complet pour Gestion financière, MOBI STOCK et APPLIVE. Mes outils est gratuit.</span></li>
       <li><strong>Un ordinateur ordinaire suffit</strong><span>Pas de terminal propriétaire ni d’abonnement matériel. Vos logiciels tournent sur le PC que vous avez déjà.</span></li>
     </ul>
   </div>
@@ -310,24 +310,25 @@ PAGES["applive"] = {
 """,
 }
 
-PAGES["bureo"] = {
-    "chemin": "/bureo/",
-    "court": "Bureo",
-    "titre": "Bureo · Factures, agenda, notes et mails sur Windows",
+PAGES["mes-outils"] = {
+    "chemin": "/mes-outils/",
+    "court": "Mes outils",
+    "titre": "Mes outils · Tableau de bord gratuit pour Windows et Linux",
     "description": (
-        "Logiciel de bureau pour indépendants et PME : factures et pro forma, agenda, notes, mails et "
-        "coffre à mots de passe. Achat unique, essai de 14 jours."
+        "Tableau de bord de travail gratuit pour freelances et assistants : tâches, contacts, devis et "
+        "factures, dépenses, mails et agenda, sur votre PC."
     ),
     "corps": """
 <section class="ouverture">
   <div class="conteneur">
-    <span class="surtitre">Bureo · Windows 10 et 11</span>
-    <h1>Votre bureau dans un seul logiciel, acheté une fois.</h1>
-    <p class="chapeau">Bureo réunit vos factures, votre agenda, vos notes, vos mails et vos mots de passe.
-    Il s’installe sans droits administrateur et garde vos données sur votre ordinateur.</p>
+    <span class="surtitre">Mes outils · Windows et Linux</span>
+    <h1>Votre journée de travail, ouverte d’un clic.</h1>
+    <p class="chapeau">Une petite bulle flotte sur votre écran. Un clic ouvre vos tâches, vos contacts,
+    vos devis et factures, vos dépenses, vos mails et votre agenda. Au premier lancement, vous choisissez
+    votre métier et gardez les applications qui vous servent.</p>
     <div class="actions">
-      <a class="bouton" href="https://github.com/rarianaAina/bureo-releases/releases/latest">Télécharger Bureo</a>
-      <a class="bouton secondaire" href="#contact">Poser une question</a>
+      <a class="bouton" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-Setup.exe">Télécharger pour Windows</a>
+      <a class="bouton secondaire" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-x86_64.AppImage">Télécharger pour Linux</a>
     </div>
   </div>
 </section>
@@ -335,16 +336,16 @@ PAGES["bureo"] = {
 <section class="fond-surface">
   <div class="conteneur">
     <span class="surtitre">Fonctions</span>
-    <h2>Ce que fait Bureo.</h2>
+    <h2>Ce que fait Mes outils.</h2>
     <ul class="fonctions">
-      <li><strong>Aujourd’hui</strong><span>Vos rendez-vous, notes épinglées, mails non lus et factures à relancer sur un seul écran.</span></li>
-      <li><strong>Factures et pro forma</strong><span>Fichier clients, numérotation automatique et PDF prêt à envoyer.</span></li>
-      <li><strong>Agenda</strong><span>Vue semaine et mois, avec rappels.</span></li>
-      <li><strong>Notes</strong><span>Listes à cocher, notes épinglées et rappels.</span></li>
-      <li><strong>Mails</strong><span>Gmail, Outlook, Yahoo ou votre propre messagerie, réglés par un assistant.</span></li>
-      <li><strong>Coffre à mots de passe</strong><span>Chiffré sur votre ordinateur, avec un générateur de mots de passe.</span></li>
-      <li><strong>Bulle de rappel</strong><span>Une bulle flottante pour noter une idée ou voir le prochain rappel.</span></li>
-      <li><strong>Mises à jour</strong><span>Bureo se met à jour tout seul, par des paquets signés.</span></li>
+      <li><strong>Tâches et agenda</strong><span>Échéances, priorités, sous-étapes et rappels affichés par la bulle.</span></li>
+      <li><strong>Contacts</strong><span>Personnes et entreprises, historique des échanges, relances, import et export CSV.</span></li>
+      <li><strong>Devis et factures</strong><span>Numérotation automatique, TVA multi-taux, remises, avoirs, paiements partiels et PDF, au centime près.</span></li>
+      <li><strong>Dépenses et temps</strong><span>Budget du mois, notes de frais, chrono par client et export pour la facturation.</span></li>
+      <li><strong>Mails</strong><span>Gmail, Yahoo, OVH ou tout serveur IMAP, avec des modèles de réponse.</span></li>
+      <li><strong>Documents et échéances</strong><span>Contrats rangés par client, rappel avant expiration et avant la date de résiliation.</span></li>
+      <li><strong>Mots de passe</strong><span>Coffre chiffré sur votre ordinateur, ouvert par un mot de passe maître.</span></li>
+      <li><strong>Outils de développeur</strong><span>Projets, GitHub, ports, Docker, testeur d’API et SSH.</span></li>
     </ul>
   </div>
 </section>
@@ -354,10 +355,11 @@ PAGES["bureo"] = {
     <span class="surtitre">Fiche technique</span>
     <h2>Installation et licence.</h2>
     <table class="fiche">
-      <tr><th scope="row">Système</th><td>Windows 10 et 11, sans droits administrateur</td></tr>
-      <tr><th scope="row">Connexion</th><td>Aucune, sauf pour envoyer et recevoir vos mails</td></tr>
-      <tr><th scope="row">Essai</th><td>14 jours. Ensuite, vous consultez toujours vos données, mais vous ne créez plus rien.</td></tr>
-      <tr><th scope="row">Licence</th><td>Achat unique, valable à vie. Les mises à jour sont comprises pendant la durée choisie.</td></tr>
+      <tr><th scope="row">Système</th><td>Windows 10 et 11, ou Linux (AppImage), sans droits administrateur</td></tr>
+      <tr><th scope="row">Connexion</th><td>Aucune, sauf pour vos mails. Pas de compte à créer.</td></tr>
+      <tr><th scope="row">Langues</th><td>Français et anglais, thème clair ou sombre</td></tr>
+      <tr><th scope="row">Prix</th><td>Gratuit, code source ouvert (licence MIT)</td></tr>
+      <tr><th scope="row">Guide</th><td><a href="https://github.com/rarianaAina/mes-outils/blob/main/docs/GUIDE.md">Guide d’utilisation illustré</a></td></tr>
     </table>
     <div class="questions">
       <details><summary>Windows affiche « Windows a protégé votre ordinateur ». Que faire ?</summary>

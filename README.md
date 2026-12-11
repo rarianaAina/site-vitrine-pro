@@ -9,7 +9,7 @@ en français (racine) et en anglais (`/en/`).
 | Gestion financière  | `/gestion-financiere/` | `/en/financial-management/`      |
 | MOBI STOCK          | `/mobi-stock/`         | `/en/mobi-stock/`                |
 | APPLIVE             | `/applive/`            | `/en/applive/`                   |
-| Bureo               | `/bureo/`              | `/en/bureo/`                     |
+| Mes outils          | `/mes-outils/`         | `/en/mes-outils/`                |
 | Odoo et sur mesure  | `/odoo-sur-mesure/`    | `/en/odoo-custom-development/`   |
 
 ## Modifier le site

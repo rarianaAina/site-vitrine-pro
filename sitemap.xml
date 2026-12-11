@@ -21,9 +21,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/applive/"/>
   </url>
   <url>
-    <loc>https://ara-logiciels.com/bureo/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/bureo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/bureo/"/>
+    <loc>https://ara-logiciels.com/mes-outils/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/mes-outils/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/mes-outils/"/>
   </url>
   <url>
     <loc>https://ara-logiciels.com/odoo-sur-mesure/</loc>
@@ -51,9 +51,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/applive/"/>
   </url>
   <url>
-    <loc>https://ara-logiciels.com/en/bureo/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/bureo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/bureo/"/>
+    <loc>https://ara-logiciels.com/en/mes-outils/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ara-logiciels.com/mes-outils/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-logiciels.com/en/mes-outils/"/>
   </url>
   <url>
     <loc>https://ara-logiciels.com/en/odoo-custom-development/</loc>

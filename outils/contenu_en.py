@@ -8,7 +8,7 @@ NAVIGATION = [
     ("gestion-financiere", "Gestion financière"),
     ("mobi-stock", "MOBI STOCK"),
     ("applive", "APPLIVE"),
-    ("bureo", "Bureo"),
+    ("mes-outils", "Mes outils"),
     ("odoo", "Odoo & Custom"),
     ("#contact", "Contact"),
 ]
@@ -25,7 +25,7 @@ LIB_ADRESSE = "Address"
 
 PIED_TEXTE = "Software development and consulting, Antananarivo"
 PIED_ARIA = "Our software"
-PIED = ["gestion-financiere", "mobi-stock", "applive", "bureo", "odoo"]
+PIED = ["gestion-financiere", "mobi-stock", "applive", "mes-outils", "odoo"]
 
 INTROUVABLE_TITRE = "Page not found"
 INTROUVABLE_TEXTE = "This address does not lead to any page of the site. The link may be out of date."
@@ -84,10 +84,10 @@ PAGES["accueil"] = {
         <a class="lien" href="/en/applive/">Discover APPLIVE</a>
       </article>
       <article class="carte">
-        <span class="etat disponible">Available</span>
-        <h3 translate="no">Bureo</h3>
-        <p>Invoices, calendar, notes, email and passwords in one desktop program, bought once.</p>
-        <a class="lien" href="/en/bureo/">Discover Bureo</a>
+        <span class="etat disponible">Free</span>
+        <h3 translate="no">Mes outils</h3>
+        <p>A work dashboard for freelancers and assistants: tasks, contacts, invoices, expenses and email, on Windows and Linux.</p>
+        <a class="lien" href="/en/mes-outils/">Discover <span translate="no">Mes outils</span></a>
       </article>
       <article class="carte">
         <span class="etat">Quote on request</span>
@@ -104,9 +104,9 @@ PAGES["accueil"] = {
     <span class="surtitre">Our principles</span>
     <h2>What you can expect from our software.</h2>
     <ul class="fonctions">
-      <li><strong>Work goes on without a network</strong><span>Gestion financière, MOBI STOCK and Bureo store everything on your computer. An outage blocks neither a sale nor an invoice.</span></li>
+      <li><strong>Work goes on without a network</strong><span>Gestion financière, MOBI STOCK and <span translate="no">Mes outils</span> store everything on your computer. An outage blocks neither a sale nor an invoice.</span></li>
       <li><strong>Your data stays with you</strong><span>It lives on your computers, not on a server abroad. You back it up and export it yourself.</span></li>
-      <li><strong>You try before you pay</strong><span>A 30-day full trial for Gestion financière, MOBI STOCK and APPLIVE, 14 days for Bureo.</span></li>
+      <li><strong>You try before you pay</strong><span>A 30-day full trial for Gestion financière, MOBI STOCK and APPLIVE. <span translate="no">Mes outils</span> is free.</span></li>
       <li><strong>An ordinary computer is enough</strong><span>No proprietary terminal and no hardware subscription. Your software runs on the PC you already own.</span></li>
     </ul>
   </div>
@@ -311,25 +311,25 @@ PAGES["applive"] = {
 """,
 }
 
-PAGES["bureo"] = {
-    "chemin": "/en/bureo/",
-    "court": "Bureo",
-    "titre": "Bureo · Invoices, Calendar, Notes and Email on Windows",
+PAGES["mes-outils"] = {
+    "chemin": "/en/mes-outils/",
+    "court": "Mes outils",
+    "titre": "Mes outils · Free Work Dashboard for Windows and Linux",
     "description": (
-        "Desktop software for freelancers and small businesses: invoices and pro forma, calendar, notes, "
-        "email and password vault. One-time purchase, 14-day trial."
+        "A free work dashboard for freelancers and assistants: tasks, contacts, quotes and invoices, "
+        "expenses, email and calendar, on your own PC."
     ),
     "corps": """
 <section class="ouverture">
   <div class="conteneur">
-    <span class="surtitre"><span translate="no">Bureo</span> · Windows 10 and 11</span>
-    <h1>Your office in one program, bought once.</h1>
-    <p class="chapeau"><span translate="no">Bureo</span> brings together your invoices, calendar, notes, email
-    and passwords. It installs without administrator rights and keeps your data on your computer.</p>
-    <p class="chapeau">The program is in French.</p>
+    <span class="surtitre"><span translate="no">Mes outils</span> · Windows and Linux</span>
+    <h1>Your working day, one click away.</h1>
+    <p class="chapeau">A small bubble floats on your screen. One click opens your tasks, contacts,
+    quotes and invoices, expenses, email and calendar. On first launch you pick your role and keep
+    the apps you need.</p>
     <div class="actions">
-      <a class="bouton" href="https://github.com/rarianaAina/bureo-releases/releases/latest">Download Bureo</a>
-      <a class="bouton secondaire" href="#contact">Ask a Question</a>
+      <a class="bouton" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-Setup.exe">Download for Windows</a>
+      <a class="bouton secondaire" href="https://github.com/rarianaAina/mes-outils/releases/latest/download/Mes-outils-x86_64.AppImage">Download for Linux</a>
     </div>
   </div>
 </section>
@@ -337,16 +337,16 @@ PAGES["bureo"] = {
 <section class="fond-surface">
   <div class="conteneur">
     <span class="surtitre">Features</span>
-    <h2>What <span translate="no">Bureo</span> does.</h2>
+    <h2>What <span translate="no">Mes outils</span> does.</h2>
     <ul class="fonctions">
-      <li><strong>Today</strong><span>Your appointments, pinned notes, unread email and invoices to chase on one screen.</span></li>
-      <li><strong>Invoices and pro forma</strong><span>Customer file, automatic numbering and a PDF ready to send.</span></li>
-      <li><strong>Calendar</strong><span>Week and month views, with reminders.</span></li>
-      <li><strong>Notes</strong><span>Checklists, pinned notes and reminders.</span></li>
-      <li><strong>Email</strong><span>Gmail, Outlook, Yahoo or your own mail server, set up by a wizard.</span></li>
-      <li><strong>Password vault</strong><span>Encrypted on your computer, with a password generator.</span></li>
-      <li><strong>Reminder bubble</strong><span>A floating bubble to jot down an idea or see the next reminder.</span></li>
-      <li><strong>Updates</strong><span><span translate="no">Bureo</span> updates itself with signed packages.</span></li>
+      <li><strong>Tasks and calendar</strong><span>Deadlines, priorities, sub-steps and reminders shown by the bubble.</span></li>
+      <li><strong>Contacts</strong><span>People and companies, history of exchanges, follow-ups, CSV import and export.</span></li>
+      <li><strong>Quotes and invoices</strong><span>Automatic numbering, multiple VAT rates, discounts, credit notes, partial payments and PDF, to the cent.</span></li>
+      <li><strong>Expenses and time</strong><span>Monthly budget, expense reports, a timer per client and export for invoicing.</span></li>
+      <li><strong>Email</strong><span>Gmail, Yahoo, OVH or any IMAP server, with reply templates.</span></li>
+      <li><strong>Documents and deadlines</strong><span>Contracts filed by client, reminders before expiry and before the cancellation date.</span></li>
+      <li><strong>Passwords</strong><span>An encrypted vault on your computer, opened with a master password.</span></li>
+      <li><strong>Developer tools</strong><span>Projects, GitHub, ports, Docker, API tester and SSH.</span></li>
     </ul>
   </div>
 </section>
@@ -356,10 +356,11 @@ PAGES["bureo"] = {
     <span class="surtitre">Specifications</span>
     <h2>Installation and licence.</h2>
     <table class="fiche">
-      <tr><th scope="row">System</th><td>Windows 10 and 11, no administrator rights needed</td></tr>
-      <tr><th scope="row">Connection</th><td>None, except to send and receive email</td></tr>
-      <tr><th scope="row">Trial</th><td>14 days. Afterwards you can still read your data, but you cannot create anything new.</td></tr>
-      <tr><th scope="row">Licence</th><td>One-time purchase, valid for life. Updates are included for the period you choose.</td></tr>
+      <tr><th scope="row">System</th><td>Windows 10 and 11, or Linux (AppImage), no administrator rights needed</td></tr>
+      <tr><th scope="row">Connection</th><td>None, except for your email. No account to create.</td></tr>
+      <tr><th scope="row">Languages</th><td>French and English, light or dark theme</td></tr>
+      <tr><th scope="row">Price</th><td>Free, open source (MIT licence)</td></tr>
+      <tr><th scope="row">Guide</th><td><a href="https://github.com/rarianaAina/mes-outils/blob/main/docs/GUIDE.en.md">Illustrated user guide</a></td></tr>
     </table>
     <div class="questions">
       <details><summary>Windows shows “Windows protected your PC”. What should I do?</summary>
