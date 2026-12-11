@@ -67,4 +67,5 @@ indique le plan du site.
 
 - Téléphone et WhatsApp : +261 34 06 261 29
 - Courriel : contact@ara-logiciels.com
+- Facebook : https://www.facebook.com/aralogiciels (aussi dans le `sameAs` des données structurées)
 - Antananarivo, Madagascar

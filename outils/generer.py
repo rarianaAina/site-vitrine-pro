@@ -28,6 +28,7 @@ TELEPHONE_AFFICHE = "+261 34 06 261 29"
 TELEPHONE_LIEN = "+261340626129"
 WHATSAPP = "261340626129"
 COURRIEL = "contact@ara-logiciels.com"
+FACEBOOK = "https://www.facebook.com/aralogiciels"
 
 
 def echapper(texte):
@@ -118,6 +119,7 @@ def contact(langue):
       <div><span>{echapper(c.LIB_TELEPHONE)}</span><a href="tel:{TELEPHONE_LIEN}">{TELEPHONE_AFFICHE}</a></div>
       <div><span>WhatsApp</span><a href="https://wa.me/{WHATSAPP}">{TELEPHONE_AFFICHE}</a></div>
       <div><span>{echapper(c.LIB_COURRIEL)}</span><a href="mailto:{COURRIEL}">{COURRIEL}</a></div>
+      <div><span>Facebook</span><a href="{FACEBOOK}" translate="no">A.RA Logiciels</a></div>
       <div><span>{echapper(c.LIB_ADRESSE)}</span><strong>Antananarivo, Madagascar</strong></div>
     </address>
   </div>
@@ -150,6 +152,7 @@ def donnees_structurees(langue):
             "description": c.PAGES["accueil"]["description"],
             "email": COURRIEL,
             "telephone": TELEPHONE_LIEN,
+            "sameAs": [FACEBOOK],
             "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Antananarivo",
